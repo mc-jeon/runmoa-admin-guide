@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<!-- 미리보기 이미지 틀(1200x630). 이중 중괄호 자리표시와 오른쪽 카드를 교안 주제에 맞게 바꾼 뒤 scripts/make_og.mjs로 렌더링.
+     렌더링 후 반드시 눈으로 확인: 제목·설명이 단어 중간에서 끊기면 원하는 자리에 <br>을 넣거나 글자 크기를 줄인다. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1200px;height:630px;font-family:'Noto Sans KR','Pretendard','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  background:linear-gradient(135deg,#efeaff 0%,#fde9f2 55%,#fff1e6 100%);color:#1d1f33;position:relative;overflow:hidden}
+body::before{content:"";position:absolute;width:90px;height:90px;left:640px;top:40px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0,#d6ccff 28%,#8f7bff 72%,#6a55e8 100%);box-shadow:0 20px 30px -12px rgba(106,85,232,.6)}
+.l{position:absolute;left:70px;top:68px;width:660px}
+.eb{display:inline-block;padding:8px 22px;background:#fff;color:#5a4bd6;border-radius:999px;font-size:21px;font-weight:700;box-shadow:0 8px 20px -10px rgba(110,90,200,.5)}
+h1{font-size:56px;font-weight:900;line-height:1.18;letter-spacing:-.03em;margin:28px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#7c5cff,#ff6fa5 55%,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:26px;color:#4a4f66;line-height:1.5;word-break:keep-all}
+h1{word-break:keep-all}
+.tags{position:absolute;left:70px;bottom:60px;display:flex;gap:12px}
+.tags span{font-size:21px;font-weight:700;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;color:#3b3e5c;box-shadow:0 6px 16px -8px rgba(100,90,170,.4)}
+.card{position:absolute;right:60px;top:110px;width:390px;background:#fff;color:#202124;border-radius:26px;box-shadow:0 34px 60px -26px rgba(105,85,175,.55);overflow:hidden;padding:20px}
+.card h3{font-size:19px;color:#1d1f33;margin-bottom:12px}
+.card .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee;font-size:17px}
+.card .n{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffd0e2 0,#ff4f93 45%,#e0246d 100%);color:#fff;font:900 16px/30px Arial;text-align:center;flex-shrink:0}
+/* 점토(클레이) 질감: 카드 3D 기울기·안쪽 하이라이트, 점토 소품(blob) */
+.card{border-radius:34px;transform:perspective(900px) rotateY(-8deg) rotateX(5deg);box-shadow:0 40px 70px -28px rgba(105,85,175,.6),inset 0 8px 12px rgba(255,255,255,.95),inset 0 -12px 22px rgba(110,90,200,.14)}
+.card .n{box-shadow:0 6px 10px -5px rgba(224,36,109,.6),inset 0 3px 4px rgba(255,255,255,.5),inset 0 -4px 6px rgba(0,0,0,.2)}
+.eb,.tags span{box-shadow:0 10px 18px -10px rgba(110,90,200,.5),inset 0 4px 5px rgba(255,255,255,.95),inset 0 -5px 8px rgba(110,90,200,.14)}
+.blob{position:absolute;border-radius:58% 42% 55% 45%/50% 60% 40% 50%}
+.b1{width:300px;height:260px;left:-110px;bottom:-140px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0,rgba(214,204,255,.8) 35%,rgba(160,140,255,.4) 75%,transparent 76%)}
+.b2{width:80px;height:32px;right:330px;bottom:120px;border-radius:999px;background:linear-gradient(180deg,#ffe3a6,#ffc35c);box-shadow:0 12px 18px -8px rgba(230,150,40,.6),inset 0 5px 6px rgba(255,255,255,.8),inset 0 -6px 8px rgba(200,120,20,.35);transform:rotate(-12deg)}
+.b3{width:44px;height:44px;right:90px;bottom:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#b9f0de 35%,#3cc39f 100%);box-shadow:0 12px 16px -8px rgba(30,150,120,.6),inset 0 -5px 7px rgba(20,110,90,.3)}
+.b4{width:64px;height:64px;right:30px;top:40px;border-radius:50%;border:16px solid #ffb3d1;box-shadow:0 12px 20px -10px rgba(255,110,170,.6),inset 0 -4px 6px rgba(220,60,130,.3)}
+</style></head>
+<body>
+<!-- 점토 소품: 카드와 겹치면 위치(right/bottom)만 조정 -->
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<div class="l">
+  <div class="eb">{{기관·부서}} · 실습 교안</div>
+  <h1>{{제목 첫 줄}}<br><em>{{강조할 핵심}}</em></h1>
+  <p>{{한 줄 설명 — 무엇을 따라 하면 무엇이 되는지}}</p>
+</div>
+<div class="tags"><span>{{아이콘 키워드1}}</span><span>{{아이콘 키워드2}}</span><span>{{아이콘 키워드3}}</span></div>
+<div class="card">
+  <h3>{{대표 화면 또는 단계 요약}}</h3>
+  <div class="row"><span class="n">1</span>{{1단계}}</div>
+  <div class="row"><span class="n">2</span>{{2단계}}</div>
+  <div class="row"><span class="n">3</span>{{3단계}}</div>
+</div>
+</body></html>

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>쑬딴스북 메뉴 페이지 관리, 천천히 따라 하기</title>
+<meta name="description" content="60대 사장님도 실제 화면 그대로 따라 하는 런모아 ‘메뉴 페이지 관리’ 안내서 — 보이기·숨기기, 이름·주소, 순서·묶기, 새 메뉴, 저장까지">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쑬딴스북 사장님용">
+<meta property="og:title" content="쑬딴스북 메뉴 페이지 관리, 천천히 따라 하기">
+<meta property="og:description" content="60대 사장님도 실제 화면 그대로 따라 하는 런모아 ‘메뉴 페이지 관리’ 안내서 — 보이기·숨기기, 이름·주소, 순서·묶기, 새 메뉴, 저장까지">
+<meta property="og:image" content="https://mc-jeon.github.io/runmoa-admin-guide/menu-pages/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mc-jeon.github.io/runmoa-admin-guide/menu-pages/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쑬딴스북 메뉴 페이지 관리, 천천히 따라 하기">
+<meta name="twitter:description" content="60대 사장님도 실제 화면 그대로 따라 하는 런모아 ‘메뉴 페이지 관리’ 안내서 — 보이기·숨기기, 이름·주소, 순서·묶기, 새 메뉴, 저장까지">
+<meta name="twitter:image" content="https://mc-jeon.github.io/runmoa-admin-guide/menu-pages/og_image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&amp;display=swap">
+<style>/* ───────── lessonkit 교안 스타일 (파스텔 그라데이션 · 둥근 카드 · 분홍 번호) ─────────
+   색 계열: p 보라(기본) / o 주황 / g 청록 / t 회색(부록). 탭마다 Page(accent=...)로 고른다.
+   모형 화면(.mock 안쪽) 스타일은 아래쪽 '모형' 구역에 따로 있다 — 교안 디자인을 바꿔도 모형은 실제 화면 모양을 유지. */
+:root{
+  --p:#4b4fc4;--p2:#33369a;--pl:#eceefb;
+  --o:#c2410c;--o2:#9a3412;--ol:#fff1e8;
+  --g:#1f8497;--g2:#155f6e;--gl:#e6f2f4;
+  --y:#b7791f;--y2:#8a5a12;--yl:#fdf4e3;
+  --r:#b4334a;--r2:#8e2235;--rl:#fbecef;
+  --b:#1f5793;--b2:#143a66;--bl:#e9f0f7;
+  --mk:#ff2d78;--mkg:radial-gradient(circle at 32% 28%,#ffd0e2 0,#ff4f93 45%,#e0246d 100%);
+  --ink:#1d1f33;--tx:#15181d;--tx2:#5b626c;--bd:#e4e7eb;--bd2:#ecebf4;--bg:#f4f5f8;--code:#1e1e2e;
+  --ok:#155f6e;--okl:#e6f2f4;--no:#8e2235;--nol:#fbecef;--warn:#8a5a12;--warnl:#fdf4e3;
+  --sh:0 12px 28px -18px rgba(90,80,160,.35);
+  /* 색 계열 변수(탭별로 바뀜) */
+  --a:var(--p);--a2:var(--p2);--al:var(--pl);
+  --ag:linear-gradient(135deg,#9b8bff,#5b4fe0);--ash:rgba(91,79,224,.8);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#b9adff 25%,#6a55e8 85%);
+  --apr:linear-gradient(90deg,var(--p),#8b8ff0);--atry:#fbfbff;
+}
+.acc-o{--a:var(--o);--a2:var(--o2);--al:var(--ol);--ag:linear-gradient(135deg,#ffab7a,#e0561f);--ash:rgba(224,86,31,.8);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#ffc4a3 25%,#e5652a 85%);--apr:linear-gradient(90deg,var(--o),#f59e66);--atry:#fffaf6}
+.acc-g{--a:var(--g);--a2:var(--g2);--al:var(--gl);--ag:linear-gradient(135deg,#7fe0c9,#178a77);--ash:rgba(23,138,119,.8);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#a9eadb 25%,#1f9a86 85%);--apr:linear-gradient(90deg,var(--g),#6cc3d1);--atry:#f6fbfc}
+.acc-t{--a:#3c4350;--a2:#2a2f3a;--al:#eef0f4;--ag:linear-gradient(135deg,#9aa1b2,#3c4350);--ash:rgba(60,67,80,.7);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#c9cdd8 25%,#4b5263 85%);--apr:linear-gradient(90deg,#3c4350,#9aa1b2);--atry:#fafbfc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR','Pretendard','Noto Sans CJK KR','Malgun Gothic',sans-serif;color:var(--tx);background:#f7f6fb;line-height:1.75;font-size:16px;word-break:keep-all;overflow-wrap:break-word;}
+a{color:var(--b)}
+strong{font-weight:800}
+
+/* 상단 탭 */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;padding:13px 14px 13px 0;flex-shrink:0;}
+.brand .logo{width:34px;height:34px;border-radius:12px;background:radial-gradient(circle at 30% 25%,#fff 0,#c9bcff 30%,#7c66ff 75%);box-shadow:0 6px 14px -6px rgba(124,102,255,.7),inset 0 -3px 6px rgba(60,40,160,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px;}
+.brand .bt{font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.brand .bs{font-size:10.5px;color:var(--tx2);font-weight:600}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--tx2);padding:14px 11px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab .tnum{font-size:10px;font-weight:800;background:var(--bg);color:var(--tx2);border-radius:6px;padding:2px 7px}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--p);border-bottom-color:var(--p)}
+.tab.on .tnum{background:var(--pl);color:var(--p2)}
+.tab.on.t-o{color:var(--o);border-bottom-color:var(--o)}.tab.on.t-o .tnum{background:var(--ol);color:var(--o2)}
+.tab.on.t-g{color:var(--g2);border-bottom-color:var(--g2)}.tab.on.t-g .tnum{background:var(--gl);color:var(--g2)}
+.tab.on.t-t{color:var(--tx);border-bottom-color:var(--tx)}
+.page{display:none;animation:fade .35s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 히어로(탭마다 맨 위) */
+.hero{padding:40px 24px 46px;position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(135deg,#eeebff 0%,#e8f0ff 100%)}
+.acc-home .hero{background:linear-gradient(135deg,#efeaff 0%,#fde9f2 55%,#fff1e6 100%)}
+.acc-o .hero{background:linear-gradient(135deg,#fff1e8 0%,#fde7ee 100%)}
+.acc-g .hero{background:linear-gradient(135deg,#e3f7f2 0%,#ebefff 100%)}
+.acc-t .hero{background:linear-gradient(135deg,#f2f2f7 0%,#ede9fa 100%)}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.hero-in.one{grid-template-columns:minmax(0,1fr)}
+.hero .eb{display:inline-flex;align-items:center;gap:8px;padding:5px 16px;background:#fff;color:#5a4bd6;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:16px;box-shadow:0 6px 16px -8px rgba(110,90,200,.45)}
+.acc-o .hero .eb{color:var(--o2)}.acc-g .hero .eb{color:var(--g2)}.acc-t .hero .eb{color:#3c4350}
+.hero h1{font-size:clamp(27px,4.4vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.18;margin-bottom:12px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7c5cff,#ff6fa5 55%,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(13.5px,1.7vw,16px);color:#4a4f66;margin:0 0 20px;max-width:640px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills span{padding:6px 15px;background:rgba(255,255,255,.8);border:1px solid #fff;color:#3b3e5c;border-radius:999px;font-size:12px;font-weight:600;box-shadow:0 4px 12px -6px rgba(100,90,170,.35)}
+.hero-art{position:relative;min-height:250px}
+.art{position:relative;height:260px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid #fff;box-shadow:0 34px 60px -26px rgba(105,85,175,.45);overflow:hidden}
+.tile{position:absolute;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:12.5px;color:#3b3e5c;background:#fff;box-shadow:0 18px 30px -16px rgba(90,80,160,.55),inset 0 2px 0 #fff;animation:floaty 7s ease-in-out infinite;text-align:center;line-height:1.3;padding:6px}
+.tile .ti{font-size:34px;line-height:1}
+.tile.a{width:118px;height:118px;left:8%;top:16%;background:linear-gradient(145deg,#fff,#efeaff)}
+.tile.b{width:132px;height:132px;left:38%;top:30%;background:linear-gradient(145deg,#fff,#ffe9da);animation-delay:-2s}
+.tile.c{width:112px;height:112px;right:7%;top:10%;background:linear-gradient(145deg,#fff,#dff5ef);animation-delay:-4s}
+.tile.d{width:96px;height:96px;right:14%;bottom:8%;background:linear-gradient(145deg,#fff,#fde7ee);animation-delay:-1s}
+.orb{position:absolute;z-index:2;border-radius:50%;animation:floaty 6s ease-in-out infinite;pointer-events:none}
+.o1{width:58px;height:58px;left:-18px;top:8%;background:radial-gradient(circle at 32% 28%,#fff 0,#d6ccff 28%,#8f7bff 72%,#6a55e8 100%);box-shadow:0 14px 22px -10px rgba(106,85,232,.6);animation-delay:-1s}
+.o2{width:50px;height:50px;right:-12px;top:-12px;border:12px solid #ffb3d1;box-shadow:0 12px 20px -10px rgba(255,110,170,.6);animation-delay:-3s}
+.o3{width:30px;height:30px;left:12%;bottom:-12px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffd2b8 30%,#ff9a62 80%);animation-delay:-2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* 본문 */
+.wrap{max-width:1120px;margin:0 auto;padding:36px 24px 64px}
+.pg-body>.wrap:last-child{padding-bottom:8px}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.07em;margin:30px 0 0;background:var(--al);color:var(--a2)}
+h2.sec{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 14px;color:var(--ink)}
+.eyebrow+h2.sec{margin-top:10px}
+h2.sec small{display:block;font-size:14.5px;color:var(--tx2);font-weight:500;letter-spacing:0;margin-top:4px}
+.wrap>h3{font-size:16.5px;font-weight:800;margin:22px 0 8px;color:var(--ink)}
+p.lead{color:var(--tx2);margin-bottom:18px;font-size:14.5px}
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--bd2);border-radius:20px;padding:18px 20px;box-shadow:var(--sh),inset 0 1px 0 #fff;font-size:14px}
+.card h3{font-size:15px;font-weight:800;margin:4px 0 6px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--a);flex-shrink:0}
+.card .ic{font-size:26px;line-height:1.2}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--al);color:var(--a2)}
+.pill.b{background:var(--bl);color:var(--b2)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:8px 0 16px;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+table.t th,table.t td{border-bottom:1px solid var(--bd);padding:10px 14px;text-align:left;vertical-align:top}
+table.t th{background:#3c4043;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+table.t tr:last-child td{border-bottom:none}
+table.t tr:nth-child(odd) td{background:var(--bg)}
+table.t td:first-child{font-weight:700}
+.box{border-radius:14px;padding:12px 16px;margin:12px 0;font-size:14.5px;line-height:1.65}
+.box.ok{background:var(--gl);color:#0f3f49}
+.box.warn{background:var(--yl);color:#5a3b0c}
+.box.no{background:var(--rl);color:#5c1622}
+.box.info{background:var(--pl);color:#262a73}
+.box b:first-child{margin-right:4px}
+.tip{font-size:13.5px;padding:11px 15px;border-radius:10px;margin-top:12px;line-height:1.62}
+.tip-p{background:var(--pl);color:var(--p2)}.tip-o{background:var(--ol);color:var(--o2)}.tip-g{background:var(--gl);color:var(--g2)}
+.tip-y{background:var(--yl);color:var(--y2)}.tip-r{background:var(--rl);color:var(--r2)}
+kbd,.kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;padding:0 7px;border:1px solid #cfd3db;border-bottom-width:2px;border-radius:6px;background:#fff;color:var(--ink);white-space:nowrap}
+.ui{font-weight:800;color:var(--a2);background:var(--al);border-radius:6px;padding:0 6px;white-space:nowrap}
+
+/* 사용법 · 학습 흐름 */
+.howto{border-radius:24px;border:1px solid #fff;background:linear-gradient(135deg,#f3f0ff,#fdf1f6);padding:20px 24px;margin:6px 0 30px;box-shadow:0 14px 30px -20px rgba(110,90,190,.4)}
+.howto h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.howto-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.howto-card{background:#fff;border:1px solid var(--bd2);border-radius:16px;padding:14px}
+.howto-card .hc-ico{font-size:21px;margin-bottom:6px}
+.howto-card h4{font-size:13px;font-weight:800;margin-bottom:4px}
+.howto-card p{font-size:12.3px;color:var(--tx2);line-height:1.55}
+.cflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 16px}
+.fl{border-radius:22px;padding:18px 12px;text-align:center;box-shadow:0 14px 28px -18px rgba(90,80,160,.45),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s}
+.fl[data-go]{cursor:pointer}
+.fl[data-go]:hover{transform:translateY(-5px)}
+.fl .ico{font-size:30px;margin-bottom:6px}
+.fl .wnum{font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-bottom:3px}
+.fl .wt{font-size:14.5px;font-weight:800;margin-bottom:4px}
+.fl .ws{font-size:11.8px;color:var(--tx2);line-height:1.55}
+.fl-1{background:var(--pl)}.fl-1 .wnum,.fl-1 .wt{color:var(--p2)}
+.fl-2{background:var(--bl)}.fl-2 .wnum,.fl-2 .wt{color:var(--b2)}
+.fl-3{background:var(--ol)}.fl-3 .wnum,.fl-3 .wt{color:var(--o2)}
+.fl-4{background:var(--gl)}.fl-4 .wnum,.fl-4 .wt{color:var(--g2)}
+.fl-5{background:var(--yl)}.fl-5 .wnum,.fl-5 .wt{color:var(--y2)}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.flow .fs{flex:1;min-width:130px;border:1px solid var(--bd2);border-radius:16px;padding:12px;background:#fff;text-align:center;font-size:13.5px;color:var(--tx2);box-shadow:var(--sh)}
+.flow .fs b{display:block;color:var(--a2);font-size:14.5px}
+.flow .ar{align-self:center;color:#9aa0b4;font-weight:900}
+
+/* 강사 멘트 */
+.lec{border-radius:12px;background:#f5f6fb;border:1px solid var(--bd);border-left:4px solid var(--a);padding:14px 18px;margin:14px 0}
+.lec .lh{font-size:11.5px;font-weight:800;color:var(--a2);letter-spacing:.05em;margin-bottom:6px}
+.lec p{font-size:14px;margin-bottom:5px;line-height:1.65}
+.lec p:last-child{margin-bottom:0}
+
+/* 단계 바로가기 칩 */
+.stepchips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.stepchips a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#3b3e5c;background:#fff;border:1px solid var(--bd2);border-radius:999px;padding:6px 13px 6px 6px;font-size:12.5px;font-weight:700;box-shadow:0 8px 18px -14px rgba(90,80,160,.5);transition:transform .15s}
+.stepchips a:hover{transform:translateY(-2px)}
+.stepchips .sn{min-width:30px;height:24px;padding:0 6px;border-radius:999px;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;background:var(--asn)}
+
+/* 단계 카드 */
+.step{background:#fff;border:1px solid var(--bd2);border-radius:24px;box-shadow:0 16px 34px -24px rgba(90,80,160,.5),inset 0 1px 0 #fff;margin:24px 0;overflow:hidden;scroll-margin-top:84px}
+.step-h{display:flex;align-items:center;gap:12px;padding:15px 20px 12px;flex-wrap:wrap}
+.step-h .no{min-width:54px;text-align:center;color:#fff;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px;background:var(--ag);box-shadow:0 8px 16px -8px var(--ash),inset 0 2px 0 rgba(255,255,255,.35);white-space:nowrap}
+.step-h h3{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin-right:auto;color:var(--ink)}
+.chip-t{font-size:12px;font-weight:900;background:#fdf1c9;color:#7a5a00;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.tc-cnt{font-size:11.5px;font-weight:800;color:#8a8fa6;background:#f3f2f8;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.prog{height:6px;background:#ebe9f4;border-radius:6px;overflow:hidden;margin:0 20px}
+.prog i{display:block;height:100%;background:var(--apr);border-radius:6px}
+.step-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:16px 20px 20px}
+.step-b.one{grid-template-columns:minmax(0,1fr)}
+.goal{font-size:14px;color:var(--tx2);margin-bottom:8px;font-weight:500}
+ol.do{counter-reset:d;list-style:none;margin:6px 0 8px;display:grid;gap:8px}
+ol.do>li{counter-increment:d;position:relative;padding:10px 14px 10px 50px;font-size:15px;background:#f8f7fc;border-radius:14px;line-height:1.6}
+ol.do>li::before{content:counter(d);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--mkg);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(224,36,109,.7)}
+ol.do>li strong{display:block;color:var(--ink);font-size:15px}
+ol.do>li .sub{display:block;font-size:13.5px;color:var(--tx2)}
+.okline{margin-top:12px;padding:11px 15px;border-radius:10px;background:var(--gl);color:#124e5a;font-size:14px;line-height:1.62}
+.okline::before{content:"✅ 성공하면 ";font-weight:800;color:var(--g2)}
+.stuck{margin-top:8px;padding:11px 15px;border-radius:10px;background:var(--yl);color:#6b4510;font-size:14px;line-height:1.62}
+.stuck::before{content:"⚠ 막히면 ";font-weight:800;color:var(--y2)}
+
+/* 코드 상자 · 프롬프트 상자(검은 상자 + 복사) */
+.code,.pbox{background:var(--code);border-radius:13px;overflow:hidden;margin:12px 0;border:1px solid #313244}
+.code-top,.pbox-top{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#181825;border-bottom:1px solid #313244;flex-wrap:wrap;color:#cdd6f4;font-size:12px;font-weight:800}
+.code-top>span:first-child,.pbox-top .lbl{display:flex;align-items:center;gap:7px;margin-right:auto}
+.code-top>span:first-child::before,.pbox-top .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:#8b8ff0;flex-shrink:0}
+.pbox-top .tag{font-size:10.5px;font-weight:700;color:#a6adc8;background:#313244;padding:3px 9px;border-radius:6px}
+.code pre{margin:0;padding:14px 16px;color:#cdd6f4;font-family:'D2Coding','Consolas',monospace;font-size:13px;line-height:1.6;max-height:320px;overflow:auto;white-space:pre}
+.code.tall pre{max-height:520px}
+.pbox pre{margin:0;padding:15px 18px;font-family:'Noto Sans KR','Pretendard',sans-serif;font-size:14px;line-height:1.75;color:#e4e8f7;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.pbox pre .hi{color:#f9e2af;font-weight:700}
+.copy-btn,.file-btn{font-family:inherit;font-size:11.5px;font-weight:700;color:#cdd6f4;background:#45475a;border:1px solid #585b70;border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.copy-btn:hover,.file-btn:hover{background:#585b70}
+.copy-btn.done,.file-btn.done{background:#2d6a4f;border-color:#40916c;color:#d8f3dc}
+.try{border:2px solid var(--a);border-radius:22px;padding:4px 16px 8px;background:var(--atry);margin:14px 0 6px;box-shadow:0 14px 30px -22px var(--ash)}
+.try .tt{font-size:12px;font-weight:900;color:var(--a2);letter-spacing:.04em;padding-top:10px}
+
+/* 퀴즈 · 가져가는 것 */
+.quiz{margin:12px 0}
+.quiz details{background:#fff;border:1px solid var(--bd2);border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:0 10px 22px -18px rgba(90,80,160,.45)}
+.quiz summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary .q{flex-shrink:0;background:var(--al);color:var(--a2);border-radius:8px;padding:2px 9px;font-size:12px}
+.quiz summary .ox{margin-left:auto;font-size:11.5px;color:var(--tx2);font-weight:700;white-space:nowrap}
+.quiz details[open] summary .ox{display:none}
+.quiz .ans{margin-top:10px;font-size:14px;color:#3b3e5c;line-height:1.65}
+.quiz .ans .x{display:inline-block;background:var(--rl);color:var(--r2);font-weight:900;border-radius:7px;padding:0 9px;margin-right:6px}
+.del{border-radius:22px;padding:20px;margin:24px 0 10px;border:1px solid #cfd2f3;background:linear-gradient(135deg,var(--al),#f6f7ff);box-shadow:0 14px 30px -22px rgba(90,80,160,.5)}
+.acc-o .del{border-color:#f3d5c2;background:linear-gradient(135deg,var(--ol),#fffaf6)}
+.acc-g .del{border-color:#bfe0e6;background:linear-gradient(135deg,var(--gl),#f5fbfc)}
+.del h4{font-size:15px;font-weight:800;margin-bottom:12px}
+.del ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.del li{background:#fff;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:500;border:1px solid rgba(0,0,0,.06)}
+.del li::before{content:"✓ ";font-weight:900;color:var(--a)}
+
+/* 내려받기 버튼 */
+.dl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;text-decoration:none;background:#16181d;color:#fff;border-radius:999px;padding:9px 16px;margin:4px 6px 4px 0}
+.dl.g{background:var(--a)}
+
+/* 하단 이전 · 다음 버튼(모든 탭에 자동으로 붙는다) */
+.pn-wrap{max-width:1120px;margin:0 auto;padding:8px 24px 64px}
+.pagenav{display:flex;justify-content:space-between;gap:14px;margin-top:30px}
+.pnbtn{flex:1;min-width:0;border:1px solid var(--bd);border-radius:18px;padding:15px 20px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 10px 22px -16px rgba(90,80,160,.45)}
+.pnbtn:hover:not(:disabled){border-color:var(--a);background:var(--al)}
+.pnbtn.next{text-align:right}
+.pnbtn .pnl{display:block;font-size:11px;font-weight:800;color:var(--tx2)}
+.pnbtn .pnt{display:block;font-size:14.5px;font-weight:800;margin-top:3px}
+.pnbtn:disabled{opacity:.35;cursor:default}
+footer{text-align:center;padding:26px 16px;color:var(--tx2);font-size:12px;border-top:1px solid var(--bd);background:#fff}
+footer .src{display:block;margin-top:6px;font-size:11px;color:#9aa0a6}
+.foot-note{color:var(--tx2);font-size:13px;margin-top:40px;border-top:1px solid var(--bd);padding-top:14px}
+
+/* 화면 그림(모형·실제 캡처) */
+figure.shot{margin:0;border:1px solid #cbd0da;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -24px rgba(60,50,120,.55)}
+figure.shot figcaption{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx2);padding:7px 12px;background:#eef0f4;border-top:1px solid #dfe2e8}
+figure.shot figcaption .sid{font-family:Consolas,monospace;color:#98a2b3}
+figure.shot img{display:block;width:100%}
+figure.shot .tog{font-size:11.5px;border:1px solid var(--bd);background:#fff;border-radius:6px;cursor:pointer;padding:0 6px}
+.mock{font-family:'Malgun Gothic',Arial,sans-serif;font-size:12.5px;color:#202124;background:#fff;position:relative;line-height:1.4;min-height:240px;word-break:keep-all}
+.mk{outline:2.5px solid var(--mk);outline-offset:1px;border-radius:4px;position:relative}
+.mk::after{content:attr(data-n);position:absolute;top:-12px;right:-12px;width:22px;height:22px;border-radius:50%;background:var(--mkg);color:#fff;font:900 12px/18px Arial,sans-serif;text-align:center;z-index:3;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,45,120,.3),0 2px 6px rgba(0,0,0,.35)}
+
+/* ───────── 모형 화면(실제 앱 모양 유지) ───────── */
+/* 모형: 구글 시트 */
+.gs-top{display:flex;align-items:center;gap:8px;padding:6px 10px 2px}
+.gs-logo{width:18px;height:22px;background:#0f9d58;border-radius:2px;position:relative}
+.gs-logo::after{content:"";position:absolute;left:4px;right:4px;top:8px;height:9px;border:1.5px solid #fff;border-radius:1px}
+.gs-title{font-size:15px}
+.gs-menu{display:flex;gap:0;padding:0 6px 4px 30px;flex-wrap:nowrap;white-space:nowrap;font-size:11.5px}
+.gs-menu span{padding:2px 4px;border-radius:4px}
+.gs-menu span.on{background:#e8eaed}
+.gs-bar{height:30px;background:#f1f3f4;border-radius:15px;margin:2px 10px 4px}
+.gs-fx{display:flex;gap:6px;align-items:center;border-top:1px solid #e0e0e0;padding:3px 10px;color:#5f6368;font-size:11.5px}
+.gs-grid{border-collapse:collapse;width:100%;table-layout:fixed}
+.gs-grid th{background:#f8f9fa;color:#5f6368;font-weight:400;font-size:11px;border:1px solid #e2e3e3;height:20px}
+.gs-grid th.rn{width:30px}
+.gs-grid td{border:1px solid #e2e3e3;height:22px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.gs-grid tr.h td{font-weight:700;background:#eef2f8}
+.gs-tabs{display:flex;gap:2px;padding:4px 10px;background:#f8f9fa;border-top:1px solid #e0e0e0;font-size:11.5px}
+.gs-tabs span{padding:3px 10px;border-radius:4px 4px 0 0;color:#444}
+.gs-tabs span.on{background:#fff;color:#188038;font-weight:700;box-shadow:inset 0 -2px #188038}
+.dd{position:absolute;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(60,64,67,.3),0 6px 20px rgba(60,64,67,.15);padding:6px 0;z-index:4;min-width:170px}
+.dd div{padding:5px 14px;white-space:nowrap}
+.dd div.on{background:#e8f0fe}
+.dd hr{border:none;border-top:1px solid #e0e0e0;margin:4px 0}
+.cb{display:inline-block;width:12px;height:12px;border:1.5px solid #5f6368;border-radius:2px;vertical-align:middle}
+.cb.on{background:#1a73e8;border-color:#1a73e8;position:relative}
+.cb.on::after{content:"✓";color:#fff;font-size:10px;position:absolute;left:1px;top:-3px}
+.dlg-back{position:absolute;inset:0;background:rgba(32,33,36,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+.dlg{background:#fff;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.3);padding:18px 20px;width:76%;max-width:420px}
+.dlg h4{font-size:15px;font-weight:500;margin-bottom:8px}
+.dlg .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.gbtn{display:inline-block;padding:6px 14px;border-radius:4px;font-weight:600;color:#1a73e8}
+.gbtn.p{background:#1a73e8;color:#fff}
+.sidebar{position:absolute;top:0;right:0;bottom:0;width:36%;background:#fff;border-left:1px solid #dadce0;box-shadow:-2px 0 6px rgba(0,0,0,.08);padding:10px;z-index:4}
+.sidebar .sb-t{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.sidebar button{all:unset;display:block;border:1px solid #c9d1dd;border-radius:6px;padding:5px 8px;margin:4px 0;font-size:11.5px}
+.sidebar button.main{background:#0b1f4b;color:#fff}
+.sidebar .msg{background:#f3f5f7;border-radius:6px;padding:6px;font-size:11px;margin-top:8px;white-space:pre-wrap}
+/* 모형: Apps Script 편집기 */
+.as{display:grid;grid-template-columns:44px 150px 1fr;min-height:250px;background:#fff}
+.as-rail{background:#f8f9fa;border-right:1px solid #e0e0e0;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px;font-size:15px;color:#5f6368}
+.as-files{border-right:1px solid #e0e0e0;padding:8px}
+.as-files .h{display:flex;justify-content:space-between;color:#5f6368;font-size:11.5px;margin-bottom:6px}
+.as-files .f{padding:4px 6px;border-radius:4px;font-size:12px}
+.as-files .f.on{background:#e8f0fe;color:#1967d2}
+.as-main{display:flex;flex-direction:column;min-width:0}
+.as-tool{display:flex;align-items:center;gap:16px;padding:6px 10px;border-bottom:1px solid #e0e0e0;color:#5f6368;flex-wrap:wrap}
+.as-tool .run{color:#1a73e8;font-weight:600}
+.as-tool .sel{border:1px solid #dadce0;border-radius:4px;padding:1px 8px;color:#202124;min-width:110px}
+.as-code{font-family:Consolas,monospace;font-size:11.5px;padding:8px 10px;white-space:pre;overflow:hidden;color:#202124;flex:1;line-height:1.55}
+.as-code .ln{color:#9aa0a6;display:inline-block;width:20px}
+.as-code .k{color:#a142f4}.as-code .s{color:#188038}.as-code .c{color:#80868b}
+.as-log{border-top:1px solid #e0e0e0;font-size:11.5px;padding:6px 10px;background:#fff}
+.as-log .lh{font-weight:700;margin-bottom:2px}
+.as-log .row{display:flex;gap:14px;color:#3c4043}
+.as-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #e0e0e0}
+.as-head .logo{width:20px;height:20px;border-radius:4px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc04 0 75%,#ea4335 0)}
+.as-head .pn{font-size:15px}
+/* 모형: 구글 로그인 창 */
+.gw{max-width:480px;margin:0 auto;padding:22px 26px;font-size:13px}
+.gw .glogo{font:600 20px Arial;letter-spacing:-1px;margin-bottom:8px}
+.gw .glogo b:nth-child(1){color:#4285f4}.gw .glogo b:nth-child(2){color:#ea4335}.gw .glogo b:nth-child(3){color:#fbbc04}.gw .glogo b:nth-child(4){color:#4285f4}.gw .glogo b:nth-child(5){color:#34a853}.gw .glogo b:nth-child(6){color:#ea4335}
+.gw h4{font-size:19px;font-weight:400;margin:6px 0 10px}
+.gw .acct{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0e0e0;padding:10px 4px}
+.gw .av{width:28px;height:28px;border-radius:50%;background:#7e57c2;color:#fff;display:flex;align-items:center;justify-content:center}
+.gw .warnicon{font-size:30px;color:#d93025}
+.gw .lnk{color:#1a73e8;font-weight:600}
+.gw .perm{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #eee;padding:7px 0}
+.gw .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+/* 모형: Gmail */
+.gm{padding:12px 16px}
+.gm .subj{font-size:17px;margin-bottom:8px}
+.gm .from{display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#5f6368}
+.gm .body{white-space:pre-wrap;font-size:13px;border-top:1px solid #eee;padding-top:10px}
+/* 모형 화면 맞춤 축소 + 크게 보기 */
+.mock-fit{position:relative;overflow:hidden}
+.mock-fit>.mock{transform-origin:0 0;position:absolute;left:0;top:0}
+figure.shot.zoomable{cursor:zoom-in}
+.zoom-hint{display:none}
+figure.shot.zoomable .zoom-hint{display:inline}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(10,15,30,.86);display:flex;flex-direction:column}
+.lightbox .lb-top{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-size:14px;gap:10px}
+.lightbox .lb-top button{font:inherit;font-weight:800;background:#fff;color:#33369a;border:none;border-radius:8px;padding:8px 16px;min-height:40px}
+.lightbox .lb-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px 20px}
+.lightbox .lb-body .mock,.lightbox .lb-body img{background:#fff;border-radius:10px;margin:0 auto}
+.lightbox .lb-body img{max-width:none;width:900px}
+.pc-note{display:none}
+@media(max-width:860px){
+  .hero-in,.g2,.g3,.g4,.howto-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-art{display:none}
+  .hero{padding:30px 16px 32px}
+  .cflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .del ul{grid-template-columns:minmax(0,1fr)}
+  .step-b{grid-template-columns:minmax(0,1fr)!important}
+  .step-b>div,.grid>*{min-width:0}
+  .nav .brand{display:none}
+  .nav-inner{padding:0 6px;flex-wrap:nowrap}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:12px 9px;font-size:13.5px}
+  .wrap{padding:22px 14px 48px}
+  .pn-wrap{padding:4px 14px 44px}
+  .step{border-radius:20px}
+  .step-h{padding:13px 14px 10px;gap:8px}.step-h h3{font-size:16px;flex-basis:100%;order:3}
+  .prog{margin:0 14px}
+  .step-b{padding:12px 12px 16px;gap:14px}
+  ol.do>li{font-size:14.5px;overflow-wrap:anywhere;padding-left:46px}
+  .ui,kbd,.kbd{white-space:normal}
+  table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13.5px}
+  .copy-btn,.file-btn{padding:9px 14px;font-size:12.5px;min-height:38px}
+  .code pre{font-size:12px;max-height:260px}
+  .flow .fs{min-width:calc(50% - 20px)}
+  .flow .ar{display:none}
+  .pc-note{display:block}
+  .pagenav{gap:10px}
+  .pnbtn{padding:12px 14px;border-radius:16px}
+  .pnbtn .pnt{font-size:13px}
+}
+@media print{
+  .nav,.tabs,.pagenav,.pn-wrap,.copy-btn,.file-btn,.tog{display:none!important}
+  .page{display:block!important}
+  .step,.pbox,.card,.del{break-inside:avoid;box-shadow:none}
+  .hero,.step-h .no,ol.do>li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .code pre{max-height:none;white-space:pre-wrap}
+  .quiz .ans{display:block}
+  .page+.page{break-before:page}
+}
+@media(prefers-reduced-motion:reduce){.tile,.orb{animation:none!important}.fl[data-go]:hover{transform:none}}
+.sidebar .mk::after{right:-3px;top:-8px}
+/* ── 범용 모형: 앱 창 / AI 대화 / 버튼 ── */
+.win-top{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #e0e0e0}
+.win-icon{width:18px;height:18px;border-radius:4px}
+.win-title{font-size:14px}
+.win-body{padding:10px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:12px;background:#faf9f7}
+.chat .msg{max-width:84%;padding:8px 12px;border-radius:12px;font-size:12.5px;white-space:pre-wrap;line-height:1.5}
+.chat .msg.user{align-self:flex-end;background:#e8eef8;color:#15181d}
+.chat .msg.ai{align-self:flex-start;background:#fff;border:1px solid #e4e7eb}
+.chat .inbox{display:flex;gap:6px;align-items:center;border:1px solid #d6d9de;border-radius:12px;padding:8px 10px;background:#fff;margin-top:4px;color:#5f6368}
+.chat .inbox .send{margin-left:auto;background:#c96442;color:#fff;border-radius:8px;padding:2px 10px}
+.mbtn{display:inline-block;padding:4px 12px;border-radius:6px;border:1px solid #c9d1dd;background:#fff;font-size:12px}
+.mbtn.p{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.minput{display:block;border:1px solid #c9d1dd;border-radius:6px;padding:5px 8px;color:#5f6368;margin:4px 0}
+
+/* ── 캔바 모형 (mocks_canva.py) ── */
+.cv-top{display:flex;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(90deg,#00c4cc,#5b3fe0 55%,#7d2ae8);color:#fff;font-size:12px;position:relative;z-index:4}
+.cv-top .m{padding:2px 6px;border-radius:4px;position:relative;white-space:nowrap}
+.cv-top .m.on{background:rgba(255,255,255,.25)}
+.cv-top .dd{color:#202124}
+.cv-top .ttl{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;opacity:.95}
+.cv-top .share{background:#fff;color:#4b2bb3;font-weight:700;border-radius:6px;padding:3px 10px;white-space:nowrap}
+.cv-body{display:flex;min-height:286px;position:relative;background:#ebecf0}
+.cv-rail{width:56px;flex-shrink:0;background:#fff;border-right:1px solid #e3e3e8;display:flex;flex-direction:column;gap:3px;padding:6px 0;align-items:center;font-size:9.5px;color:#4a4f5a}
+.cv-rail>span{display:flex;flex-direction:column;align-items:center;padding:3px 1px;border-radius:6px;width:50px;text-align:center;line-height:1.15}
+.cv-rail i{font-style:normal;font-size:13px}
+.cv-rail .on{background:#f0ebff;color:#5a32d6}
+.cv-rail .create{background:#7d2ae8;color:#fff;border-radius:10px;font-weight:700;padding:4px 1px;margin-bottom:4px}
+.cv-panel{width:150px;flex-shrink:0;border-right:1px solid #e3e3e8;padding:10px;background:#fff;font-size:11.5px}
+.cv-panel .ph{font-weight:700;margin-bottom:6px}
+.cv-panel .pbtn{display:block;border-radius:6px;padding:6px 8px;margin:5px 0;background:#f2f3f5}
+.cv-panel .pbtn.big{font-size:15px;font-weight:900}
+.cv-panel .pbtn.mid{font-size:13px;font-weight:700}
+.cv-panel .sw{display:inline-block;width:24px;height:24px;border-radius:6px;margin:3px;vertical-align:middle;border:1px solid #d5d7dd}
+.cv-panel .sw.add{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative}
+.cv-stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 10px;gap:6px;min-width:0}
+.cv-stage.row{flex-direction:row;justify-content:center;align-items:flex-start;gap:12px;padding-top:16px}
+.cv-tool{align-self:stretch;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:4px 8px;display:flex;gap:7px;align-items:center;font-size:11px;white-space:nowrap;flex-wrap:wrap}
+.cv-tool .f{border:1px solid #d5d7dd;border-radius:4px;padding:1px 6px}
+.cv-tool .swc{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;border:1px solid #c9ccd3}
+.cv-pbar{align-self:stretch;display:flex;justify-content:space-between;color:#5f6368;font-size:10.5px}
+.cv-add{align-self:stretch;text-align:center;background:#fff;border-radius:6px;padding:4px;font-size:11px;color:#3c4043}
+.cv-pg{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#5f6368}
+.cv-card{width:190px;height:190px;background:#0b1f4b;color:#fff;position:relative;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);font-family:'Noto Sans KR','Malgun Gothic',sans-serif;flex-shrink:0;text-align:left}
+.cv-card.sm{width:160px;height:160px;padding:12px}
+.cv-card.blank{background:#fff}
+.cv-card .org{font-size:8.5px;color:#e8cd8a;font-weight:700}
+.cv-card .tt{font-size:17px;font-weight:900;line-height:1.25;margin-top:30px}
+.cv-card.sm .tt{font-size:15px;margin-top:24px}
+.cv-card .dt{display:inline-block;margin-top:10px;background:#c9a24b;color:#0b1f4b;font-weight:800;font-size:9.5px;border-radius:999px;padding:2px 9px}
+.cv-card .lab{display:inline-block;font-size:10px;color:#e8cd8a;font-weight:800;margin-top:16px}
+.cv-card ul{list-style:none;margin-top:8px;font-size:10.5px;line-height:1.7}
+.cv-card.sm ul{font-size:9.5px}
+.cv-card ul li::before{content:"• ";color:#e8cd8a}
+.cv-card .ft{position:absolute;left:14px;right:14px;bottom:10px;font-size:7.5px;color:rgba(255,255,255,.8);border-top:1px solid rgba(255,255,255,.3);padding-top:5px}
+.cv-card .logo{position:absolute;right:12px;top:10px;width:24px;height:24px;border:1px dashed rgba(255,255,255,.6);border-radius:50%;font-size:6.5px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8)}
+.cv-card .sel{outline:1.5px solid #8b3dff;outline-offset:2px}
+.cv-card .lock::after{content:" 🔒";font-size:8px}
+.cv-pop{position:absolute;background:#fff;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:12px;z-index:5;font-size:11.5px;color:#202124}
+.cv-pop .ph{font-weight:700;font-size:13px;margin-bottom:8px}
+.cv-pop .it{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px}
+.cv-pop .it.on{background:#f0ebff}
+.cv-pop .row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.cv-pop .inp{border:1px solid #c9ccd3;border-radius:6px;padding:4px 8px;min-width:60px;display:inline-block}
+.cv-pop .pbtn{display:block;text-align:center;background:#7d2ae8;color:#fff;font-weight:700;border-radius:6px;padding:6px;margin-top:8px}
+.cv-pop .ic{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:56px;font-size:10px;text-align:center}
+.cv-pop .ic i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#f2f3f5;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cvh-main{flex:1;padding:16px;background:linear-gradient(135deg,#e6f8fa,#efe9ff);min-width:0}
+.cvh-main h4{text-align:center;font-size:17px;font-weight:800;margin:6px 0 10px}
+.cvh-search{background:#fff;border-radius:999px;padding:7px 14px;color:#6b7280;border:1px solid #d9d4f5;margin:0 20px}
+.cvh-chips{display:flex;gap:10px;justify-content:center;margin:14px 0;font-size:10.5px;color:#3c4043;flex-wrap:wrap}
+.cvh-chips span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cvh-chips i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.cvh-recent{font-weight:700;font-size:12px;margin-top:6px}
+.cvh-thumbs{display:flex;gap:10px;margin-top:6px;font-size:10px;color:#3c4043}
+.cvh-thumbs div{display:flex;flex-direction:column;gap:3px}
+.cvh-thumbs b{display:block;width:84px;height:84px;border-radius:6px;background:#0b1f4b}
+/* 코드 상자 줄바꿈(긴 안내문·프롬프트용) */
+.code.wraptext pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* 블록 요소용 빨간 번호 */
+div.mk{display:block}
+/* AI 대화: 새 채팅(빈 화면) */
+.chat .hello{text-align:center;color:#3c4043;font-size:15px;padding:26px 0 14px}
+.chat .hello b{display:block;font-size:20px;color:#15181d;margin-bottom:4px}
+
+/* 점토(클레이) 3D 모션 레이어 — lessonkit.build(clay=True, 기본값)가 lesson.css 뒤에 붙인다. 끄려면 build(..., clay=False) */
+/* ───── 점토(클레이) 3D 모션 레이어 ───── */
+:root{--clay-in-hi:inset 0 6px 10px rgba(255,255,255,.95);--clay-in-lo:inset 0 -8px 14px rgba(110,90,200,.16)}
+.hero-in{position:relative;z-index:1}
+/* 히어로 배경의 큰 점토 덩어리 */
+.hero::before,.hero::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:58% 42% 55% 45%/50% 60% 40% 50%;
+  animation:clayblob 14s ease-in-out infinite}
+.hero::before{width:300px;height:260px;left:-90px;bottom:-120px;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0,rgba(214,204,255,.75) 35%,rgba(160,140,255,.35) 75%,transparent 76%)}
+.hero::after{width:220px;height:200px;right:-60px;top:-80px;animation-delay:-6s;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0,rgba(255,205,225,.75) 35%,rgba(255,150,190,.3) 75%,transparent 76%)}
+@keyframes clayblob{0%,100%{border-radius:58% 42% 55% 45%/50% 60% 40% 50%;transform:translate(0,0) rotate(0)}
+  33%{border-radius:45% 55% 40% 60%/60% 45% 55% 40%;transform:translate(14px,-10px) rotate(8deg)}
+  66%{border-radius:52% 48% 62% 38%/42% 56% 44% 58%;transform:translate(-8px,8px) rotate(-6deg)}}
+
+/* 히어로 판: 마우스를 따라 3D로 기움 */
+.hero-art{perspective:900px}
+.art{transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-8deg));transform-style:flat;transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  border-radius:36px;box-shadow:0 40px 70px -30px rgba(105,85,175,.55),var(--clay-in-hi),inset 0 -14px 26px rgba(120,100,210,.14)}
+.art::before{content:"";position:absolute;width:64px;height:26px;left:28%;bottom:16px;border-radius:999px;
+  background:linear-gradient(180deg,#ffe3a6,#ffc35c);box-shadow:0 10px 16px -8px rgba(230,150,40,.6),inset 0 4px 5px rgba(255,255,255,.8),inset 0 -5px 7px rgba(200,120,20,.35);
+  animation:claywobble 5s ease-in-out infinite;animation-delay:-1.5s}
+.art::after{content:"";position:absolute;width:30px;height:30px;left:62%;top:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0,#b9f0de 35%,#3cc39f 100%);box-shadow:0 10px 14px -8px rgba(30,150,120,.6),inset 0 -4px 6px rgba(20,110,90,.3);
+  animation:claybounce 3.2s cubic-bezier(.3,0,.3,1) infinite}
+
+/* 타일: 말랑한 점토 블록 + 스쿼시·스트레치 + 시차 */
+.tile{border-radius:30px;border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 26px 34px -18px rgba(90,80,160,.5),0 6px 10px -6px rgba(90,80,160,.25),var(--clay-in-hi),var(--clay-in-lo);
+  animation:claysquash 6.5s cubic-bezier(.45,0,.35,1) infinite;transform-origin:50% 100%;
+  translate:calc(var(--mx,0) * var(--depth,10px)) calc(var(--my,0) * var(--depth,10px));transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.tile.a{--depth:14px}.tile.b{--depth:22px}.tile.c{--depth:10px}.tile.d{--depth:18px}
+.tile .ti{display:inline-block;filter:drop-shadow(0 6px 5px rgba(80,60,150,.28));animation:claybob 3.4s cubic-bezier(.45,0,.35,1) infinite;transform-origin:50% 100%}
+.tile.b .ti{animation-delay:-.8s}.tile.c .ti{animation-delay:-1.6s}.tile.d .ti{animation-delay:-2.4s}
+.tile:hover{animation-play-state:paused;scale:1.06 .94;transition:scale .25s cubic-bezier(.3,1.6,.5,1),translate .4s}
+@keyframes claysquash{
+  0%,100%{transform:translateY(0) rotate(-2deg) scale(1.05,.95)}
+  12%{transform:translateY(-6px) rotate(-1deg) scale(.96,1.05)}
+  45%{transform:translateY(-16px) rotate(2deg) scale(1,1)}
+  78%{transform:translateY(-4px) rotate(0deg) scale(.97,1.04)}
+  90%{transform:translateY(0) rotate(-2deg) scale(1.07,.93)}}
+@keyframes claybob{0%,100%{transform:translateY(0) scale(1.08,.92)}20%{transform:translateY(-3px) scale(.94,1.07)}
+  50%{transform:translateY(-7px) rotate(-6deg) scale(1,1)}80%{transform:translateY(-2px) rotate(4deg) scale(.96,1.04)}}
+@keyframes claybounce{0%,100%{transform:translateY(0) scale(1.25,.78)}15%{transform:translateY(-6px) scale(.9,1.12)}
+  50%{transform:translateY(-34px) scale(1,1)}85%{transform:translateY(-4px) scale(.92,1.1)}}
+@keyframes claywobble{0%,100%{transform:rotate(-8deg) scale(1,1)}25%{transform:rotate(4deg) scale(1.08,.92)}
+  50%{transform:rotate(10deg) scale(.95,1.06)}75%{transform:rotate(-2deg) scale(1.05,.95)}}
+
+/* 구슬: 꿀렁이는 점토 덩어리 */
+.orb{animation:claybounce 4.6s cubic-bezier(.3,0,.3,1) infinite,clayshape 7s ease-in-out infinite}
+.o1{box-shadow:0 18px 24px -12px rgba(106,85,232,.65),inset 0 -8px 12px rgba(70,50,190,.35),inset 0 6px 8px rgba(255,255,255,.7)}
+.o2{animation-duration:5.4s,8s;box-shadow:0 14px 20px -10px rgba(255,110,170,.6),inset 0 -5px 8px rgba(220,60,130,.3)}
+.o3{animation-duration:3.8s,6s;box-shadow:0 12px 16px -8px rgba(255,140,80,.6),inset 0 -5px 7px rgba(210,100,40,.35)}
+@keyframes clayshape{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%}33%{border-radius:58% 42% 52% 48%/46% 56% 44% 54%}
+  66%{border-radius:44% 56% 46% 54%/56% 44% 58% 42%}}
+
+/* 강조 글자: 점토 반죽처럼 천천히 섞이는 그라데이션 */
+.hero h1 em{background-size:200% 100%;animation:claysheen 6s ease-in-out infinite}
+@keyframes claysheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* 꼬리표·칩: 말랑한 알약 */
+.hero .eb,.pills span{box-shadow:0 10px 18px -10px rgba(110,90,200,.5),inset 0 3px 4px rgba(255,255,255,.95),inset 0 -4px 6px rgba(110,90,200,.12)}
+.pills span{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pills span:hover{transform:translateY(-3px) scale(1.06,.95)}
+
+/* 카드류: 점토 판 + 누르면 쏙 */
+.card,.howto-card,.step,.quiz details,.pnbtn,.stepchips a{
+  box-shadow:0 18px 32px -22px rgba(90,80,160,.55),0 3px 8px -4px rgba(90,80,160,.15),var(--clay-in-hi),inset 0 -6px 12px rgba(110,90,200,.08)}
+.card,.howto-card{transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.card:hover,.howto-card:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.015)}
+.card .ic,.howto-card .hc-ico,.fl .ico{display:inline-block;filter:drop-shadow(0 5px 4px rgba(80,60,150,.25));transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.card:hover .ic,.howto-card:hover .hc-ico,.fl:hover .ico{transform:translateY(-5px) rotate(-8deg) scale(1.15,.92)}
+.fl{box-shadow:0 20px 30px -18px rgba(90,80,160,.5),inset 0 5px 9px rgba(255,255,255,.85),inset 0 -8px 14px rgba(90,80,160,.12);
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fl:hover{transform:translateY(-8px) scale(1.04,.97)}
+.fl:active{transform:translateY(-2px) scale(1.07,.9)}
+
+/* 단계 번호·점: 눌러 빚은 점토 버튼 */
+.step-h .no,.stepchips .sn,ol.do>li::before{box-shadow:0 8px 14px -8px var(--ash,rgba(90,80,160,.6)),inset 0 3px 4px rgba(255,255,255,.45),inset 0 -4px 6px rgba(0,0,0,.18)}
+.step:hover .step-h .no{animation:claypop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes claypop{0%{transform:scale(1)}30%{transform:scale(1.18,.84)}55%{transform:scale(.9,1.12)}80%{transform:scale(1.04,.97)}100%{transform:scale(1)}}
+
+/* 버튼: 누르면 납작해지는 점토 */
+.pnbtn,.copy-btn,.file-btn,.stepchips a{transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.pnbtn:hover:not(:disabled){transform:translateY(-3px)}
+.pnbtn:active:not(:disabled),.copy-btn:active,.file-btn:active,.stepchips a:active{transform:translateY(1px) scale(1.03,.94);
+  box-shadow:0 4px 8px -6px rgba(90,80,160,.5),inset 0 -2px 4px rgba(255,255,255,.8),inset 0 4px 8px rgba(90,80,160,.2)}
+
+/* 스크롤 등장: 퐁 하고 튀어나오기(JS가 clay-pre를 붙였을 때만 숨김) */
+.clay-pre{opacity:0;transform:translateY(26px) scale(.96,1.04)}
+.clay-in{animation:clayrise .7s cubic-bezier(.25,1.4,.45,1) both}
+@keyframes clayrise{0%{opacity:0;transform:translateY(26px) scale(.94,1.06)}55%{opacity:1;transform:translateY(-4px) scale(1.02,.97)}
+  80%{transform:translateY(1px) scale(.995,1.01)}100%{opacity:1;transform:none}}
+
+@media(max-width:860px){.hero::before{width:200px;height:180px}.hero::after{width:150px;height:140px}}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after,.art::before,.art::after,.tile,.tile .ti,.orb,.hero h1 em{animation:none!important}
+  .art{transform:none}.clay-pre{opacity:1;transform:none}.clay-in{animation:none}}
+@media print{.clay-pre{opacity:1!important;transform:none!important}.hero::before,.hero::after{display:none}}
+
+/* 교안 전용 */
+
+/* ── 60대 눈높이: 큰 글씨·넓은 줄 간격 ── */
+body{font-size:17.5px}
+.step-h h3{font-size:20.5px}
+.goal{font-size:16.5px;color:#3b3e5c}
+ol.do>li{font-size:17.5px;padding:13px 16px 13px 56px;line-height:1.7}
+ol.do>li strong{font-size:17.5px}
+ol.do>li .sub{font-size:15.5px;margin-top:3px}
+.okline,.stuck{font-size:16.5px;line-height:1.7}
+.box{font-size:16.5px;line-height:1.75}
+.lec p,.lec{font-size:16.5px}
+.card{font-size:15.5px}.card h3{font-size:17px}
+.del li{font-size:16px}
+.quiz summary{font-size:16.5px}.quiz .ans{font-size:16px}
+table th,table td{font-size:15.5px;line-height:1.65}
+.ui{font-size:1em;padding:1px 7px}
+kbd{font-size:.92em}
+/* 실제 캡처 그림 */
+.mock:has(.real){min-height:0;background:#f1f0f6}
+.real{display:flex;justify-content:center;padding:8px 0}
+.real img{display:block;max-width:100%;height:auto;border-radius:10px;box-shadow:0 10px 24px -14px rgba(40,30,90,.5)}
+/* 어두운 편집 판 모형 */
+.dp{width:300px;background:#232323;color:#fff;border-radius:10px;padding:10px 12px;font-family:'Malgun Gothic',sans-serif}
+.dp .h{font-weight:700;font-size:13px;padding:4px 0 8px;border-bottom:1px solid #3a3a3a;margin-bottom:6px}
+.dp .r{display:flex;align-items:center;gap:8px;padding:8px 6px;font-size:13px;border-radius:6px}
+.dp .r b{flex:1;font-weight:600}.dp .r.off b{color:#9a9a9a}
+.dp .eye{font-size:14px}.dp .r.off .eye{opacity:.55}
+.navprev{display:flex;gap:16px;justify-content:center;padding:12px;background:#fff;border-bottom:1px solid #e6e6e6;font-size:14px;color:#222}
+.popm{position:relative;width:440px;margin:18px auto;background:#fff;border-radius:16px;box-shadow:0 16px 40px -10px rgba(0,0,0,.45);padding:22px 24px;font-family:'Malgun Gothic',sans-serif}
+.popm h5{font-size:17px;line-height:1.4;margin:0 0 10px}
+.popm .x{position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:50%;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:15px}
+.popm .cta{background:#d8551d;color:#fff;border-radius:8px;padding:10px;text-align:center;font-weight:700;margin-top:12px}
+.popm .ns{text-align:center;color:#888;font-size:12px;text-decoration:underline;margin-top:8px}
+.bigsave{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#e6f8fb,#eef1ff);border:2px solid #39b5c8;border-radius:18px;padding:16px 20px;margin:18px 0;font-size:17px;line-height:1.6}
+.bigsave .s{flex:none;background:#2fb1c4;color:#fff;font-weight:900;border-radius:10px;padding:8px 14px;box-shadow:inset 0 3px 4px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.15),0 8px 14px -8px rgba(30,140,160,.8)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner"><div class="brand"><div class="logo">쑬</div><div><div class="bt">메뉴 관리 안내서</div><div class="bs">쑬딴스북 사장님용</div></div></div><div class="tabs"><button class="tab t-home" data-p="home">처음에</button><button class="tab t-g" data-p="p1"><span class=tnum>1</span>열기</button><button class="tab t-p" data-p="p2"><span class=tnum>2</span>읽기</button><button class="tab t-o" data-p="p3"><span class=tnum>3</span>보이기</button><button class="tab t-o" data-p="p4"><span class=tnum>4</span>설정</button><button class="tab t-o" data-p="p5"><span class=tnum>5</span>순서</button><button class="tab t-o" data-p="p6"><span class=tnum>6</span>새 메뉴</button><button class="tab t-g" data-p="p7"><span class=tnum>7</span>내용</button><button class="tab t-t" data-p="ap"><span class=tnum>부록</span>막힐 때</button></div></div></nav>
+<main class="page acc-home" id="home"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">✦ 쑬딴스북 사장님용 · 천천히 따라 하는 안내서 · 하루 30분씩 4일</div><h1>메뉴 페이지 관리,<br><em>천천히 따라 하기</em></h1><p>홈페이지 위쪽 메뉴를 보이게·숨기게 하고, 이름과 순서를 바꾸고, 새 메뉴를 만드는 방법을 실제 화면 그대로 한 단계씩 안내합니다.</p><div class="pills"><span>보이기·숨기기</span><span>이름·주소 바꾸기</span><span>순서 바꾸기</span><span>새 메뉴 만들기</span><span>저장하기</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">👁️</span>보이기</div><div class="tile b"><span class="ti">✏️</span>이름</div><div class="tile c"><span class="ti">↕️</span>순서</div><div class="tile d"><span class="ti">💾</span>저장</div></div></div></div></div><div class="wrap"><div class="howto"><h3>📘 이 교안 사용법: 보고, 복사하고, 붙여넣기</h3><div class="howto-grid"><div class="howto-card"><div class="hc-ico">🐢</div><h4>① 천천히 한 줄씩</h4><p>번호 하나 = 동작 하나입니다. 한 줄 하고, 화면을 보고, 다음 줄로 넘어가세요.</p></div><div class="howto-card"><div class="hc-ico">🔴</div><h4>② 분홍 번호 = 누를 곳</h4><p>글의 번호와 그림 속 분홍 동그라미 번호가 같습니다. 그 자리를 누르면 됩니다.</p></div><div class="howto-card"><div class="hc-ico">✅</div><h4>③ 초록 상자로 확인</h4><p>‘성공하면’ 상자에 적힌 화면이 보이면 잘하신 겁니다. 안 보이면 노란 ‘막히면’ 상자를 읽어 주세요.</p></div><div class="howto-card"><div class="hc-ico">🔍</div><h4>④ 그림은 크게</h4><p>그림을 누르면 크게 볼 수 있습니다. 글씨가 작으면 키보드 Ctrl 을 누른 채 마우스 휠을 위로 굴리세요.</p></div></div></div><div class="bigsave"><span class="s">✓ 저장하기</span><span>바꾼 뒤에는 반드시 화면 <b>오른쪽 맨 위 하늘색 [✓ 저장하기]</b>를 눌러야 손님 화면에 반영됩니다.</span></div><div class="eyebrow">COURSE</div><h2 class="sec">오늘의 순서<small>카드를 누르면 그 장으로 갑니다</small></h2><div class="flow"><div class="fs"><b>1장</b>편집 화면 열기</div><div class="ar">→</div><div class="fs"><b>2장</b>메뉴 목록 읽기</div><div class="ar">→</div><div class="fs"><b>3장</b>보이기·숨기기</div><div class="ar">→</div><div class="fs"><b>4장</b>이름·주소·공개 바꾸기</div><div class="ar">→</div><div class="fs"><b>5장</b>순서·묶기</div><div class="ar">→</div><div class="fs"><b>6장</b>새 메뉴 만들기</div><div class="ar">→</div><div class="fs"><b>7장</b>내용 고치러 가기</div></div><h2 class="sec">이 안내서로 할 수 있게 되는 일</h2><div class="grid g4"><div class="card"><div class="ic">👁️</div><h3>메뉴 보이기·숨기기</h3>손님 화면 위쪽 메뉴줄에 ‘책’, ‘카페’ 같은 메뉴를 보이게 하거나 감춥니다.</div><div class="card"><div class="ic">✏️</div><h3>이름·주소 바꾸기</h3>메뉴 이름(예: 소개 → 쑬딴스북 이야기)과 인터넷 주소를 바꿉니다.</div><div class="card"><div class="ic">↕️</div><h3>순서 바꾸고 묶기</h3>메뉴 순서를 끌어서 옮기고, 여러 메뉴를 한 묶음으로 모읍니다.</div><div class="card"><div class="ic">➕</div><h3>새 메뉴 만들기</h3>새 메뉴 페이지를 만들고, 다 꾸밀 때까지 숨겨 둡니다.</div></div><h2 class="sec">하루 30분씩 나눠서<small>한꺼번에 다 하지 않으셔도 됩니다</small></h2><table class="t"><tr><th>날</th><th>할 일</th><th>시간</th></tr><tr><td>1일째</td><td>1장 편집 화면 열기 · 2장 메뉴 목록 읽기</td><td>30분</td></tr><tr><td>2일째</td><td>3장 보이기·숨기기 (가장 자주 쓰는 일)</td><td>30분</td></tr><tr><td>3일째</td><td>4장 이름·주소·공개 바꾸기</td><td>30분</td></tr><tr><td>4일째</td><td>5장 순서·묶기 · 6장 새 메뉴 · 7장 내용 고치러 가기</td><td>40분</td></tr></table><h2 class="sec">지금 우리 사이트 메뉴 상태<small>2026. 12. 15. 관리자 화면에서 확인한 내용입니다</small></h2><table class="t"><tr><th>구분</th><th>메뉴</th></tr><tr><td>👁️ 손님에게 보이는 메뉴</td><td>홈(맨 앞 고정) · 상품 · 콘텐츠 · 고객센터 · 쑬딴TV · 소개</td></tr><tr><td>🙈 숨겨 둔 메뉴</td><td>런링크 · 책 · 신간 · 작가 · 카페</td></tr></table><div class="lec"><div class="lh">💡 오늘 꼭 기억할 한 문장</div><p><strong>“바꾸고 → 저장하고 → 새 탭에서 확인한다.”</strong></p><p>이 세 가지만 기억하시면 어떤 메뉴 일도 할 수 있습니다.</p></div><div class="box warn"><b>세 가지 약속</b> ① 바꾼 뒤에는 꼭 <b>[저장하기]</b>.<br>② 필요 없는 메뉴는 <b>지우지 말고 숨기기</b>(눈 모양을 누르면 다시 살릴 수 있습니다).<br>③ 주소(URL)는 꼭 필요할 때만 바꾸기(예전에 카톡으로 보낸 링크가 안 열릴 수 있습니다).</div><div class="box info"><b>준비물</b> 컴퓨터(PC) · 크롬 인터넷 창 · 쑬딴스북 관리자 로그인이 되어 있는 상태 · 마우스</div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" disabled><span class="pnl">← 이전</span><span class="pnt">—</span></button><button class="pnbtn next" type="button" data-go="p1"><span class="pnl">다음 →</span><span class="pnt">1장 · 편집 화면 열기</span></button></div></div></main><main class="page acc-g" id="p1"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">1장 · 약 10분</div><h1>편집 화면<br><em>열어 보기</em></h1><p>관리자 화면에서 ‘디자인 편집’을 누르면 홈페이지를 고치는 편집 화면이 열립니다.</p><div class="pills"><span>디자인 편집</span><span>광고 창 닫기</span><span>화면 구성</span><span>메뉴 페이지 관리</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🏠</span>관리자</div><div class="tile b"><span class="ti">🎨</span>디자인</div><div class="tile c"><span class="ti">✕</span>닫기</div><div class="tile d"><span class="ti">📋</span>메뉴</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s1-1"><span class="sn">1-1</span>관리자 화면에서 ‘디자인 편집’ 누르기</a><a href="#s1-2"><span class="sn">1-2</span>광고 창이 뜨면 ✕로 닫기</a><a href="#s1-3"><span class="sn">1-3</span>편집 화면의 버튼 이름 익히기</a><a href="#s1-4"><span class="sn">1-4</span>‘메뉴 페이지 관리’ 열고 닫아 보기</a></div><section class="step" id="s1-1" data-title="관리자 화면에서 ‘디자인 편집’ 누르기"><div class="step-h"><span class="no">1-1</span><h3>관리자 화면에서 ‘디자인 편집’ 누르기</h3><span class="chip-t">⏱ 3분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b"><div><div class="goal">🎯 홈페이지 모양과 메뉴를 고치는 편집 화면으로 들어갑니다.</div><ol class="do"><li><strong>크롬을 열고 주소창에 sultansbook.com/admin 을 입력한 뒤 Enter</strong><span class="sub">이미 관리자 화면이 열려 있으면 이 줄은 건너뜁니다.</span></li><li><strong>화면 왼쪽 검은 메뉴 위에 마우스를 올리고, 마우스 휠을 아래로 굴리기</strong><span class="sub">‘디자인 편집’이 보일 때까지 천천히 굴립니다.</span></li><li><span class='ui'>디자인 편집</span>을 한 번 누르기</li></ol><div class=okline>화면 맨 위가 <b>검은 띠</b>로 바뀌고, 가운데에 <b>‘현재 관리중인 페이지 홈’</b>이라는 글자가 보이면 성공입니다.</div><div class=stuck>‘디자인 편집’이 안 보이면 주소창에 <b>sultansbook.com/admin/editor</b> 를 바로 입력해도 같은 화면이 열립니다.</div></div><div><figure class="shot" data-shot="m1-01" data-cap="관리자 화면 왼쪽 메뉴의 ‘디자인 편집’"><div class="mock"><div class="real"><img src="img/m1-01.jpg" width="260" height="565" alt="관리자 화면 왼쪽 메뉴의 ‘디자인 편집’" loading="lazy" decoding="async"></div></div><figcaption><span>관리자 화면 왼쪽 메뉴의 ‘디자인 편집’<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m1-01</span></figcaption></figure></div></div></section><section class="step" id="s1-2" data-title="광고 창이 뜨면 ✕로 닫기"><div class="step-h"><span class="no">1-2</span><h3>광고 창이 뜨면 ✕로 닫기</h3><span class="chip-t">⏱ 1분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 편집 화면을 가리는 안내 광고 창을 닫습니다.</div><ol class="do"><li>‘지금 사이트, 브랜드에 맞춰 새로 만들어 드릴까요?’라는 큰 창이 뜨면, 창 <b>오른쪽 맨 위 동그란 ✕</b>를 누르기</li><li><strong>주황색 [무료 제작 신청하기]는 누르지 않습니다.</strong><span class="sub">이 버튼은 런모아의 제작 상담 신청입니다.</span></li></ol><div class=okline>광고 창이 사라지고 홈페이지 화면이 보이면 성공입니다.</div><div class=stuck>창이 다시 뜨면 또 ✕를 누르면 됩니다. 아래 ‘다시 보지 않기’를 누르면 그 뒤로는 덜 보입니다(눌러도 홈페이지에는 아무 영향이 없습니다).</div></div><div><figure class="shot" data-shot="m1-02" data-cap="편집 화면을 열면 뜨는 광고 창(모형)"><div class="mock"><div class="popm"><span class="x"><span class="mk" data-n="1">✕</span></span><h5>지금 사이트, 브랜드에 맞춰<br>새로 만들어 드릴까요?</h5><div style="font-size:12.5px;color:#555">전문가가 직접 다시 제작해 드려요.</div><div class="cta">무료 제작 신청하기 →</div><div class="ns">다시 보지 않기</div></div></div><figcaption><span>편집 화면을 열면 뜨는 광고 창(모형)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m1-02</span></figcaption></figure></div></div></section><section class="step" id="s1-3" data-title="편집 화면의 버튼 이름 익히기"><div class="step-h"><span class="no">1-3</span><h3>편집 화면의 버튼 이름 익히기</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b"><div><div class="goal">🎯 앞으로 자주 누를 버튼 6가지의 이름과 자리를 압니다.</div><ol class="do"><li><strong>① 관리자 페이지로 돌아가기</strong><span class="sub">편집을 마치고 관리자 화면으로 나갈 때</span></li><li><strong>② PC / 모바일</strong><span class="sub">컴퓨터 화면으로 볼지, 휴대폰 화면으로 볼지 바꿔 보는 단추</span></li><li><strong>③ 현재 관리중인 페이지</strong><span class="sub">지금 고치고 있는 페이지 이름(처음엔 ‘홈’)</span></li><li><strong>④ 에디터 AI</strong><span class="sub">AI에게 글로 부탁해 고치는 기능(이 안내서에서는 쓰지 않습니다)</span></li><li><strong>⑤ ✓ 저장하기 — 가장 중요!</strong><span class="sub">바꾼 내용을 손님 화면에 반영하는 단추</span></li><li><strong>⑥ 왼쪽 검은 단추 4개</strong><span class="sub">영역 추가 · 메뉴 페이지 관리 · 관리자 메뉴 · 템플릿 적용하기</span></li></ol><div class=okline>종이에 ‘저장하기 = 오른쪽 맨 위 하늘색’이라고 적어 두셨으면 성공입니다.</div></div><div><figure class="shot" data-shot="m1-03" data-cap="편집 화면 왼쪽 위: ①②⑥"><div class="mock"><div class="real"><img src="img/m1-03.jpg" width="560" height="262" alt="편집 화면 왼쪽 위: ①②⑥" loading="lazy" decoding="async"></div></div><figcaption><span>편집 화면 왼쪽 위: ①②⑥<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m1-03</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m1-03b" data-cap="편집 화면 오른쪽 위: ③④⑤"><div class="mock"><div class="real"><img src="img/m1-03b.jpg" width="560" height="89" alt="편집 화면 오른쪽 위: ③④⑤" loading="lazy" decoding="async"></div></div><figcaption><span>편집 화면 오른쪽 위: ③④⑤<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m1-03b</span></figcaption></figure></div></div></section><section class="step" id="s1-4" data-title="‘메뉴 페이지 관리’ 열고 닫아 보기"><div class="step-h"><span class="no">1-4</span><h3>‘메뉴 페이지 관리’ 열고 닫아 보기</h3><span class="chip-t">⏱ 2분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 메뉴를 고치는 검은 판을 열고 닫는 법을 익힙니다.</div><ol class="do"><li>왼쪽 검은 단추 중 두 번째 <span class='ui'>메뉴 페이지 관리</span> 누르기</li><li><strong>왼쪽에 ‘메뉴 페이지 관리’라는 검은 판이 열린 것 확인</strong><span class="sub">판 안에 홈, 상품, 콘텐츠… 메뉴 이름이 줄줄이 보입니다.</span></li><li><strong>닫을 때는 판 오른쪽 옆 회색 네모 ✕ 누르기</strong><span class="sub">닫아도 바꾼 내용은 사라지지 않습니다. 저장은 따로 해야 합니다.</span></li></ol><div class=okline>판이 열렸다가 ✕를 누르면 닫히고, 다시 ‘메뉴 페이지 관리’를 누르면 또 열리면 성공입니다.</div></div><div><figure class="shot" data-shot="m1-04" data-cap="왼쪽 단추 ‘메뉴 페이지 관리’"><div class="mock"><div class="real"><img src="img/m1-04.jpg" width="520" height="270" alt="왼쪽 단추 ‘메뉴 페이지 관리’" loading="lazy" decoding="async"></div></div><figcaption><span>왼쪽 단추 ‘메뉴 페이지 관리’<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m1-04</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m1-05" data-cap="열린 ‘메뉴 페이지 관리’ 판과 닫기 ✕"><div class="mock"><div class="real"><img src="img/m1-05.jpg" width="400" height="565" alt="열린 ‘메뉴 페이지 관리’ 판과 닫기 ✕" loading="lazy" decoding="async"></div></div><figcaption><span>열린 ‘메뉴 페이지 관리’ 판과 닫기 ✕<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m1-05</span></figcaption></figure></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>바꾼 내용을 손님 화면에 반영하려면 오른쪽 맨 위 ‘저장하기’를 눌러야 한다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>판을 닫는 것만으로는 저장되지 않습니다.</div></details><details><summary><span class="q">Q2</span>광고 창의 주황색 [무료 제작 신청하기]를 눌러야 편집 화면이 열린다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>✕를 눌러 닫기만 하면 됩니다.</div></details></div><div class="del"><h4>1장에서 가져가는 것</h4><ul><li>관리자 왼쪽 메뉴 → 디자인 편집</li><li>광고 창은 ✕로 닫기</li><li>저장하기 = 오른쪽 맨 위 하늘색 단추</li><li>왼쪽 두 번째 단추 = 메뉴 페이지 관리</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="home"><span class="pnl">← 이전</span><span class="pnt">처음에</span></button><button class="pnbtn next" type="button" data-go="p2"><span class="pnl">다음 →</span><span class="pnt">2장 · 메뉴 목록 읽기</span></button></div></div></main><main class="page acc-p" id="p2"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">2장 · 약 15분</div><h1>메뉴 목록<br><em>읽는 법</em></h1><p>눈 모양 아이콘과 ▼ 단추, 이 두 가지만 알면 목록을 다 읽을 수 있습니다.</p><div class="pills"><span>눈 뜬 모양 = 보임</span><span>줄 그은 눈 = 숨김</span><span>▼ = 기능 펼치기</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">👁️</span>보임</div><div class="tile b"><span class="ti">🙈</span>숨김</div><div class="tile c"><span class="ti">🔽</span>펼치기</div><div class="tile d"><span class="ti">🖱️</span>스크롤</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s2-1"><span class="sn">2-1</span>눈 모양 아이콘 읽기</a><a href="#s2-2"><span class="sn">2-2</span>▼ 단추로 기능 펼치기</a><a href="#s2-3"><span class="sn">2-3</span>기능 4가지가 하는 일</a></div><section class="step" id="s2-1" data-title="눈 모양 아이콘 읽기"><div class="step-h"><span class="no">2-1</span><h3>눈 모양 아이콘 읽기</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">1 / 3</span></div><div class="prog"><i style="width:33.3%"></i></div><div class="step-b"><div><div class="goal">🎯 어떤 메뉴가 손님에게 보이고, 어떤 메뉴가 숨겨져 있는지 한눈에 압니다.</div><ol class="do"><li><strong>눈을 뜬 모양 👁 = 손님 화면 위쪽 메뉴줄에 보이는 메뉴</strong><span class="sub">그림의 ‘상품’처럼 하얗고 선명합니다.</span></li><li><strong>눈에 줄이 그어진 모양 = 숨겨 둔 메뉴(손님에게 안 보임)</strong><span class="sub">그림의 ‘런링크’처럼 흐릿합니다.</span></li><li><strong>목록이 길면 판 위에 마우스를 올리고 휠을 굴려 아래 메뉴 보기</strong><span class="sub">책 · 신간 · 작가 · 쑬딴TV · 소개 · 카페가 더 있습니다.</span></li></ol><div class=okline>‘상품은 보임, 런링크는 숨김’이라고 그림을 보며 말할 수 있으면 성공입니다.</div></div><div><figure class="shot" data-shot="m2-01" data-cap="눈 뜬 모양(보임)과 줄 그은 눈(숨김)"><div class="mock"><div class="real"><img src="img/m2-01.jpg" width="400" height="565" alt="눈 뜬 모양(보임)과 줄 그은 눈(숨김)" loading="lazy" decoding="async"></div></div><figcaption><span>눈 뜬 모양(보임)과 줄 그은 눈(숨김)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m2-01</span></figcaption></figure></div></div></section><section class="step" id="s2-2" data-title="▼ 단추로 기능 펼치기"><div class="step-h"><span class="no">2-2</span><h3>▼ 단추로 기능 펼치기</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">2 / 3</span></div><div class="prog"><i style="width:66.7%"></i></div><div class="step-b"><div><div class="goal">🎯 메뉴마다 숨어 있는 기능 4가지를 꺼내 봅니다.</div><ol class="do"><li><strong>메뉴 이름 줄 맨 오른쪽 ▼(아래 화살표) 누르기</strong><span class="sub">누르면 ▲(위 화살표)로 바뀝니다.</span></li><li><strong>아래에 펼쳐진 기능 4가지 읽기</strong><span class="sub">페이지 관리 · 페이지 설정 · 복제하기 · 삭제하기(빨간 글씨)</span></li><li><strong>다시 ▲를 누르면 접힘</strong><span class="sub">펼쳐 보기만 하는 것은 아무것도 바뀌지 않으니 안심하세요.</span></li></ol><div class=okline>▼를 눌렀을 때 아래에 4가지 기능이 나타나면 성공입니다.</div></div><div><figure class="shot" data-shot="m2-02" data-cap="▼를 누르면 펼쳐지는 기능 4가지"><div class="mock"><div class="real"><img src="img/m2-02.jpg" width="400" height="565" alt="▼를 누르면 펼쳐지는 기능 4가지" loading="lazy" decoding="async"></div></div><figcaption><span>▼를 누르면 펼쳐지는 기능 4가지<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m2-02</span></figcaption></figure></div></div></section><section class="step" id="s2-3" data-title="기능 4가지가 하는 일"><div class="step-h"><span class="no">2-3</span><h3>기능 4가지가 하는 일</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">3 / 3</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 어떤 일을 할 때 어떤 기능을 누르는지 압니다.</div><ol class="do"><li>아래 표를 천천히 읽기</li><li>이 안내서 몇 장에서 배우는지 확인</li></ol><table class="t"><tr><th>기능 이름</th><th>하는 일</th><th>배우는 곳</th></tr><tr><td>🖥️ 페이지 관리</td><td>그 페이지의 내용(글·사진)을 고치러 들어가기</td><td>7장</td></tr><tr><td>⚙️ 페이지 설정</td><td>메뉴 이름·인터넷 주소·공개 여부·볼 수 있는 사람 바꾸기</td><td>4장</td></tr><tr><td>📄 복제하기</td><td>똑같은 페이지를 하나 더 만들기(비슷한 페이지를 만들 때)</td><td>6장</td></tr><tr><td>🗑️ 삭제하기</td><td>페이지를 지우기 — 되살리기 어려우니 쓰지 않는 것을 권합니다</td><td>부록</td></tr></table><div class="tip tip-y"><b>홈 · 상품 · 콘텐츠 · 고객센터</b>는 기본 메뉴라서 ‘삭제하기’가 없습니다. <b>런링크</b>는 ‘페이지 관리’ 대신 ‘런링크 관리’가 있습니다.</div><div class=okline>‘이름을 바꾸려면 페이지 설정’이라고 말할 수 있으면 성공입니다.</div></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>눈에 줄이 그어진 메뉴는 손님 화면에 보이지 않는다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>숨김 상태입니다.</div></details><details><summary><span class="q">Q2</span>▼를 눌러 기능을 펼쳐 보기만 해도 홈페이지가 바뀐다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>펼쳐 보기만 하면 아무것도 바뀌지 않습니다.</div></details></div><div class="del"><h4>2장에서 가져가는 것</h4><ul><li>👁 보임 / 줄 그은 눈 숨김</li><li>▼ = 기능 4가지 펼치기</li><li>이름·공개 바꾸기는 ‘페이지 설정’</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p1"><span class="pnl">← 이전</span><span class="pnt">1장 · 편집 화면 열기</span></button><button class="pnbtn next" type="button" data-go="p3"><span class="pnl">다음 →</span><span class="pnt">3장 · 보이기·숨기기</span></button></div></div></main><main class="page acc-o" id="p3"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">3장 · 약 30분</div><h1>메뉴 보이기·<br><em>숨기기</em></h1><p>가장 자주 쓰는 일입니다. 눈 모양을 한 번 누르고 → 저장하기 → 새 탭에서 확인.</p><div class="pills"><span>눈 모양 누르기</span><span>저장하기</span><span>새 탭에서 확인</span><span>되돌리기</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">👁️</span>누르기</div><div class="tile b"><span class="ti">💾</span>저장</div><div class="tile c"><span class="ti">🆕</span>새 탭</div><div class="tile d"><span class="ti">↩️</span>되돌리기</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s3-1"><span class="sn">3-1</span>눈 모양을 한 번 눌러 보이게 하기</a><a href="#s3-2"><span class="sn">3-2</span>오른쪽 맨 위 ‘저장하기’ 누르기</a><a href="#s3-3"><span class="sn">3-3</span>새 탭에서 손님 화면 확인하기</a><a href="#s3-4"><span class="sn">3-4</span>다시 숨기기(되돌리기)</a></div><div class="lec"><div class="lh">🎤 시작하기 전에</div><p>연습은 지금 숨겨 둔 <b>‘카페’</b> 메뉴로 합니다. 잠깐 보이게 했다가 다시 숨기는 연습이라 손님에게 오래 보이지 않습니다. 다른 메뉴로 하셔도 순서는 똑같습니다.</p></div><section class="step" id="s3-1" data-title="눈 모양을 한 번 눌러 보이게 하기"><div class="step-h"><span class="no">3-1</span><h3>눈 모양을 한 번 눌러 보이게 하기</h3><span class="chip-t">⏱ 8분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b"><div><div class="goal">🎯 숨겨 둔 ‘카페’ 메뉴를 보이게 바꿉니다(아직 저장 전).</div><ol class="do"><li>왼쪽 <span class='ui'>메뉴 페이지 관리</span>를 눌러 검은 판 열기</li><li><strong>판 위에 마우스를 올리고 휠을 아래로 굴려 ‘카페’ 찾기</strong><span class="sub">맨 아래쪽에 있습니다.</span></li><li><strong>‘카페’ 오른쪽의 줄 그은 눈 모양을 한 번 누르기</strong><span class="sub">한 번만 누릅니다. 두 번 누르면 다시 숨김이 됩니다.</span></li><li><strong>눈이 뜬 모양으로 바뀌고, 화면 위쪽 메뉴줄에 ‘카페’가 생긴 것 확인</strong><span class="sub">이것은 미리보기입니다. 아직 손님에게는 안 보입니다.</span></li></ol><div class=okline>‘카페’ 옆 눈이 <b>뜬 모양</b>이 되고, 위쪽 메뉴줄에 <b>카페</b>가 보이면 성공입니다.</div><div class=stuck>눈이 그대로면 아이콘 정가운데를 다시 한 번 눌러 보세요. 메뉴 이름을 누르면 아무 일도 일어나지 않습니다.</div></div><div><figure class="shot" data-shot="m3-01" data-cap="눈 모양을 누르면 위쪽 메뉴줄에 바로 미리 보임(모형)"><div class="mock"><div class="navprev">상품 · 콘텐츠 · 고객센터 · 쑬딴TV · 소개 · <span class="mk" data-n="4"><b>카페</b></span></div><div style="padding:14px;display:flex;justify-content:center"><div class="dp"><div class="h">메뉴 페이지 관리</div><div class="r"><b>쑬딴TV</b><span class="eye">👁</span><span>⌄</span></div><div class="r"><b>소개</b><span class="eye">👁</span><span>⌄</span></div><div class="r off"><b>카페</b><span class="mk" data-n="3"><span class="eye">🚫</span></span><span>⌄</span></div></div></div></div><figcaption><span>눈 모양을 누르면 위쪽 메뉴줄에 바로 미리 보임(모형)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-01</span></figcaption></figure></div></div></section><section class="step" id="s3-2" data-title="오른쪽 맨 위 ‘저장하기’ 누르기"><div class="step-h"><span class="no">3-2</span><h3>오른쪽 맨 위 ‘저장하기’ 누르기</h3><span class="chip-t">⏱ 3분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 바꾼 내용을 손님 화면에 반영합니다.</div><ol class="do"><li><strong>눈을 위로 올려 화면 오른쪽 맨 위를 보기</strong><span class="sub">하늘색 단추가 있습니다.</span></li><li>하늘색 <span class='ui'>✓ 저장하기</span>를 한 번 누르기</li><li><strong>2~3초 기다리기</strong><span class="sub">저장 안내 문구가 잠깐 나타날 수 있습니다. 여러 번 누르지 마세요.</span></li></ol><div class=okline>잠시 뒤 화면이 그대로 있고 오류 문구가 없으면 저장된 것입니다. 다음 단계에서 손님 화면으로 확인합니다.</div><div class=stuck>‘저장하기’를 눌렀는데 빨간 오류 문구가 나오면, 문구를 휴대폰으로 사진 찍어 두고 부록의 ‘막혔을 때’를 보세요.</div></div><div><figure class="shot" data-shot="m3-02" data-cap="오른쪽 맨 위 ‘✓ 저장하기’"><div class="mock"><div class="real"><img src="img/m3-02.jpg" width="520" height="136" alt="오른쪽 맨 위 ‘✓ 저장하기’" loading="lazy" decoding="async"></div></div><figcaption><span>오른쪽 맨 위 ‘✓ 저장하기’<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-02</span></figcaption></figure></div></div></section><section class="step" id="s3-3" data-title="새 탭에서 손님 화면 확인하기"><div class="step-h"><span class="no">3-3</span><h3>새 탭에서 손님 화면 확인하기</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b"><div><div class="goal">🎯 손님이 보는 진짜 홈페이지에 반영됐는지 눈으로 확인합니다.</div><ol class="do"><li><strong>키보드 <kbd>Ctrl</kbd>을 누른 채 <kbd>T</kbd>를 눌러 새 탭 열기</strong><span class="sub">크롬 위쪽 탭 오른쪽 ＋를 눌러도 됩니다.</span></li><li><strong>주소창에 sultansbook.com 입력 후 Enter</strong><span class="sub"></span></li><li><strong>위쪽 메뉴줄에 ‘카페’가 보이는지 확인</strong><span class="sub">안 보이면 키보드 <kbd>F5</kbd>를 눌러 새로고침합니다.</span></li></ol><div class=okline>손님 화면 위쪽 메뉴줄에 <b>카페</b>가 보이면 성공입니다.</div><div class=stuck>F5를 눌러도 안 보이면 편집 화면으로 돌아가 ‘카페’ 눈 모양이 뜬 모양인지, 저장하기를 눌렀는지 다시 확인하세요.</div></div><div><figure class="shot" data-shot="m3-03" data-cap="손님 화면 위쪽 메뉴줄(새 탭)"><div class="mock"><div class="real"><img src="img/m3-03.jpg" width="560" height="91" alt="손님 화면 위쪽 메뉴줄(새 탭)" loading="lazy" decoding="async"></div></div><figcaption><span>손님 화면 위쪽 메뉴줄(새 탭)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-03</span></figcaption></figure></div></div></section><section class="step" id="s3-4" data-title="다시 숨기기(되돌리기)"><div class="step-h"><span class="no">3-4</span><h3>다시 숨기기(되돌리기)</h3><span class="chip-t">⏱ 8분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 연습을 마치고 ‘카페’를 원래대로 숨깁니다.</div><ol class="do"><li>편집 화면 탭으로 돌아오기</li><li>‘메뉴 페이지 관리’ 판에서 ‘카페’의 뜬 눈 모양을 한 번 누르기</li><li>눈에 줄이 그어진 것 확인</li><li>오른쪽 맨 위 <span class='ui'>✓ 저장하기</span> 누르기</li><li>새 탭에서 F5 → 메뉴줄에서 ‘카페’가 사라졌는지 확인</li></ol><div class="tip tip-g">숨기기는 지우기와 다릅니다. 숨긴 메뉴의 내용은 그대로 남아 있어서 언제든 눈 모양만 누르면 다시 살아납니다.</div><div class=okline>손님 화면 메뉴줄에서 ‘카페’가 다시 사라지면 성공입니다. 이제 어떤 메뉴든 보이기·숨기기를 하실 수 있습니다.</div></div></div></section><div class="bigsave"><span class="s">✓ 저장하기</span><span>바꾼 뒤에는 반드시 화면 <b>오른쪽 맨 위 하늘색 [✓ 저장하기]</b>를 눌러야 손님 화면에 반영됩니다.</span></div><div class="quiz"><details><summary><span class="q">Q1</span>눈 모양을 누르기만 하고 저장하지 않으면 손님 화면은 바뀌지 않는다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>위쪽 메뉴줄에 보이는 것은 미리보기입니다.</div></details><details><summary><span class="q">Q2</span>새 탭에서 바로 안 보이면 F5(새로고침)를 눌러 본다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>화면을 새로 불러와야 바뀐 내용이 보입니다.</div></details></div><div class="del"><h4>3장에서 가져가는 것</h4><ul><li>눈 모양 한 번 → 저장하기 → 새 탭 확인</li><li>미리보기는 아직 손님에게 안 보임</li><li>숨기기는 언제든 되돌릴 수 있음</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p2"><span class="pnl">← 이전</span><span class="pnt">2장 · 메뉴 목록 읽기</span></button><button class="pnbtn next" type="button" data-go="p4"><span class="pnl">다음 →</span><span class="pnt">4장 · 이름·주소·공개 바꾸기</span></button></div></div></main><main class="page acc-o" id="p4"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">4장 · 약 30분</div><h1>이름·주소·공개<br><em>바꾸기</em></h1><p>‘페이지 설정’ 한 곳에서 메뉴 이름, 인터넷 주소, 공개 여부, 볼 수 있는 사람을 바꿉니다.</p><div class="pills"><span>페이지 설정</span><span>페이지 이름</span><span>페이지 URL</span><span>페이지 공개</span><span>접근 권한</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">⚙️</span>설정</div><div class="tile b"><span class="ti">✏️</span>이름</div><div class="tile c"><span class="ti">🔗</span>주소</div><div class="tile d"><span class="ti">🔐</span>권한</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s4-1"><span class="sn">4-1</span>‘페이지 설정’ 열기</a><a href="#s4-2"><span class="sn">4-2</span>메뉴 이름 바꾸기</a><a href="#s4-3"><span class="sn">4-3</span>인터넷 주소(URL) — 꼭 필요할 때만</a><a href="#s4-4"><span class="sn">4-4</span>검색 노출(선택 사항)</a><a href="#s4-5"><span class="sn">4-5</span>공개 스위치와 볼 수 있는 사람</a><a href="#s4-6"><span class="sn">4-6</span>뒤로 나와서 저장하기</a></div><section class="step" id="s4-1" data-title="‘페이지 설정’ 열기"><div class="step-h"><span class="no">4-1</span><h3>‘페이지 설정’ 열기</h3><span class="chip-t">⏱ 3분</span><span class="tc-cnt">1 / 6</span></div><div class="prog"><i style="width:16.7%"></i></div><div class="step-b"><div><div class="goal">🎯 바꿀 메뉴의 설정 화면을 엽니다(예: 책).</div><ol class="do"><li><strong>‘메뉴 페이지 관리’ 판에서 바꿀 메뉴 오른쪽 ▼ 누르기</strong><span class="sub">그림은 ‘책’을 연 모습입니다.</span></li><li>펼쳐진 기능 중 두 번째 <span class='ui'>페이지 설정</span> 누르기</li></ol><div class=okline>판 맨 위 제목이 <b>‘〈 페이지 설정’</b>으로 바뀌면 성공입니다.</div></div><div><figure class="shot" data-shot="m4-01" data-cap="▼ → 페이지 설정"><div class="mock"><div class="real"><img src="img/m4-01.jpg" width="400" height="565" alt="▼ → 페이지 설정" loading="lazy" decoding="async"></div></div><figcaption><span>▼ → 페이지 설정<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-01</span></figcaption></figure></div></div></section><section class="step" id="s4-2" data-title="메뉴 이름 바꾸기"><div class="step-h"><span class="no">4-2</span><h3>메뉴 이름 바꾸기</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">2 / 6</span></div><div class="prog"><i style="width:33.3%"></i></div><div class="step-b"><div><div class="goal">🎯 손님 화면 메뉴줄에 보이는 글자를 바꿉니다.</div><ol class="do"><li><strong>‘페이지 이름’ 아래 회색 칸을 한 번 누르기</strong><span class="sub">글자 끝에 깜빡이는 세로줄이 생깁니다.</span></li><li><strong><kbd>Ctrl</kbd>을 누른 채 <kbd>A</kbd> 누르기</strong><span class="sub">칸 안 글자가 모두 파랗게 선택됩니다.</span></li><li><strong>새 이름을 입력하기</strong><span class="sub">예: 책 → 쑬딴스북의 책. 메뉴줄에 들어가니 짧을수록 좋습니다.</span></li></ol><div class=okline>회색 칸에 새 이름이 보이면 성공입니다(저장은 4-6에서 한꺼번에).</div><div class=stuck>글자가 두 번 써지면 Ctrl+A로 다시 전체 선택한 뒤 입력하세요. 실수해도 저장 전에는 손님 화면이 바뀌지 않습니다.</div></div><div><figure class="shot" data-shot="m4-02" data-cap="‘페이지 이름’ 칸"><div class="mock"><div class="real"><img src="img/m4-02.jpg" width="400" height="565" alt="‘페이지 이름’ 칸" loading="lazy" decoding="async"></div></div><figcaption><span>‘페이지 이름’ 칸<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-02</span></figcaption></figure></div></div></section><section class="step" id="s4-3" data-title="인터넷 주소(URL) — 꼭 필요할 때만"><div class="step-h"><span class="no">4-3</span><h3>인터넷 주소(URL) — 꼭 필요할 때만</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">3 / 6</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 메뉴를 눌렀을 때 열리는 인터넷 주소의 끝부분을 확인하거나 바꿉니다.</div><ol class="do"><li><strong>보통은 하늘색 ‘내부 페이지’가 선택된 그대로 둡니다</strong><span class="sub">‘외부 링크’는 메뉴를 누르면 다른 사이트(예: 블로그·지도)로 보낼 때 씁니다.</span></li><li><strong>바꿀 때만: 영어 칸(예: books)을 눌러 영어 소문자로 고치기</strong><span class="sub">한글·띄어쓰기 대신 영어 소문자, 숫자, - 를 씁니다. 예: cafe, new-books</span></li><li><strong>칸 아래 초록 글씨 ‘사용 가능한 주소입니다.’ 확인</strong><span class="sub">다른 글씨가 나오면 다른 영어 단어로 바꿔 보세요.</span></li></ol><div class="box warn"><b>주소를 바꾸면</b> 예전에 카톡·문자로 보낸 링크(예: …/books)가 더 이상 안 열릴 수 있습니다. 이름만 바꾸고 주소는 그대로 두는 것을 권합니다.</div><div class="tip tip-p">칸 위 회색 주소의 앞부분은 화면 예시로 보입니다. 저장 뒤 실제로 <b>sultansbook.com/영어주소</b>로 열리는지 새 탭에서 확인하세요.</div><div class=okline>초록 글씨 ‘사용 가능한 주소입니다.’가 보이면 성공입니다.</div></div><div><figure class="shot" data-shot="m4-03" data-cap="내부 페이지 · 주소 칸 · 사용 가능 표시"><div class="mock"><div class="real"><img src="img/m4-03.jpg" width="400" height="565" alt="내부 페이지 · 주소 칸 · 사용 가능 표시" loading="lazy" decoding="async"></div></div><figcaption><span>내부 페이지 · 주소 칸 · 사용 가능 표시<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-03</span></figcaption></figure></div></div></section><section class="step" id="s4-4" data-title="검색 노출(선택 사항)"><div class="step-h"><span class="no">4-4</span><h3>검색 노출(선택 사항)</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">4 / 6</span></div><div class="prog"><i style="width:66.7%"></i></div><div class="step-b"><div><div class="goal">🎯 네이버·구글 검색 결과에 보일 제목과 설명을 적습니다.</div><ol class="do"><li><strong>‘검색 설명’ 칸에 이 페이지를 한두 문장으로 소개하기</strong><span class="sub">예: 파주 헤이리 쑬딴스북에서 펴낸 책을 연도별로 모았습니다.</span></li><li><strong>비워 두어도 괜찮습니다</strong><span class="sub">비워 두면 페이지 내용으로 자동으로 만들어집니다.</span></li></ol><div class="tip tip-y">검색 제목은 60자, 검색 설명은 160자까지 쓸 수 있습니다. 검색 사이트에 반영되기까지 며칠 걸릴 수 있습니다.</div><div class=okline>칸 아래 숫자(예: 32 / 160)가 늘어나면 글이 들어간 것입니다.</div></div><div><figure class="shot" data-shot="m4-04" data-cap="‘검색 설명’ 칸"><div class="mock"><div class="real"><img src="img/m4-04.jpg" width="400" height="565" alt="‘검색 설명’ 칸" loading="lazy" decoding="async"></div></div><figcaption><span>‘검색 설명’ 칸<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-04</span></figcaption></figure></div></div></section><section class="step" id="s4-5" data-title="공개 스위치와 볼 수 있는 사람"><div class="step-h"><span class="no">4-5</span><h3>공개 스위치와 볼 수 있는 사람</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">5 / 6</span></div><div class="prog"><i style="width:83.3%"></i></div><div class="step-b"><div><div class="goal">🎯 페이지를 공개할지, 누구에게 보여 줄지 정합니다.</div><ol class="do"><li><strong>‘페이지 공개’ 오른쪽 스위치 누르기</strong><span class="sub">하늘색 = 공개(메뉴에 보임), 회색 = 숨김. 눈 모양 아이콘과 같은 기능입니다.</span></li><li><strong>‘비로그인 사용자’ 체크</strong><span class="sub">로그인하지 않은 모든 손님</span></li><li><strong>‘로그인 사용자’ 체크</strong><span class="sub">회원가입하고 로그인한 손님</span></li><li><strong>‘멤버십 사용자’ 체크</strong><span class="sub">멤버십에 가입한 손님. 회원 전용 페이지라면 이것만 남기고 나머지 체크를 풉니다.</span></li></ol><div class="tip tip-g">보통은 <b>세 칸 모두 체크</b>(누구나 보기)가 기본입니다. 체크를 하나도 안 하면 저장되지 않을 수 있으니 최소 하나는 남겨 두세요.</div><div class=okline>원하는 칸에만 하늘색 ✓가 있으면 성공입니다.</div></div><div><figure class="shot" data-shot="m4-05" data-cap="페이지 공개 스위치와 접근 권한 체크 3칸"><div class="mock"><div class="real"><img src="img/m4-05.jpg" width="400" height="565" alt="페이지 공개 스위치와 접근 권한 체크 3칸" loading="lazy" decoding="async"></div></div><figcaption><span>페이지 공개 스위치와 접근 권한 체크 3칸<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-05</span></figcaption></figure></div></div></section><section class="step" id="s4-6" data-title="뒤로 나와서 저장하기"><div class="step-h"><span class="no">4-6</span><h3>뒤로 나와서 저장하기</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">6 / 6</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 바꾼 설정을 손님 화면에 반영합니다.</div><ol class="do"><li><strong>판 맨 위 ‘〈 페이지 설정’의 〈 누르기</strong><span class="sub">메뉴 목록으로 돌아옵니다.</span></li><li>오른쪽 맨 위 <span class='ui'>✓ 저장하기</span> 누르기</li><li>새 탭에서 sultansbook.com → F5 로 확인</li></ol><div class="box info"><b>화면에 적힌 안내</b> 판 맨 아래에 ‘변경한 내용은 상단의 저장하기를 누르면 함께 저장됩니다.’라고 적혀 있습니다. 〈로 나오기만 해서는 저장되지 않습니다.</div><div class=okline>손님 화면 메뉴줄에서 바뀐 이름이 보이면 성공입니다.</div></div><div><figure class="shot" data-shot="m4-06" data-cap="‘〈’ 뒤로 가기"><div class="mock"><div class="real"><img src="img/m4-06.jpg" width="400" height="565" alt="‘〈’ 뒤로 가기" loading="lazy" decoding="async"></div></div><figcaption><span>‘〈’ 뒤로 가기<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-06</span></figcaption></figure></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>메뉴 이름만 바꾸고 싶으면 주소(URL)는 건드리지 않는 것이 안전하다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>주소를 바꾸면 예전에 보낸 링크가 안 열릴 수 있습니다.</div></details><details><summary><span class="q">Q2</span>‘페이지 공개’ 스위치가 회색이면 손님 메뉴줄에 보인다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>회색은 숨김, 하늘색이 공개입니다.</div></details></div><div class="del"><h4>4장에서 가져가는 것</h4><ul><li>▼ → 페이지 설정</li><li>이름은 Ctrl+A 후 새로 입력</li><li>주소는 꼭 필요할 때만</li><li>〈로 나와서 저장하기</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p3"><span class="pnl">← 이전</span><span class="pnt">3장 · 보이기·숨기기</span></button><button class="pnbtn next" type="button" data-go="p5"><span class="pnl">다음 →</span><span class="pnt">5장 · 순서 바꾸고 묶기</span></button></div></div></main><main class="page acc-o" id="p5"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">5장 · 약 20분</div><h1>메뉴 순서 바꾸고<br><em>묶기</em></h1><p>마우스로 끌어서 순서를 옮기고, 여러 메뉴를 한 묶음(그룹)으로 모읍니다.</p><div class="pills"><span>순서 변경</span><span>끌어서 옮기기</span><span>메뉴 그룹</span><span>최대 5개</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">↕️</span>순서</div><div class="tile b"><span class="ti">🖱️</span>끌기</div><div class="tile c"><span class="ti">🗂️</span>그룹</div><div class="tile d"><span class="ti">💾</span>저장</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s5-1"><span class="sn">5-1</span>‘메뉴 페이지 순서 변경’ 열기</a><a href="#s5-2"><span class="sn">5-2</span>끌어서 순서 옮기기</a><a href="#s5-3"><span class="sn">5-3</span>‘숨김’ 표시 읽기</a><a href="#s5-4"><span class="sn">5-4</span>여러 메뉴를 한 묶음으로(메뉴 그룹)</a></div><section class="step" id="s5-1" data-title="‘메뉴 페이지 순서 변경’ 열기"><div class="step-h"><span class="no">5-1</span><h3>‘메뉴 페이지 순서 변경’ 열기</h3><span class="chip-t">⏱ 2분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b"><div><div class="goal">🎯 순서를 바꾸는 화면으로 들어갑니다.</div><ol class="do"><li><strong>‘메뉴 페이지 관리’ 판 맨 아래 ⇆ 메뉴 페이지 순서 변경 누르기</strong><span class="sub">판 아래쪽이 안 보이면 판 위에서 휠을 아래로 굴리세요.</span></li></ol><div class=okline>판 제목이 ‘〈 메뉴 페이지 순서 변경’으로 바뀌고 메뉴 앞에 ≡(줄 세 개) 모양이 보이면 성공입니다.</div></div><div><figure class="shot" data-shot="m5-01" data-cap="판 맨 아래 ‘메뉴 페이지 순서 변경’"><div class="mock"><div class="real"><img src="img/m5-01.jpg" width="400" height="565" alt="판 맨 아래 ‘메뉴 페이지 순서 변경’" loading="lazy" decoding="async"></div></div><figcaption><span>판 맨 아래 ‘메뉴 페이지 순서 변경’<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-01</span></figcaption></figure></div></div></section><section class="step" id="s5-2" data-title="끌어서 순서 옮기기"><div class="step-h"><span class="no">5-2</span><h3>끌어서 순서 옮기기</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 메뉴를 원하는 자리로 옮깁니다(예: 소개를 상품 앞으로).</div><ol class="do"><li><strong>옮길 메뉴 왼쪽 ≡(줄 세 개) 위에 마우스 올리기</strong><span class="sub"></span></li><li><strong>마우스 왼쪽 단추를 누른 채로 손을 떼지 않기</strong><span class="sub"></span></li><li><strong>누른 채로 천천히 위나 아래로 끌기</strong><span class="sub">다른 메뉴들이 자리를 비켜 줍니다.</span></li><li><strong>원하는 자리에서 마우스 단추에서 손 떼기</strong><span class="sub"></span></li></ol><div class="tip tip-y">‘메인(홈)’은 맨 앞 <b>고정</b>이라 옮길 수 없습니다.</div><div class="bigsave"><span class="s">✓ 저장하기</span><span>바꾼 뒤에는 반드시 화면 <b>오른쪽 맨 위 하늘색 [✓ 저장하기]</b>를 눌러야 손님 화면에 반영됩니다.</span></div><div class=okline>메뉴가 새 자리에 들어가 있으면 성공입니다. 저장하기를 누른 뒤 새 탭에서 메뉴줄 순서를 확인하세요.</div><div class=stuck>끌다가 손을 일찍 떼면 엉뚱한 자리에 들어갑니다. 같은 방법으로 다시 끌어 옮기면 됩니다. 저장 전이면 손님 화면은 그대로입니다.</div></div><div><figure class="shot" data-shot="m5-02" data-cap="≡ 를 누른 채로 끌기"><div class="mock"><div class="real"><img src="img/m5-02.jpg" width="400" height="565" alt="≡ 를 누른 채로 끌기" loading="lazy" decoding="async"></div></div><figcaption><span>≡ 를 누른 채로 끌기<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-02</span></figcaption></figure></div></div></section><section class="step" id="s5-3" data-title="‘숨김’ 표시 읽기"><div class="step-h"><span class="no">5-3</span><h3>‘숨김’ 표시 읽기</h3><span class="chip-t">⏱ 2분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b"><div><div class="goal">🎯 순서 화면 아래쪽에 모인 숨긴 메뉴를 이해합니다.</div><ol class="do"><li><strong>목록 아래쪽 ‘숨김’ 글씨가 붙은 메뉴 = 손님에게 안 보이는 메뉴</strong><span class="sub">런링크 · 책 · 신간 · 작가 · 카페가 여기 모여 있습니다.</span></li></ol><div class=okline>‘숨김 메뉴는 순서를 바꿔도 손님에게는 안 보인다’고 이해하셨으면 성공입니다.</div></div><div><figure class="shot" data-shot="m5-03" data-cap="아래쪽에 모인 ‘숨김’ 메뉴"><div class="mock"><div class="real"><img src="img/m5-03.jpg" width="400" height="565" alt="아래쪽에 모인 ‘숨김’ 메뉴" loading="lazy" decoding="async"></div></div><figcaption><span>아래쪽에 모인 ‘숨김’ 메뉴<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-03</span></figcaption></figure></div></div></section><section class="step" id="s5-4" data-title="여러 메뉴를 한 묶음으로(메뉴 그룹)"><div class="step-h"><span class="no">5-4</span><h3>여러 메뉴를 한 묶음으로(메뉴 그룹)</h3><span class="chip-t">⏱ 8분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 예: ‘쑬딴TV’와 ‘소개’를 ‘쑬딴스북 이야기’ 한 묶음으로 모읍니다.</div><ol class="do"><li>순서 변경 화면 위쪽 <span class='ui'>메뉴 그룹 만들기</span> 누르기</li><li><strong>‘그룹 이름’ 칸에 묶음 이름 입력</strong><span class="sub">예: 쑬딴스북 이야기</span></li><li><strong>묶을 메뉴 왼쪽 네모 칸 체크</strong><span class="sub">최대 5개까지. 숨긴 메뉴는 목록에 나오지 않습니다.</span></li><li>맨 아래 하늘색 <span class='ui'>그룹 만들기</span> 누르기</li><li>오른쪽 맨 위 <span class='ui'>✓ 저장하기</span> → 새 탭에서 확인</li></ol><div class=okline>순서 화면에 그룹 이름이 생기고, 저장 뒤 손님 메뉴줄에서 그 이름 아래로 메뉴가 묶여 보이면 성공입니다.</div><div class=stuck>묶은 모양이 마음에 안 들면 저장하지 말고 편집 화면 탭을 새로고침(F5)하면 저장 전 상태로 돌아갑니다.</div></div><div><figure class="shot" data-shot="m5-04" data-cap="‘메뉴 그룹 만들기’ 단추"><div class="mock"><div class="real"><img src="img/m5-04.jpg" width="400" height="565" alt="‘메뉴 그룹 만들기’ 단추" loading="lazy" decoding="async"></div></div><figcaption><span>‘메뉴 그룹 만들기’ 단추<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-04</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m5-05" data-cap="그룹 이름 · 메뉴 체크 · 그룹 만들기"><div class="mock"><div class="real"><img src="img/m5-05.jpg" width="400" height="565" alt="그룹 이름 · 메뉴 체크 · 그룹 만들기" loading="lazy" decoding="async"></div></div><figcaption><span>그룹 이름 · 메뉴 체크 · 그룹 만들기<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-05</span></figcaption></figure></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>‘메인(홈)’도 끌어서 다른 자리로 옮길 수 있다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>홈은 맨 앞에 고정입니다.</div></details><details><summary><span class="q">Q2</span>메뉴 그룹에는 최대 5개까지 넣을 수 있다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>화면에 0/5처럼 표시됩니다.</div></details></div><div class="del"><h4>5장에서 가져가는 것</h4><ul><li>≡ 를 누른 채로 끌어 옮기기</li><li>홈은 고정</li><li>그룹 = 이름 + 체크(최대 5) + 그룹 만들기</li><li>마지막은 언제나 저장하기</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p4"><span class="pnl">← 이전</span><span class="pnt">4장 · 이름·주소·공개 바꾸기</span></button><button class="pnbtn next" type="button" data-go="p6"><span class="pnl">다음 →</span><span class="pnt">6장 · 새 메뉴 만들기</span></button></div></div></main><main class="page acc-o" id="p6"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">6장 · 약 15분</div><h1>새 메뉴 페이지<br><em>만들기</em></h1><p>새 페이지를 만들 때는 처음에 ‘숨김’으로 만들고, 다 꾸민 뒤에 공개합니다.</p><div class="pills"><span>새로운 메뉴 페이지 추가</span><span>처음엔 숨김</span><span>추가하기</span><span>복제하기</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">➕</span>추가</div><div class="tile b"><span class="ti">🙈</span>숨김</div><div class="tile c"><span class="ti">🎨</span>꾸미기</div><div class="tile d"><span class="ti">📄</span>복제</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s6-1"><span class="sn">6-1</span>‘새로운 메뉴 페이지 추가’ 열기</a><a href="#s6-2"><span class="sn">6-2</span>이름 쓰고 ‘숨김’으로 추가하기</a><a href="#s6-3"><span class="sn">6-3</span>내용 꾸미고 공개하기</a><a href="#s6-4"><span class="sn">6-4</span>비슷한 페이지는 ‘복제하기’로</a></div><section class="step" id="s6-1" data-title="‘새로운 메뉴 페이지 추가’ 열기"><div class="step-h"><span class="no">6-1</span><h3>‘새로운 메뉴 페이지 추가’ 열기</h3><span class="chip-t">⏱ 2분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b"><div><div class="goal">🎯 새 페이지를 만드는 화면을 엽니다.</div><ol class="do"><li><strong>‘메뉴 페이지 관리’ 판 아래쪽 ＋ 새로운 메뉴 페이지 추가 누르기</strong><span class="sub"></span></li></ol><div class=okline>판 제목이 ‘〈 새로운 페이지 추가’로 바뀌면 성공입니다.</div></div><div><figure class="shot" data-shot="m6-01" data-cap="‘＋ 새로운 메뉴 페이지 추가’"><div class="mock"><div class="real"><img src="img/m6-01.jpg" width="400" height="565" alt="‘＋ 새로운 메뉴 페이지 추가’" loading="lazy" decoding="async"></div></div><figcaption><span>‘＋ 새로운 메뉴 페이지 추가’<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m6-01</span></figcaption></figure></div></div></section><section class="step" id="s6-2" data-title="이름 쓰고 ‘숨김’으로 추가하기"><div class="step-h"><span class="no">6-2</span><h3>이름 쓰고 ‘숨김’으로 추가하기</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 손님에게 아직 안 보이는 새 페이지를 만듭니다.</div><ol class="do"><li><strong>‘페이지 이름’ 칸에 이름 입력</strong><span class="sub">예: 독서모임</span></li><li><strong>‘페이지 공개’ 스위치를 눌러 회색(숨김)으로</strong><span class="sub">처음엔 하늘색(공개)으로 되어 있습니다. 다 꾸미기 전에는 숨겨 두세요.</span></li><li><strong>‘접근 권한’ 세 칸은 그대로 체크</strong><span class="sub">누구나 볼 수 있게(나중에 공개할 때 기준)</span></li><li>맨 아래 하늘색 <span class='ui'>추가하기</span> 누르기</li></ol><div class=okline>메뉴 목록에 새 이름(예: 독서모임)이 줄 그은 눈 모양(숨김)으로 생기면 성공입니다. 이어서 저장하기를 누르세요.</div><div class=stuck>‘추가하기’가 안 눌리면 페이지 이름 칸이 비어 있는지 확인하세요(* 표시는 꼭 써야 하는 칸입니다).</div></div><div><figure class="shot" data-shot="m6-02" data-cap="새로운 페이지 추가: 이름 · 공개 · 권한 · 추가하기"><div class="mock"><div class="real"><img src="img/m6-02.jpg" width="400" height="565" alt="새로운 페이지 추가: 이름 · 공개 · 권한 · 추가하기" loading="lazy" decoding="async"></div></div><figcaption><span>새로운 페이지 추가: 이름 · 공개 · 권한 · 추가하기<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m6-02</span></figcaption></figure></div></div></section><section class="step" id="s6-3" data-title="내용 꾸미고 공개하기"><div class="step-h"><span class="no">6-3</span><h3>내용 꾸미고 공개하기</h3><span class="chip-t">⏱ 3분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 새 페이지에 글·사진을 넣은 뒤 손님에게 공개합니다.</div><ol class="do"><li>새 페이지의 ▼ → ‘페이지 관리’로 들어가 내용 꾸미기(7장)</li><li>저장하기</li><li>다 되면 눈 모양을 눌러 공개 → 저장하기 → 새 탭에서 확인(3장과 같음)</li></ol><div class=okline>손님 메뉴줄에 새 메뉴가 보이고, 누르면 꾸민 내용이 나오면 성공입니다.</div></div></div></section><section class="step" id="s6-4" data-title="비슷한 페이지는 ‘복제하기’로"><div class="step-h"><span class="no">6-4</span><h3>비슷한 페이지는 ‘복제하기’로</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 이미 있는 페이지를 본떠 새 페이지를 빨리 만듭니다.</div><ol class="do"><li>본뜰 메뉴의 ▼ → ‘복제하기’ 누르기</li><li>목록에 복사본이 생기면 ▼ → ‘페이지 설정’에서 이름 바꾸기(4장)</li><li>필요하면 복사본을 숨김으로 두고 내용 고치기</li><li>저장하기</li></ol><div class="box info"><b>확인 필요</b> 복제하기는 이번 안내서를 만들 때 직접 눌러 보지 않았습니다. 처음 쓸 때는 복사본 이름과 공개 상태를 꼭 확인하세요.</div><div class=okline>복사본 이름이 바뀌고 숨김 상태로 목록에 있으면 성공입니다.</div></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>새 페이지는 다 꾸밀 때까지 숨겨 두는 것이 좋다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>손님이 빈 페이지를 보지 않게 합니다.</div></details><details><summary><span class="q">Q2</span>‘추가하기’를 누르면 저장하기를 누르지 않아도 된다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>마지막엔 언제나 저장하기입니다.</div></details></div><div class="del"><h4>6장에서 가져가는 것</h4><ul><li>＋ 새로운 메뉴 페이지 추가 → 이름 → 숨김 → 추가하기</li><li>꾸민 뒤 공개</li><li>비슷한 페이지는 복제하기</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p5"><span class="pnl">← 이전</span><span class="pnt">5장 · 순서 바꾸고 묶기</span></button><button class="pnbtn next" type="button" data-go="p7"><span class="pnl">다음 →</span><span class="pnt">7장 · 내용 고치러 가기</span></button></div></div></main><main class="page acc-g" id="p7"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">7장 · 약 15분</div><h1>페이지 내용<br><em>고치러 가기</em></h1><p>‘페이지 관리’를 누르면 편집 화면이 그 페이지로 바뀝니다. 휴대폰 모양으로도 확인합니다.</p><div class="pills"><span>페이지 관리</span><span>현재 관리중인 페이지</span><span>PC·모바일</span><span>돌아가기</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🖥️</span>관리</div><div class="tile b"><span class="ti">📱</span>모바일</div><div class="tile c"><span class="ti">💾</span>저장</div><div class="tile d"><span class="ti">↩️</span>돌아가기</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 이 작업은 컴퓨터(PC)에서 합니다. 휴대폰으로는 미리 읽어 보고 복습하는 용도로 보세요. 그림은 손가락으로 누르면 크게 보입니다.</div><div class="stepchips"><a href="#s7-1"><span class="sn">7-1</span>‘페이지 관리’로 그 페이지 열기</a><a href="#s7-2"><span class="sn">7-2</span>휴대폰 모양으로 미리 보기</a><a href="#s7-3"><span class="sn">7-3</span>저장하고 관리자 화면으로 돌아가기</a></div><section class="step" id="s7-1" data-title="‘페이지 관리’로 그 페이지 열기"><div class="step-h"><span class="no">7-1</span><h3>‘페이지 관리’로 그 페이지 열기</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">1 / 3</span></div><div class="prog"><i style="width:33.3%"></i></div><div class="step-b"><div><div class="goal">🎯 고칠 페이지(예: 책)를 편집 화면에 띄웁니다.</div><ol class="do"><li><strong>‘메뉴 페이지 관리’ 판에서 고칠 메뉴의 ▼ 누르기</strong><span class="sub"></span></li><li>첫 번째 <span class='ui'>페이지 관리</span> 누르기</li><li><strong>화면 위 가운데 ‘현재 관리중인 페이지’ 글자가 그 이름(예: 책)으로 바뀐 것 확인</strong><span class="sub">아래 화면도 그 페이지 내용으로 바뀝니다.</span></li></ol><div class=okline>‘현재 관리중인 페이지 <b>책</b>’이 보이면 성공입니다.</div></div><div><figure class="shot" data-shot="m7-01" data-cap="▼ → 페이지 관리"><div class="mock"><div class="real"><img src="img/m7-01.jpg" width="400" height="565" alt="▼ → 페이지 관리" loading="lazy" decoding="async"></div></div><figcaption><span>▼ → 페이지 관리<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m7-01</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m7-02" data-cap="‘현재 관리중인 페이지’가 ‘책’으로 바뀜"><div class="mock"><div class="real"><img src="img/m7-02.jpg" width="520" height="121" alt="‘현재 관리중인 페이지’가 ‘책’으로 바뀜" loading="lazy" decoding="async"></div></div><figcaption><span>‘현재 관리중인 페이지’가 ‘책’으로 바뀜<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m7-02</span></figcaption></figure></div></div></section><section class="step" id="s7-2" data-title="휴대폰 모양으로 미리 보기"><div class="step-h"><span class="no">7-2</span><h3>휴대폰 모양으로 미리 보기</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">2 / 3</span></div><div class="prog"><i style="width:66.7%"></i></div><div class="step-b"><div><div class="goal">🎯 손님 대부분이 보는 휴대폰 화면에서도 괜찮은지 확인합니다.</div><ol class="do"><li>왼쪽 위 <span class='ui'>모바일</span> 누르기</li><li><strong>확인이 끝나면 옆의 PC 누르기</strong><span class="sub">컴퓨터 화면 모양으로 돌아옵니다.</span></li></ol><div class=okline>화면 가운데가 휴대폰 폭으로 좁아졌다가, PC를 누르면 다시 넓어지면 성공입니다.</div></div><div><figure class="shot" data-shot="m7-03" data-cap="PC · 모바일 단추"><div class="mock"><div class="real"><img src="img/m7-03.jpg" width="520" height="114" alt="PC · 모바일 단추" loading="lazy" decoding="async"></div></div><figcaption><span>PC · 모바일 단추<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m7-03</span></figcaption></figure></div></div></section><section class="step" id="s7-3" data-title="저장하고 관리자 화면으로 돌아가기"><div class="step-h"><span class="no">7-3</span><h3>저장하고 관리자 화면으로 돌아가기</h3><span class="chip-t">⏱ 3분</span><span class="tc-cnt">3 / 3</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 편집을 마치고 안전하게 나갑니다.</div><ol class="do"><li>먼저 오른쪽 맨 위 <span class='ui'>✓ 저장하기</span> 누르기</li><li>그다음 왼쪽 맨 위 <span class='ui'>관리자 페이지로 돌아가기</span> 누르기</li></ol><div class="box warn"><b>순서가 중요해요</b> 저장하기 전에 돌아가거나 창을 닫으면 바꾼 내용이 사라질 수 있습니다. ‘페이지를 나가시겠습니까?’ 같은 창이 뜨면 <b>취소</b>를 누르고 먼저 저장하세요.</div><div class=okline>관리자 화면(왼쪽 검은 메뉴)이 다시 보이면 성공입니다.</div></div><div><figure class="shot" data-shot="m7-04" data-cap="① 먼저 저장하기"><div class="mock"><div class="real"><img src="img/m7-04.jpg" width="480" height="99" alt="① 먼저 저장하기" loading="lazy" decoding="async"></div></div><figcaption><span>① 먼저 저장하기<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m7-04</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m7-05" data-cap="② 그다음 관리자 페이지로 돌아가기"><div class="mock"><div class="real"><img src="img/m7-05.jpg" width="480" height="102" alt="② 그다음 관리자 페이지로 돌아가기" loading="lazy" decoding="async"></div></div><figcaption><span>② 그다음 관리자 페이지로 돌아가기<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m7-05</span></figcaption></figure></div></div></section><div class="tip tip-p">글·사진을 넣는 ‘영역 추가’와 ‘에디터 AI’는 내용이 많아 다음 안내서에서 따로 다룹니다.</div><div class="quiz"><details><summary><span class="q">Q1</span>‘페이지 관리’를 누르면 위 가운데 ‘현재 관리중인 페이지’ 이름이 바뀐다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>지금 어느 페이지를 고치는지 항상 여기서 확인합니다.</div></details><details><summary><span class="q">Q2</span>관리자 페이지로 돌아간 다음에 저장해도 된다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>먼저 저장하고 돌아갑니다.</div></details></div><div class="del"><h4>7장에서 가져가는 것</h4><ul><li>▼ → 페이지 관리 = 그 페이지 고치러 가기</li><li>모바일로 한 번 확인</li><li>저장 → 그다음 돌아가기</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p6"><span class="pnl">← 이전</span><span class="pnt">6장 · 새 메뉴 만들기</span></button><button class="pnbtn next" type="button" data-go="ap"><span class="pnl">다음 →</span><span class="pnt">부록 · 막혔을 때</span></button></div></div></main><main class="page acc-t" id="ap"><div class="pg-body"><div class="hero"><div class="hero-in one"><div class="hero-txt"><div class="eb">부록</div><h1>막혔을 때<br><em>보는 쪽지</em></h1><p>자주 생기는 일과 해결 방법, 지우기 전에 알아 둘 것, 손으로 적는 확인표입니다.</p><div class="pills"><span>막혔을 때</span><span>지우기 전에</span><span>글씨 크게</span><span>확인표</span></div></div></div></div><div class="wrap"><h2 class="sec">막혔을 때<small>증상을 찾아 오른쪽대로 해 보세요</small></h2><table class="t"><tr><th>이런 일이 생기면</th><th>이렇게 하세요</th></tr><tr><td>저장했는데 손님 화면이 그대로예요</td><td>새 탭에서 F5(새로고침). 그래도 같으면 편집 화면에서 눈 모양·스위치 상태를 다시 보고 저장하기를 한 번 더.</td></tr><tr><td>메뉴가 갑자기 사라졌어요</td><td>‘메뉴 페이지 관리’에서 그 메뉴 눈 모양이 줄 그어져 있는지 확인 → 한 번 눌러 뜬 눈으로 → 저장하기.</td></tr><tr><td>실수로 이것저것 눌렀어요(저장 전)</td><td>저장하기를 누르지 말고 편집 화면에서 F5(새로고침). 저장 전 상태로 돌아가는 것으로 보입니다.</td></tr><tr><td>실수로 저장까지 했어요</td><td>당황하지 마세요. 같은 화면에서 원래대로 다시 바꾸고 저장하기를 누르면 됩니다(예: 눈 모양 다시 누르기).</td></tr><tr><td>‘사용 가능한 주소입니다’가 안 나와요</td><td>이미 쓰는 주소입니다. 다른 영어 단어로 바꿔 보세요(예: cafe → cafe2, bookcafe).</td></tr><tr><td>광고 창이 자꾸 떠요</td><td>오른쪽 위 ✕로 닫기. ‘다시 보지 않기’를 눌러도 홈페이지에는 영향이 없습니다.</td></tr><tr><td>글씨가 너무 작아요</td><td>키보드 Ctrl을 누른 채 마우스 휠을 위로(크게)/아래로(작게). Ctrl+0 은 원래 크기.</td></tr><tr><td>판(검은 창) 아래쪽이 안 보여요</td><td>판 위에 마우스를 올리고 휠을 아래로 굴리세요. 판 안에서만 따로 내려갑니다.</td></tr><tr><td>빨간 오류 문구가 나와요</td><td>휴대폰으로 화면 사진을 찍어 두고, 런모아 고객센터(관리자 화면 첫 페이지에 연락처)나 도와주는 분께 보여 주세요.</td></tr></table><h2 class="sec">지우기(삭제하기) 전에 꼭</h2><div class="box no"><b>삭제하기는 되도록 쓰지 마세요</b> 삭제하면 그 페이지에 넣은 글·사진까지 함께 사라질 수 있고, 다시 살리기 어렵습니다. 필요 없는 메뉴는 <b>눈 모양을 눌러 숨기기</b>만 해도 손님에게는 보이지 않습니다. 꼭 지워야 하면 도와주는 분과 함께, 먼저 그 페이지 화면을 사진으로 남겨 두고 하세요. (이 안내서를 만들 때 삭제하기는 직접 눌러 보지 않았습니다.)</div><h2 class="sec">손으로 적는 확인표<small>한 가지 일을 할 때마다 ✓ 표시해 보세요</small></h2><table class="t"><tr><th>✓</th><th>확인할 것</th></tr><tr><td>☐</td><td>편집 화면 위 가운데 ‘현재 관리중인 페이지’ 이름을 확인했다</td></tr><tr><td>☐</td><td>바꿀 메뉴를 정확히 골랐다(이름을 소리 내어 읽기)</td></tr><tr><td>☐</td><td>바꾼 뒤 오른쪽 맨 위 ‘저장하기’를 눌렀다</td></tr><tr><td>☐</td><td>새 탭에서 sultansbook.com → F5 로 손님 화면을 확인했다</td></tr><tr><td>☐</td><td>지우기 대신 숨기기를 썼다</td></tr><tr><td>☐</td><td>주소(URL)는 꼭 필요할 때만 바꿨다</td></tr></table><h2 class="sec">화면 이름 쪽지</h2><table class="t"><tr><th>화면 글자</th><th>뜻</th></tr><tr><td>메뉴 페이지 관리</td><td>메뉴를 고치는 검은 판</td></tr><tr><td>👁 / 줄 그은 눈</td><td>보임 / 숨김</td></tr><tr><td>▼ / ▲</td><td>기능 펼치기 / 접기</td></tr><tr><td>페이지 관리</td><td>그 페이지 내용 고치러 가기</td></tr><tr><td>페이지 설정</td><td>이름·주소·공개·권한</td></tr><tr><td>페이지 URL</td><td>인터넷 주소의 끝부분(예: books)</td></tr><tr><td>내부 페이지 / 외부 링크</td><td>우리 사이트 안 페이지 / 다른 사이트로 보내기</td></tr><tr><td>검색 노출 설정(SEO)</td><td>검색 결과에 보일 제목·설명</td></tr><tr><td>접근 권한</td><td>볼 수 있는 손님 종류</td></tr><tr><td>메뉴 그룹</td><td>여러 메뉴를 한 이름 아래로 묶기</td></tr><tr><td>저장하기</td><td>손님 화면에 반영</td></tr></table><div class="box info"><b>이 안내서의 그림</b> 그림은 2026. 12. 15. 쑬딴스북 관리자 화면을 직접 찍은 것입니다. 런모아가 화면을 바꾸면 버튼 위치가 조금 달라질 수 있으니 <b>버튼 이름</b>을 기준으로 찾으세요.</div><h3>화면 캡처 목록(실제 화면 교체용)</h3><p>아래 화면 ID 이름으로 실제 캡처를 <code>shots/</code> 폴더에 PNG로 저장하면, 교안을 열 때 모형 화면 대신 실제 캡처가 자동으로 보입니다. 실제 개인정보가 보이는 화면은 찍지 마세요.</p><div id="shotlist"></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p7"><span class="pnl">← 이전</span><span class="pnt">7장 · 내용 고치러 가기</span></button><button class="pnbtn next" type="button" disabled><span class="pnl">다음 →</span><span class="pnt">—</span></button></div></div></main>
+<footer>쑬딴스북 메뉴 페이지 관리 안내서 · 2026. 12. 15. 화면 기준<span class="src">그림은 쑬딴스북 관리자 화면을 직접 찍은 것이며, 개인정보가 보이는 부분은 잘라냈습니다. 런모아 화면이 바뀌면 버튼 이름을 기준으로 찾으세요.</span></footer>
+<script>// lessonkit 런타임: 탭 전환 · 하단 이전/다음 · 단계 바로가기 · 복사·파일 받기 버튼 · 실제 캡처 자동 교체 · 촬영 목록 · 휴대폰 맞춤 축소/탭 확대
+const tabs = document.querySelectorAll('.tab');
+var go = function (id, push){
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('show', p.id === id));
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.p === id));
+  if (push !== false) history.replaceState(null, '', '#' + id);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+};
+tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.p)));
+const _go = go;
+go = function (id, push) { _go(id, push); const t = document.querySelector('.tab.on'); if (t) t.scrollIntoView({ inline: 'center', block: 'nearest' }); requestAnimationFrame(fitMocks); };
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.go); }));
+const PAGE_IDS = ["home","p1","p2","p3","p4","p5","p6","p7","ap"];
+// 단계 바로가기 칩 등 같은 교안 안의 #단계 링크: 그 단계가 있는 탭을 열고 그 자리로 이동
+function jump(id) {
+  const el = document.getElementById(id); if (!el) return false;
+  const pg = el.closest('.page'); if (pg && !pg.classList.contains('show')) go(pg.id);
+  setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  return true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (PAGE_IDS.includes(id)) { e.preventDefault(); go(id); }
+  else if (document.getElementById(id)) { e.preventDefault(); jump(id); }
+}));
+{ const h = decodeURIComponent((location.hash || '').slice(1));
+  if (PAGE_IDS.includes(h)) go(h, false);
+  else { go(PAGE_IDS[0], false); if (h) jump(h); } }
+
+async function copyText(text, btn){
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  flash(btn, '✅ 복사됨');
+}
+function flash(btn, label) {
+  if (btn.dataset.busy) return; btn.dataset.busy = '1';
+  const old = btn.textContent; btn.textContent = label; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); delete btn.dataset.busy; }, 1600);
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(document.getElementById(b.dataset.copy).textContent, b)));
+document.querySelectorAll('[data-copy-text]').forEach(b => b.addEventListener('click', () => {
+  const pre = b.closest('.pbox') && b.closest('.pbox').querySelector('pre');
+  if (pre) return copyText(pre.innerText.trim(), b);
+  const box = b.parentElement.cloneNode(true); box.querySelector('button').remove(); copyText(box.textContent.trim(), b);
+}));
+// 프롬프트를 .txt 파일로 받기
+document.querySelectorAll('.file-btn[data-file]').forEach(b => b.addEventListener('click', () => {
+  const pre = document.getElementById(b.dataset.file); if (!pre) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pre.innerText + '\n'], { type: 'text/plain;charset=utf-8' }));
+  a.download = b.dataset.name || 'prompt.txt'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); flash(b, '✅ 저장됨');
+}));
+
+// 실제 캡처(shots/<ID>.png)가 있으면 모형 대신 표시
+const list = document.getElementById('shotlist');
+const rows = [];
+document.querySelectorAll('figure.shot').forEach(f => {
+  const id = f.dataset.shot; rows.push([id, f.dataset.cap]);
+  const img = new Image();
+  img.onload = () => {
+    const box = () => { const m = f.querySelector('.mock'); return m.parentElement.classList.contains('mock-fit') ? m.parentElement : m; };
+    img.alt = f.dataset.cap; f.insertBefore(img, box()); box().style.display = 'none';
+    const t = document.createElement('button'); t.className = 'tog'; t.textContent = '모형 보기';
+    t.onclick = (e) => { e.stopPropagation(); const b = box(); const showMock = b.style.display === 'none'; b.style.display = showMock ? '' : 'none'; img.style.display = showMock ? 'none' : ''; t.textContent = showMock ? '실제 화면 보기' : '모형 보기'; fitMocks(); };
+    f.querySelector('figcaption').appendChild(t);
+  };
+  img.src = 'shots/' + id + '.png';
+});
+
+// ── 휴대폰: 모형 화면을 화면 폭에 맞게 축소, 탭하면 원래 크기로 크게 보기 ──
+const DESIGN_W = 560;
+function fitMocks() {
+  document.querySelectorAll('.page.show figure.shot').forEach(f => {
+    const mock = f.querySelector('.mock');
+    if (!mock) return;
+    let wrap = mock.parentElement.classList.contains('mock-fit') ? mock.parentElement : null;
+    if ((wrap || mock).style.display === 'none') return;
+    const avail = f.clientWidth;
+    // 항상 DESIGN_W 폭으로 그리고 칸에 맞게 확대(최대 1.3배)·축소 → PC와 휴대폰에서 팝업·번호 위치가 같다
+    if (!wrap) { wrap = document.createElement('div'); wrap.className = 'mock-fit'; mock.replaceWith(wrap); wrap.appendChild(mock); }
+    mock.style.width = DESIGN_W + 'px';
+    const scale = Math.min(avail / DESIGN_W, 1.3);
+    mock.style.transform = 'scale(' + scale + ')';
+    wrap.style.height = Math.ceil(mock.offsetHeight * scale) + 'px';
+    f.classList.toggle('zoomable', scale < 0.98);
+  });
+}
+function openLightbox(f) {
+  const lb = document.createElement('div'); lb.className = 'lightbox';
+  const top = document.createElement('div'); top.className = 'lb-top';
+  const cap = document.createElement('span'); cap.textContent = f.dataset.cap + ' (좌우로 밀어 보기)';
+  const close = document.createElement('button'); close.textContent = '닫기 ✕';
+  top.append(cap, close);
+  const body = document.createElement('div'); body.className = 'lb-body';
+  const img = f.querySelector(':scope > img');
+  if (img && img.style.display !== 'none') { const c = img.cloneNode(); c.style.display = ''; body.appendChild(c); }
+  else { const m = f.querySelector('.mock').cloneNode(true); m.style.transform = ''; m.style.position = 'relative'; m.style.width = DESIGN_W + 'px'; body.appendChild(m); }
+  lb.append(top, body); document.body.appendChild(lb); document.body.style.overflow = 'hidden';
+  const shut = () => { lb.remove(); document.body.style.overflow = ''; };
+  close.onclick = shut; lb.addEventListener('click', e => { if (e.target === lb) shut(); });
+}
+document.querySelectorAll('figure.shot').forEach(f => f.addEventListener('click', e => {
+  if (e.target.closest('.tog')) return;
+  if (f.classList.contains('zoomable') || window.innerWidth <= 860) openLightbox(f);
+}));
+window.addEventListener('resize', fitMocks);
+window.addEventListener('load', fitMocks);
+fitMocks();
+
+if (list) {
+  const t = document.createElement('table'); t.className = 't';
+  t.innerHTML = '<tr><th>화면 ID(파일 이름)</th><th>찍을 화면</th></tr>';
+  rows.forEach(([id, cap]) => { const tr = t.insertRow(); tr.insertCell().textContent = id + '.png'; tr.insertCell().textContent = cap; });
+  list.appendChild(t);
+}
+</script>
+<script>/* 점토 3D 모션: 히어로 기울기·시차 + 스크롤 등장 */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  // 1) 히어로 판 기울기·타일 시차 (마우스 있는 기기만)
+  if (matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.hero').forEach(function(h){
+      var art = h.querySelector('.art'); if (!art) return;
+      var raf = 0;
+      h.addEventListener('mousemove', function(e){
+        var r = h.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function(){
+          art.style.setProperty('--ry', (x * 18 - 4).toFixed(2) + 'deg');
+          art.style.setProperty('--rx', (-y * 14 + 4).toFixed(2) + 'deg');
+          h.style.setProperty('--mx', (x * 2).toFixed(3));
+          h.style.setProperty('--my', (y * 2).toFixed(3));
+        });
+      });
+      h.addEventListener('mouseleave', function(){
+        art.style.removeProperty('--ry'); art.style.removeProperty('--rx');
+        h.style.removeProperty('--mx'); h.style.removeProperty('--my');
+      });
+    });
+  }
+  // 2) 스크롤 등장 — 자동 점검 브라우저(navigator.webdriver)에서는 숨기지 않는다
+  if (navigator.webdriver || !('IntersectionObserver' in window)) return;
+  var sel = '.step,.card,.howto-card,.fl,.quiz details,.del,.lec,.cflow,.box';
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target; io.unobserve(el);
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.animationDelay = Math.min(sib, 5) * 70 + 'ms';
+      el.classList.remove('clay-pre'); el.classList.add('clay-in');
+      el.addEventListener('animationend', function f(){ el.classList.remove('clay-in'); el.style.animationDelay=''; el.removeEventListener('animationend', f); });
+    });
+  }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll(sel).forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0 && el.offsetParent) return; // 처음 화면에 보이는 것은 그대로
+    el.classList.add('clay-pre'); io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
