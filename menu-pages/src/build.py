@@ -64,6 +64,9 @@ kbd{font-size:.92em}
 .popm .ns{text-align:center;color:#888;font-size:12px;text-decoration:underline;margin-top:8px}
 .bigsave{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#e6f8fb,#eef1ff);border:2px solid #39b5c8;border-radius:18px;padding:16px 20px;margin:18px 0;font-size:17px;line-height:1.6}
 .bigsave .s{flex:none;background:#2fb1c4;color:#fff;font-weight:900;border-radius:10px;padding:8px 14px;box-shadow:inset 0 3px 4px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.15),0 8px 14px -8px rgba(30,140,160,.8)}
+.g2btn{display:inline-block;margin-top:8px;background:#6d4bd8;color:#fff!important;text-decoration:none;font-weight:800;border-radius:10px;padding:8px 14px;font-size:15.5px;box-shadow:inset 0 3px 4px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.18),0 8px 14px -8px rgba(90,60,200,.8)}
+.g2main{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;text-decoration:none;color:#fff!important;background:linear-gradient(135deg,#7b5cff,#e0559b);border-radius:20px;padding:20px 24px;margin:18px 0;box-shadow:inset 0 4px 6px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.18),0 16px 28px -14px rgba(120,60,200,.8)}
+.g2main span{font-size:30px}.g2main b{font-size:19px;flex:1;min-width:220px}.g2main small{font-size:14px;opacity:.9}
 """
 
 
@@ -85,7 +88,7 @@ home += wrap("".join([
     bigsave(),
     section("오늘의 순서", "카드를 누르면 그 장으로 갑니다", eyebrow="COURSE"),
     flow([("1장", "편집 화면 열기"), ("2장", "메뉴 목록 읽기"), ("3장", "보이기·숨기기"), ("4장", "이름·주소·공개 바꾸기"),
-          ("5장", "순서·묶기"), ("6장", "새 메뉴 만들기"), ("7장", "내용 고치러 가기")]),
+          ("5장", "순서·묶기"), ("6장", "새 메뉴 만들기"), ("7장", "내용 고치러 가기"), ("다음 과정", "AI·API 연결")]),
     section("이 안내서로 할 수 있게 되는 일"),
     cards([("👁️", "메뉴 보이기·숨기기", "손님 화면 위쪽 메뉴줄에 ‘책’, ‘카페’ 같은 메뉴를 보이게 하거나 감춥니다."),
            ("✏️", "이름·주소 바꾸기", "메뉴 이름(예: 소개 → 쑬딴스북 이야기)과 인터넷 주소를 바꿉니다."),
@@ -104,6 +107,8 @@ home += wrap("".join([
     box("warn", "세 가지 약속",
         "① 바꾼 뒤에는 꼭 <b>[저장하기]</b>.<br>② 필요 없는 메뉴는 <b>지우지 말고 숨기기</b>(눈 모양을 누르면 다시 살릴 수 있습니다).<br>"
         "③ 주소(URL)는 꼭 필요할 때만 바꾸기(예전에 카톡으로 보낸 링크가 안 열릴 수 있습니다)."),
+    box("ok", "이 안내서는 1단계입니다", "메뉴 관리가 익숙해지면 <b>2단계 ‘AI·API 연결’</b>(API 키·권한·Claude Code 연결) 교안으로 넘어갑니다. "
+        '위쪽 <b>[다음 · AI 연결]</b> 탭에서 바로 갈 수 있습니다.'),
     box("info", "준비물", "컴퓨터(PC) · 크롬 인터넷 창 · 쑬딴스북 관리자 로그인이 되어 있는 상태 · 마우스"),
 ]))
 
@@ -409,6 +414,38 @@ ap += wrap("".join([
     shot_list_section(),
 ]))
 
+
+# ───────────── 2단계 과정 안내 ─────────────
+G2 = "https://mc-jeon.github.io/runmoa-admin-guide/"
+
+
+def g2card(ic, num, title, desc, tab):
+    return (ic, f"{num} · {title}", f'<p>{desc}</p><a class="g2btn" href="{G2}#{tab}" target="_blank" rel="noopener">이 장 열기 →</a>')
+
+
+nx = hero("2단계 과정 · 약 2시간 30분", "다음 과정:<br><em>AI·API 연결</em>",
+          "메뉴 관리가 손에 익으면, 런모아에 AI(Claude)를 연결해 카페 운영 일을 맡기는 법으로 넘어갑니다. 같은 방식(분홍 번호·성공하면·막히면)으로 만든 별도 교안입니다.",
+          pills=("API 키", "권한 켜고 끄기", "MCP 연결", "AI에게 맡기기"), art=(("🔑", "API 키"), ("🛡️", "권한"), ("🤖", "AI 연결"), ("🧯", "해제")))
+nx += wrap("".join([
+    box("ok", "언제 넘어가면 되나요?",
+        "이 안내서의 <b>3장(보이기·숨기기)</b>과 <b>4장(이름 바꾸기)</b>을 안내서 없이 혼자 한 번씩 해 보셨으면 넘어가셔도 됩니다. "
+        "‘저장하기 → 새 탭에서 확인’이 몸에 익은 것이 가장 중요합니다."),
+    f'<a class="g2main" href="{G2}" target="_blank" rel="noopener"><span>🤖</span><b>2단계 교안 열기 — 런모아 관리자, 보고 따라 하기</b><small>새 탭에서 열립니다</small></a>',
+    section("2단계에서 배우는 것", "카드의 [이 장 열기]를 누르면 그 장이 바로 열립니다", eyebrow="NEXT COURSE"),
+    cards([g2card("🧭", "1장", "개념 잡기", "열쇠 2가지(공개 키·운영 키)와 AI 출입증(MCP)을 그림으로 이해합니다.", "p1"),
+           g2card("🗺️", "2장", "API 키 화면 찾기", "관리자 › 설정 › 고급 설정 › API 키까지 가는 길을 익힙니다.", "p2"),
+           g2card("🔑", "3장", "운영 키 만들기", "용도를 고르고 키를 만들어 안전한 곳에 보관합니다.", "p3"),
+           g2card("🛡️", "4장", "권한 켜고 끄기", "키마다 필요한 권한만 체크합니다. 돈이 움직이는 권한은 신중히.", "p4"),
+           g2card("🔌", "5장", "AI(Claude Code) 연결", "명령 두 줄을 붙여넣고 런모아 로그인에 동의해 AI를 연결합니다.", "p5"),
+           g2card("🤖", "6장", "AI에게 운영 맡기기", "할 일을 글로 부탁하고, 다 쓰면 연결을 해제합니다.", "p6")], cols=3),
+    box("warn", "2단계는 조금 더 어렵습니다",
+        "키(긴 영어·숫자 글자)는 비밀번호와 같아서 카톡·문자로 보내면 안 됩니다. 5장·6장은 처음 한 번은 도와주는 분과 함께 하시길 권합니다."),
+    table(["", "1단계 (이 안내서)", "2단계 (다음 교안)"],
+          [["하는 일", "홈페이지 메뉴 보이기·이름·순서", "AI·프로그램이 런모아를 다루게 연결"],
+           ["쓰는 곳", "디자인 편집 › 메뉴 페이지 관리", "설정 › 고급 설정 › API 키, Claude Code"],
+           ["가장 중요한 것", "저장하기", "키 보관과 권한 최소화"]]),
+]))
+
 pages = [Page("home", "", "처음에", home),
          Page("p1", "1", "열기", p1, accent="g", nav_title="1장 · 편집 화면 열기"),
          Page("p2", "2", "읽기", p2, accent="p", nav_title="2장 · 메뉴 목록 읽기"),
@@ -417,6 +454,7 @@ pages = [Page("home", "", "처음에", home),
          Page("p5", "5", "순서", p5, accent="o", nav_title="5장 · 순서 바꾸고 묶기"),
          Page("p6", "6", "새 메뉴", p6, accent="o", nav_title="6장 · 새 메뉴 만들기"),
          Page("p7", "7", "내용", p7, accent="g", nav_title="7장 · 내용 고치러 가기"),
+         Page("next", "다음", "AI 연결", nx, accent="p", nav_title="다음 과정 · AI·API 연결"),
          Page("ap", "부록", "막힐 때", ap, accent="t", nav_title="부록 · 막혔을 때")]
 
 build(OUT / "index.html", pages,
