@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lessonkit import (Page, box, build, cards, chat_view, code_block, course_flow, dialog, downloads, fig, figs, flow, gbtn, hero,
                        howto, kbd, lecture, mk, prompt, quiz, section, shot_list_section, step, table, takeaways, tip, toc, ui, wrap)
+from clay import CLAY_CSS, CLAY_JS
 from mocks_runmoa import (RA_CSS, SETTING_TABS, browser, btn, card, chk, opt, ra_admin, terminal)
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -429,7 +430,7 @@ build(OUT / "index.html", pages,
       title="런모아 관리자 따라 하기 · API 키와 AI 연결",
       description="비개발자도 화면 보고 따라 하는 런모아 관리자 교안 — 운영 키 만들기, 권한 켜고 끄기, Claude Code에 런모아 MCP 연결까지",
       brand=("RM", "런모아 관리자 따라 하기", "쑬딴스북카페 운영자 실습"),
-      site_url=SITE_URL, og_image="og_image.jpg", extra_css=RA_CSS,
+      site_url=SITE_URL, og_image="og_image.jpg", extra_css=RA_CSS + CLAY_CSS,
       footer='런모아 관리자 따라 하기 교안 · 2026. 12. 기준<span class="src">출처: 런모아 개발자 문서(api-docs.runmoa.ai) · 화면 그림은 문서의 메뉴 이름을 바탕으로 만든 모형이며, 쑬딴스북카페(실습)·키 값은 모두 가상입니다.</span>')
 print("wrote", OUT / "index.html")
 
@@ -440,4 +441,10 @@ if 'name="twitter:description"' not in _h:
     import html as _html
     _d = _html.escape("비개발자도 화면 보고 따라 하는 런모아 관리자 교안 — 운영 키 만들기, 권한 켜고 끄기, Claude Code에 런모아 MCP 연결까지")
     _h = _h.replace('<meta name="twitter:image"', f'<meta name="twitter:description" content="{_d}">\n<meta name="twitter:image"', 1)
+    _idx.write_text(_h, encoding="utf-8")
+
+# 점토 3D 모션 스크립트(본문 끝)
+_h = _idx.read_text(encoding="utf-8")
+if "점토 3D 모션" not in _h:
+    _h = _h.replace("</body>", CLAY_JS + "</body>", 1)
     _idx.write_text(_h, encoding="utf-8")
