@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<!-- 미리보기 이미지 틀(1200x630). 이중 중괄호 자리표시와 오른쪽 카드를 교안 주제에 맞게 바꾼 뒤 scripts/make_og.mjs로 렌더링.
+     렌더링 후 반드시 눈으로 확인: 제목·설명이 단어 중간에서 끊기면 원하는 자리에 <br>을 넣거나 글자 크기를 줄인다. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1200px;height:630px;font-family:'Noto Sans KR','Pretendard','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  background:linear-gradient(135deg,#efeaff 0%,#fde9f2 55%,#fff1e6 100%);color:#1d1f33;position:relative;overflow:hidden}
+body::before{content:"";position:absolute;width:90px;height:90px;left:640px;top:40px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0,#d6ccff 28%,#8f7bff 72%,#6a55e8 100%);box-shadow:0 20px 30px -12px rgba(106,85,232,.6)}
+.l{position:absolute;left:70px;top:68px;width:660px}
+.eb{display:inline-block;padding:8px 22px;background:#fff;color:#5a4bd6;border-radius:999px;font-size:21px;font-weight:700;box-shadow:0 8px 20px -10px rgba(110,90,200,.5)}
+h1{font-size:56px;font-weight:900;line-height:1.18;letter-spacing:-.03em;margin:28px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#7c5cff,#ff6fa5 55%,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:26px;color:#4a4f66;line-height:1.5;word-break:keep-all}
+h1{word-break:keep-all}
+.tags{position:absolute;left:70px;bottom:60px;display:flex;gap:12px}
+.tags span{font-size:21px;font-weight:700;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;color:#3b3e5c;box-shadow:0 6px 16px -8px rgba(100,90,170,.4)}
+.card{position:absolute;right:60px;top:110px;width:390px;background:#fff;color:#202124;border-radius:26px;box-shadow:0 34px 60px -26px rgba(105,85,175,.55);overflow:hidden;padding:20px}
+.card h3{font-size:19px;color:#1d1f33;margin-bottom:12px}
+.card .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee;font-size:17px}
+.card .n{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffd0e2 0,#ff4f93 45%,#e0246d 100%);color:#fff;font:900 16px/30px Arial;text-align:center;flex-shrink:0}
+</style></head>
+<body>
+<div class="l">
+  <div class="eb">{{기관·부서}} · 실습 교안</div>
+  <h1>{{제목 첫 줄}}<br><em>{{강조할 핵심}}</em></h1>
+  <p>{{한 줄 설명 — 무엇을 따라 하면 무엇이 되는지}}</p>
+</div>
+<div class="tags"><span>{{아이콘 키워드1}}</span><span>{{아이콘 키워드2}}</span><span>{{아이콘 키워드3}}</span></div>
+<div class="card">
+  <h3>{{대표 화면 또는 단계 요약}}</h3>
+  <div class="row"><span class="n">1</span>{{1단계}}</div>
+  <div class="row"><span class="n">2</span>{{2단계}}</div>
+  <div class="row"><span class="n">3</span>{{3단계}}</div>
+</div>
+</body></html>

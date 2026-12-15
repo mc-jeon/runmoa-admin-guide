@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>런모아 관리자 따라 하기 · API 키와 AI 연결</title>
+<meta name="description" content="비개발자도 화면 보고 따라 하는 런모아 관리자 교안 — 운영 키 만들기, 권한 켜고 끄기, Claude Code에 런모아 MCP 연결까지">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쑬딴스북카페 운영자 실습">
+<meta property="og:title" content="런모아 관리자 따라 하기 · API 키와 AI 연결">
+<meta property="og:description" content="비개발자도 화면 보고 따라 하는 런모아 관리자 교안 — 운영 키 만들기, 권한 켜고 끄기, Claude Code에 런모아 MCP 연결까지">
+<meta property="og:image" content="https://mc-jeon.github.io/runmoa-admin-guide/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mc-jeon.github.io/runmoa-admin-guide/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="런모아 관리자 따라 하기 · API 키와 AI 연결">
+<meta name="twitter:description" content="비개발자도 화면 보고 따라 하는 런모아 관리자 교안 — 운영 키 만들기, 권한 켜고 끄기, Claude Code에 런모아 MCP 연결까지">
+<meta name="twitter:image" content="https://mc-jeon.github.io/runmoa-admin-guide/og_image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&amp;display=swap">
+<style>/* ───────── lessonkit 교안 스타일 (파스텔 그라데이션 · 둥근 카드 · 분홍 번호) ─────────
+   색 계열: p 보라(기본) / o 주황 / g 청록 / t 회색(부록). 탭마다 Page(accent=...)로 고른다.
+   모형 화면(.mock 안쪽) 스타일은 아래쪽 '모형' 구역에 따로 있다 — 교안 디자인을 바꿔도 모형은 실제 화면 모양을 유지. */
+:root{
+  --p:#4b4fc4;--p2:#33369a;--pl:#eceefb;
+  --o:#c2410c;--o2:#9a3412;--ol:#fff1e8;
+  --g:#1f8497;--g2:#155f6e;--gl:#e6f2f4;
+  --y:#b7791f;--y2:#8a5a12;--yl:#fdf4e3;
+  --r:#b4334a;--r2:#8e2235;--rl:#fbecef;
+  --b:#1f5793;--b2:#143a66;--bl:#e9f0f7;
+  --mk:#ff2d78;--mkg:radial-gradient(circle at 32% 28%,#ffd0e2 0,#ff4f93 45%,#e0246d 100%);
+  --ink:#1d1f33;--tx:#15181d;--tx2:#5b626c;--bd:#e4e7eb;--bd2:#ecebf4;--bg:#f4f5f8;--code:#1e1e2e;
+  --ok:#155f6e;--okl:#e6f2f4;--no:#8e2235;--nol:#fbecef;--warn:#8a5a12;--warnl:#fdf4e3;
+  --sh:0 12px 28px -18px rgba(90,80,160,.35);
+  /* 색 계열 변수(탭별로 바뀜) */
+  --a:var(--p);--a2:var(--p2);--al:var(--pl);
+  --ag:linear-gradient(135deg,#9b8bff,#5b4fe0);--ash:rgba(91,79,224,.8);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#b9adff 25%,#6a55e8 85%);
+  --apr:linear-gradient(90deg,var(--p),#8b8ff0);--atry:#fbfbff;
+}
+.acc-o{--a:var(--o);--a2:var(--o2);--al:var(--ol);--ag:linear-gradient(135deg,#ffab7a,#e0561f);--ash:rgba(224,86,31,.8);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#ffc4a3 25%,#e5652a 85%);--apr:linear-gradient(90deg,var(--o),#f59e66);--atry:#fffaf6}
+.acc-g{--a:var(--g);--a2:var(--g2);--al:var(--gl);--ag:linear-gradient(135deg,#7fe0c9,#178a77);--ash:rgba(23,138,119,.8);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#a9eadb 25%,#1f9a86 85%);--apr:linear-gradient(90deg,var(--g),#6cc3d1);--atry:#f6fbfc}
+.acc-t{--a:#3c4350;--a2:#2a2f3a;--al:#eef0f4;--ag:linear-gradient(135deg,#9aa1b2,#3c4350);--ash:rgba(60,67,80,.7);
+  --asn:radial-gradient(circle at 32% 28%,#fff 0,#c9cdd8 25%,#4b5263 85%);--apr:linear-gradient(90deg,#3c4350,#9aa1b2);--atry:#fafbfc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR','Pretendard','Noto Sans CJK KR','Malgun Gothic',sans-serif;color:var(--tx);background:#f7f6fb;line-height:1.75;font-size:16px;word-break:keep-all;overflow-wrap:break-word;}
+a{color:var(--b)}
+strong{font-weight:800}
+
+/* 상단 탭 */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;padding:13px 14px 13px 0;flex-shrink:0;}
+.brand .logo{width:34px;height:34px;border-radius:12px;background:radial-gradient(circle at 30% 25%,#fff 0,#c9bcff 30%,#7c66ff 75%);box-shadow:0 6px 14px -6px rgba(124,102,255,.7),inset 0 -3px 6px rgba(60,40,160,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px;}
+.brand .bt{font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.brand .bs{font-size:10.5px;color:var(--tx2);font-weight:600}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--tx2);padding:14px 11px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab .tnum{font-size:10px;font-weight:800;background:var(--bg);color:var(--tx2);border-radius:6px;padding:2px 7px}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--p);border-bottom-color:var(--p)}
+.tab.on .tnum{background:var(--pl);color:var(--p2)}
+.tab.on.t-o{color:var(--o);border-bottom-color:var(--o)}.tab.on.t-o .tnum{background:var(--ol);color:var(--o2)}
+.tab.on.t-g{color:var(--g2);border-bottom-color:var(--g2)}.tab.on.t-g .tnum{background:var(--gl);color:var(--g2)}
+.tab.on.t-t{color:var(--tx);border-bottom-color:var(--tx)}
+.page{display:none;animation:fade .35s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 히어로(탭마다 맨 위) */
+.hero{padding:40px 24px 46px;position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(135deg,#eeebff 0%,#e8f0ff 100%)}
+.acc-home .hero{background:linear-gradient(135deg,#efeaff 0%,#fde9f2 55%,#fff1e6 100%)}
+.acc-o .hero{background:linear-gradient(135deg,#fff1e8 0%,#fde7ee 100%)}
+.acc-g .hero{background:linear-gradient(135deg,#e3f7f2 0%,#ebefff 100%)}
+.acc-t .hero{background:linear-gradient(135deg,#f2f2f7 0%,#ede9fa 100%)}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.hero-in.one{grid-template-columns:minmax(0,1fr)}
+.hero .eb{display:inline-flex;align-items:center;gap:8px;padding:5px 16px;background:#fff;color:#5a4bd6;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:16px;box-shadow:0 6px 16px -8px rgba(110,90,200,.45)}
+.acc-o .hero .eb{color:var(--o2)}.acc-g .hero .eb{color:var(--g2)}.acc-t .hero .eb{color:#3c4350}
+.hero h1{font-size:clamp(27px,4.4vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.18;margin-bottom:12px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7c5cff,#ff6fa5 55%,#ff9a62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(13.5px,1.7vw,16px);color:#4a4f66;margin:0 0 20px;max-width:640px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills span{padding:6px 15px;background:rgba(255,255,255,.8);border:1px solid #fff;color:#3b3e5c;border-radius:999px;font-size:12px;font-weight:600;box-shadow:0 4px 12px -6px rgba(100,90,170,.35)}
+.hero-art{position:relative;min-height:250px}
+.art{position:relative;height:260px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid #fff;box-shadow:0 34px 60px -26px rgba(105,85,175,.45);overflow:hidden}
+.tile{position:absolute;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:12.5px;color:#3b3e5c;background:#fff;box-shadow:0 18px 30px -16px rgba(90,80,160,.55),inset 0 2px 0 #fff;animation:floaty 7s ease-in-out infinite;text-align:center;line-height:1.3;padding:6px}
+.tile .ti{font-size:34px;line-height:1}
+.tile.a{width:118px;height:118px;left:8%;top:16%;background:linear-gradient(145deg,#fff,#efeaff)}
+.tile.b{width:132px;height:132px;left:38%;top:30%;background:linear-gradient(145deg,#fff,#ffe9da);animation-delay:-2s}
+.tile.c{width:112px;height:112px;right:7%;top:10%;background:linear-gradient(145deg,#fff,#dff5ef);animation-delay:-4s}
+.tile.d{width:96px;height:96px;right:14%;bottom:8%;background:linear-gradient(145deg,#fff,#fde7ee);animation-delay:-1s}
+.orb{position:absolute;z-index:2;border-radius:50%;animation:floaty 6s ease-in-out infinite;pointer-events:none}
+.o1{width:58px;height:58px;left:-18px;top:8%;background:radial-gradient(circle at 32% 28%,#fff 0,#d6ccff 28%,#8f7bff 72%,#6a55e8 100%);box-shadow:0 14px 22px -10px rgba(106,85,232,.6);animation-delay:-1s}
+.o2{width:50px;height:50px;right:-12px;top:-12px;border:12px solid #ffb3d1;box-shadow:0 12px 20px -10px rgba(255,110,170,.6);animation-delay:-3s}
+.o3{width:30px;height:30px;left:12%;bottom:-12px;background:radial-gradient(circle at 32% 28%,#fff 0,#ffd2b8 30%,#ff9a62 80%);animation-delay:-2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* 본문 */
+.wrap{max-width:1120px;margin:0 auto;padding:36px 24px 64px}
+.pg-body>.wrap:last-child{padding-bottom:8px}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.07em;margin:30px 0 0;background:var(--al);color:var(--a2)}
+h2.sec{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 14px;color:var(--ink)}
+.eyebrow+h2.sec{margin-top:10px}
+h2.sec small{display:block;font-size:14.5px;color:var(--tx2);font-weight:500;letter-spacing:0;margin-top:4px}
+.wrap>h3{font-size:16.5px;font-weight:800;margin:22px 0 8px;color:var(--ink)}
+p.lead{color:var(--tx2);margin-bottom:18px;font-size:14.5px}
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--bd2);border-radius:20px;padding:18px 20px;box-shadow:var(--sh),inset 0 1px 0 #fff;font-size:14px}
+.card h3{font-size:15px;font-weight:800;margin:4px 0 6px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--a);flex-shrink:0}
+.card .ic{font-size:26px;line-height:1.2}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--al);color:var(--a2)}
+.pill.b{background:var(--bl);color:var(--b2)}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:8px 0 16px;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+table.t th,table.t td{border-bottom:1px solid var(--bd);padding:10px 14px;text-align:left;vertical-align:top}
+table.t th{background:#3c4043;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+table.t tr:last-child td{border-bottom:none}
+table.t tr:nth-child(odd) td{background:var(--bg)}
+table.t td:first-child{font-weight:700}
+.box{border-radius:14px;padding:12px 16px;margin:12px 0;font-size:14.5px;line-height:1.65}
+.box.ok{background:var(--gl);color:#0f3f49}
+.box.warn{background:var(--yl);color:#5a3b0c}
+.box.no{background:var(--rl);color:#5c1622}
+.box.info{background:var(--pl);color:#262a73}
+.box b:first-child{margin-right:4px}
+.tip{font-size:13.5px;padding:11px 15px;border-radius:10px;margin-top:12px;line-height:1.62}
+.tip-p{background:var(--pl);color:var(--p2)}.tip-o{background:var(--ol);color:var(--o2)}.tip-g{background:var(--gl);color:var(--g2)}
+.tip-y{background:var(--yl);color:var(--y2)}.tip-r{background:var(--rl);color:var(--r2)}
+kbd,.kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;padding:0 7px;border:1px solid #cfd3db;border-bottom-width:2px;border-radius:6px;background:#fff;color:var(--ink);white-space:nowrap}
+.ui{font-weight:800;color:var(--a2);background:var(--al);border-radius:6px;padding:0 6px;white-space:nowrap}
+
+/* 사용법 · 학습 흐름 */
+.howto{border-radius:24px;border:1px solid #fff;background:linear-gradient(135deg,#f3f0ff,#fdf1f6);padding:20px 24px;margin:6px 0 30px;box-shadow:0 14px 30px -20px rgba(110,90,190,.4)}
+.howto h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.howto-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.howto-card{background:#fff;border:1px solid var(--bd2);border-radius:16px;padding:14px}
+.howto-card .hc-ico{font-size:21px;margin-bottom:6px}
+.howto-card h4{font-size:13px;font-weight:800;margin-bottom:4px}
+.howto-card p{font-size:12.3px;color:var(--tx2);line-height:1.55}
+.cflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 16px}
+.fl{border-radius:22px;padding:18px 12px;text-align:center;box-shadow:0 14px 28px -18px rgba(90,80,160,.45),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s}
+.fl[data-go]{cursor:pointer}
+.fl[data-go]:hover{transform:translateY(-5px)}
+.fl .ico{font-size:30px;margin-bottom:6px}
+.fl .wnum{font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-bottom:3px}
+.fl .wt{font-size:14.5px;font-weight:800;margin-bottom:4px}
+.fl .ws{font-size:11.8px;color:var(--tx2);line-height:1.55}
+.fl-1{background:var(--pl)}.fl-1 .wnum,.fl-1 .wt{color:var(--p2)}
+.fl-2{background:var(--bl)}.fl-2 .wnum,.fl-2 .wt{color:var(--b2)}
+.fl-3{background:var(--ol)}.fl-3 .wnum,.fl-3 .wt{color:var(--o2)}
+.fl-4{background:var(--gl)}.fl-4 .wnum,.fl-4 .wt{color:var(--g2)}
+.fl-5{background:var(--yl)}.fl-5 .wnum,.fl-5 .wt{color:var(--y2)}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.flow .fs{flex:1;min-width:130px;border:1px solid var(--bd2);border-radius:16px;padding:12px;background:#fff;text-align:center;font-size:13.5px;color:var(--tx2);box-shadow:var(--sh)}
+.flow .fs b{display:block;color:var(--a2);font-size:14.5px}
+.flow .ar{align-self:center;color:#9aa0b4;font-weight:900}
+
+/* 강사 멘트 */
+.lec{border-radius:12px;background:#f5f6fb;border:1px solid var(--bd);border-left:4px solid var(--a);padding:14px 18px;margin:14px 0}
+.lec .lh{font-size:11.5px;font-weight:800;color:var(--a2);letter-spacing:.05em;margin-bottom:6px}
+.lec p{font-size:14px;margin-bottom:5px;line-height:1.65}
+.lec p:last-child{margin-bottom:0}
+
+/* 단계 바로가기 칩 */
+.stepchips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.stepchips a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#3b3e5c;background:#fff;border:1px solid var(--bd2);border-radius:999px;padding:6px 13px 6px 6px;font-size:12.5px;font-weight:700;box-shadow:0 8px 18px -14px rgba(90,80,160,.5);transition:transform .15s}
+.stepchips a:hover{transform:translateY(-2px)}
+.stepchips .sn{min-width:30px;height:24px;padding:0 6px;border-radius:999px;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;background:var(--asn)}
+
+/* 단계 카드 */
+.step{background:#fff;border:1px solid var(--bd2);border-radius:24px;box-shadow:0 16px 34px -24px rgba(90,80,160,.5),inset 0 1px 0 #fff;margin:24px 0;overflow:hidden;scroll-margin-top:84px}
+.step-h{display:flex;align-items:center;gap:12px;padding:15px 20px 12px;flex-wrap:wrap}
+.step-h .no{min-width:54px;text-align:center;color:#fff;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px;background:var(--ag);box-shadow:0 8px 16px -8px var(--ash),inset 0 2px 0 rgba(255,255,255,.35);white-space:nowrap}
+.step-h h3{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin-right:auto;color:var(--ink)}
+.chip-t{font-size:12px;font-weight:900;background:#fdf1c9;color:#7a5a00;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.tc-cnt{font-size:11.5px;font-weight:800;color:#8a8fa6;background:#f3f2f8;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.prog{height:6px;background:#ebe9f4;border-radius:6px;overflow:hidden;margin:0 20px}
+.prog i{display:block;height:100%;background:var(--apr);border-radius:6px}
+.step-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:16px 20px 20px}
+.step-b.one{grid-template-columns:minmax(0,1fr)}
+.goal{font-size:14px;color:var(--tx2);margin-bottom:8px;font-weight:500}
+ol.do{counter-reset:d;list-style:none;margin:6px 0 8px;display:grid;gap:8px}
+ol.do>li{counter-increment:d;position:relative;padding:10px 14px 10px 50px;font-size:15px;background:#f8f7fc;border-radius:14px;line-height:1.6}
+ol.do>li::before{content:counter(d);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--mkg);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(224,36,109,.7)}
+ol.do>li strong{display:block;color:var(--ink);font-size:15px}
+ol.do>li .sub{display:block;font-size:13.5px;color:var(--tx2)}
+.okline{margin-top:12px;padding:11px 15px;border-radius:10px;background:var(--gl);color:#124e5a;font-size:14px;line-height:1.62}
+.okline::before{content:"✅ 성공하면 ";font-weight:800;color:var(--g2)}
+.stuck{margin-top:8px;padding:11px 15px;border-radius:10px;background:var(--yl);color:#6b4510;font-size:14px;line-height:1.62}
+.stuck::before{content:"⚠ 막히면 ";font-weight:800;color:var(--y2)}
+
+/* 코드 상자 · 프롬프트 상자(검은 상자 + 복사) */
+.code,.pbox{background:var(--code);border-radius:13px;overflow:hidden;margin:12px 0;border:1px solid #313244}
+.code-top,.pbox-top{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#181825;border-bottom:1px solid #313244;flex-wrap:wrap;color:#cdd6f4;font-size:12px;font-weight:800}
+.code-top>span:first-child,.pbox-top .lbl{display:flex;align-items:center;gap:7px;margin-right:auto}
+.code-top>span:first-child::before,.pbox-top .lbl::before{content:"";width:9px;height:9px;border-radius:50%;background:#8b8ff0;flex-shrink:0}
+.pbox-top .tag{font-size:10.5px;font-weight:700;color:#a6adc8;background:#313244;padding:3px 9px;border-radius:6px}
+.code pre{margin:0;padding:14px 16px;color:#cdd6f4;font-family:'D2Coding','Consolas',monospace;font-size:13px;line-height:1.6;max-height:320px;overflow:auto;white-space:pre}
+.code.tall pre{max-height:520px}
+.pbox pre{margin:0;padding:15px 18px;font-family:'Noto Sans KR','Pretendard',sans-serif;font-size:14px;line-height:1.75;color:#e4e8f7;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.pbox pre .hi{color:#f9e2af;font-weight:700}
+.copy-btn,.file-btn{font-family:inherit;font-size:11.5px;font-weight:700;color:#cdd6f4;background:#45475a;border:1px solid #585b70;border-radius:7px;padding:5px 11px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.copy-btn:hover,.file-btn:hover{background:#585b70}
+.copy-btn.done,.file-btn.done{background:#2d6a4f;border-color:#40916c;color:#d8f3dc}
+.try{border:2px solid var(--a);border-radius:22px;padding:4px 16px 8px;background:var(--atry);margin:14px 0 6px;box-shadow:0 14px 30px -22px var(--ash)}
+.try .tt{font-size:12px;font-weight:900;color:var(--a2);letter-spacing:.04em;padding-top:10px}
+
+/* 퀴즈 · 가져가는 것 */
+.quiz{margin:12px 0}
+.quiz details{background:#fff;border:1px solid var(--bd2);border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:0 10px 22px -18px rgba(90,80,160,.45)}
+.quiz summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:center}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary .q{flex-shrink:0;background:var(--al);color:var(--a2);border-radius:8px;padding:2px 9px;font-size:12px}
+.quiz summary .ox{margin-left:auto;font-size:11.5px;color:var(--tx2);font-weight:700;white-space:nowrap}
+.quiz details[open] summary .ox{display:none}
+.quiz .ans{margin-top:10px;font-size:14px;color:#3b3e5c;line-height:1.65}
+.quiz .ans .x{display:inline-block;background:var(--rl);color:var(--r2);font-weight:900;border-radius:7px;padding:0 9px;margin-right:6px}
+.del{border-radius:22px;padding:20px;margin:24px 0 10px;border:1px solid #cfd2f3;background:linear-gradient(135deg,var(--al),#f6f7ff);box-shadow:0 14px 30px -22px rgba(90,80,160,.5)}
+.acc-o .del{border-color:#f3d5c2;background:linear-gradient(135deg,var(--ol),#fffaf6)}
+.acc-g .del{border-color:#bfe0e6;background:linear-gradient(135deg,var(--gl),#f5fbfc)}
+.del h4{font-size:15px;font-weight:800;margin-bottom:12px}
+.del ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.del li{background:#fff;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:500;border:1px solid rgba(0,0,0,.06)}
+.del li::before{content:"✓ ";font-weight:900;color:var(--a)}
+
+/* 내려받기 버튼 */
+.dl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;text-decoration:none;background:#16181d;color:#fff;border-radius:999px;padding:9px 16px;margin:4px 6px 4px 0}
+.dl.g{background:var(--a)}
+
+/* 하단 이전 · 다음 버튼(모든 탭에 자동으로 붙는다) */
+.pn-wrap{max-width:1120px;margin:0 auto;padding:8px 24px 64px}
+.pagenav{display:flex;justify-content:space-between;gap:14px;margin-top:30px}
+.pnbtn{flex:1;min-width:0;border:1px solid var(--bd);border-radius:18px;padding:15px 20px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:var(--ink);box-shadow:0 10px 22px -16px rgba(90,80,160,.45)}
+.pnbtn:hover:not(:disabled){border-color:var(--a);background:var(--al)}
+.pnbtn.next{text-align:right}
+.pnbtn .pnl{display:block;font-size:11px;font-weight:800;color:var(--tx2)}
+.pnbtn .pnt{display:block;font-size:14.5px;font-weight:800;margin-top:3px}
+.pnbtn:disabled{opacity:.35;cursor:default}
+footer{text-align:center;padding:26px 16px;color:var(--tx2);font-size:12px;border-top:1px solid var(--bd);background:#fff}
+footer .src{display:block;margin-top:6px;font-size:11px;color:#9aa0a6}
+.foot-note{color:var(--tx2);font-size:13px;margin-top:40px;border-top:1px solid var(--bd);padding-top:14px}
+
+/* 화면 그림(모형·실제 캡처) */
+figure.shot{margin:0;border:1px solid #cbd0da;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -24px rgba(60,50,120,.55)}
+figure.shot figcaption{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx2);padding:7px 12px;background:#eef0f4;border-top:1px solid #dfe2e8}
+figure.shot figcaption .sid{font-family:Consolas,monospace;color:#98a2b3}
+figure.shot img{display:block;width:100%}
+figure.shot .tog{font-size:11.5px;border:1px solid var(--bd);background:#fff;border-radius:6px;cursor:pointer;padding:0 6px}
+.mock{font-family:'Malgun Gothic',Arial,sans-serif;font-size:12.5px;color:#202124;background:#fff;position:relative;line-height:1.4;min-height:240px;word-break:keep-all}
+.mk{outline:2.5px solid var(--mk);outline-offset:1px;border-radius:4px;position:relative}
+.mk::after{content:attr(data-n);position:absolute;top:-12px;right:-12px;width:22px;height:22px;border-radius:50%;background:var(--mkg);color:#fff;font:900 12px/18px Arial,sans-serif;text-align:center;z-index:3;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,45,120,.3),0 2px 6px rgba(0,0,0,.35)}
+
+/* ───────── 모형 화면(실제 앱 모양 유지) ───────── */
+/* 모형: 구글 시트 */
+.gs-top{display:flex;align-items:center;gap:8px;padding:6px 10px 2px}
+.gs-logo{width:18px;height:22px;background:#0f9d58;border-radius:2px;position:relative}
+.gs-logo::after{content:"";position:absolute;left:4px;right:4px;top:8px;height:9px;border:1.5px solid #fff;border-radius:1px}
+.gs-title{font-size:15px}
+.gs-menu{display:flex;gap:0;padding:0 6px 4px 30px;flex-wrap:nowrap;white-space:nowrap;font-size:11.5px}
+.gs-menu span{padding:2px 4px;border-radius:4px}
+.gs-menu span.on{background:#e8eaed}
+.gs-bar{height:30px;background:#f1f3f4;border-radius:15px;margin:2px 10px 4px}
+.gs-fx{display:flex;gap:6px;align-items:center;border-top:1px solid #e0e0e0;padding:3px 10px;color:#5f6368;font-size:11.5px}
+.gs-grid{border-collapse:collapse;width:100%;table-layout:fixed}
+.gs-grid th{background:#f8f9fa;color:#5f6368;font-weight:400;font-size:11px;border:1px solid #e2e3e3;height:20px}
+.gs-grid th.rn{width:30px}
+.gs-grid td{border:1px solid #e2e3e3;height:22px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.gs-grid tr.h td{font-weight:700;background:#eef2f8}
+.gs-tabs{display:flex;gap:2px;padding:4px 10px;background:#f8f9fa;border-top:1px solid #e0e0e0;font-size:11.5px}
+.gs-tabs span{padding:3px 10px;border-radius:4px 4px 0 0;color:#444}
+.gs-tabs span.on{background:#fff;color:#188038;font-weight:700;box-shadow:inset 0 -2px #188038}
+.dd{position:absolute;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(60,64,67,.3),0 6px 20px rgba(60,64,67,.15);padding:6px 0;z-index:4;min-width:170px}
+.dd div{padding:5px 14px;white-space:nowrap}
+.dd div.on{background:#e8f0fe}
+.dd hr{border:none;border-top:1px solid #e0e0e0;margin:4px 0}
+.cb{display:inline-block;width:12px;height:12px;border:1.5px solid #5f6368;border-radius:2px;vertical-align:middle}
+.cb.on{background:#1a73e8;border-color:#1a73e8;position:relative}
+.cb.on::after{content:"✓";color:#fff;font-size:10px;position:absolute;left:1px;top:-3px}
+.dlg-back{position:absolute;inset:0;background:rgba(32,33,36,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+.dlg{background:#fff;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.3);padding:18px 20px;width:76%;max-width:420px}
+.dlg h4{font-size:15px;font-weight:500;margin-bottom:8px}
+.dlg .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.gbtn{display:inline-block;padding:6px 14px;border-radius:4px;font-weight:600;color:#1a73e8}
+.gbtn.p{background:#1a73e8;color:#fff}
+.sidebar{position:absolute;top:0;right:0;bottom:0;width:36%;background:#fff;border-left:1px solid #dadce0;box-shadow:-2px 0 6px rgba(0,0,0,.08);padding:10px;z-index:4}
+.sidebar .sb-t{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.sidebar button{all:unset;display:block;border:1px solid #c9d1dd;border-radius:6px;padding:5px 8px;margin:4px 0;font-size:11.5px}
+.sidebar button.main{background:#0b1f4b;color:#fff}
+.sidebar .msg{background:#f3f5f7;border-radius:6px;padding:6px;font-size:11px;margin-top:8px;white-space:pre-wrap}
+/* 모형: Apps Script 편집기 */
+.as{display:grid;grid-template-columns:44px 150px 1fr;min-height:250px;background:#fff}
+.as-rail{background:#f8f9fa;border-right:1px solid #e0e0e0;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px;font-size:15px;color:#5f6368}
+.as-files{border-right:1px solid #e0e0e0;padding:8px}
+.as-files .h{display:flex;justify-content:space-between;color:#5f6368;font-size:11.5px;margin-bottom:6px}
+.as-files .f{padding:4px 6px;border-radius:4px;font-size:12px}
+.as-files .f.on{background:#e8f0fe;color:#1967d2}
+.as-main{display:flex;flex-direction:column;min-width:0}
+.as-tool{display:flex;align-items:center;gap:16px;padding:6px 10px;border-bottom:1px solid #e0e0e0;color:#5f6368;flex-wrap:wrap}
+.as-tool .run{color:#1a73e8;font-weight:600}
+.as-tool .sel{border:1px solid #dadce0;border-radius:4px;padding:1px 8px;color:#202124;min-width:110px}
+.as-code{font-family:Consolas,monospace;font-size:11.5px;padding:8px 10px;white-space:pre;overflow:hidden;color:#202124;flex:1;line-height:1.55}
+.as-code .ln{color:#9aa0a6;display:inline-block;width:20px}
+.as-code .k{color:#a142f4}.as-code .s{color:#188038}.as-code .c{color:#80868b}
+.as-log{border-top:1px solid #e0e0e0;font-size:11.5px;padding:6px 10px;background:#fff}
+.as-log .lh{font-weight:700;margin-bottom:2px}
+.as-log .row{display:flex;gap:14px;color:#3c4043}
+.as-head{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #e0e0e0}
+.as-head .logo{width:20px;height:20px;border-radius:4px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc04 0 75%,#ea4335 0)}
+.as-head .pn{font-size:15px}
+/* 모형: 구글 로그인 창 */
+.gw{max-width:480px;margin:0 auto;padding:22px 26px;font-size:13px}
+.gw .glogo{font:600 20px Arial;letter-spacing:-1px;margin-bottom:8px}
+.gw .glogo b:nth-child(1){color:#4285f4}.gw .glogo b:nth-child(2){color:#ea4335}.gw .glogo b:nth-child(3){color:#fbbc04}.gw .glogo b:nth-child(4){color:#4285f4}.gw .glogo b:nth-child(5){color:#34a853}.gw .glogo b:nth-child(6){color:#ea4335}
+.gw h4{font-size:19px;font-weight:400;margin:6px 0 10px}
+.gw .acct{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e0e0e0;padding:10px 4px}
+.gw .av{width:28px;height:28px;border-radius:50%;background:#7e57c2;color:#fff;display:flex;align-items:center;justify-content:center}
+.gw .warnicon{font-size:30px;color:#d93025}
+.gw .lnk{color:#1a73e8;font-weight:600}
+.gw .perm{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid #eee;padding:7px 0}
+.gw .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+/* 모형: Gmail */
+.gm{padding:12px 16px}
+.gm .subj{font-size:17px;margin-bottom:8px}
+.gm .from{display:flex;gap:8px;align-items:center;margin-bottom:10px;color:#5f6368}
+.gm .body{white-space:pre-wrap;font-size:13px;border-top:1px solid #eee;padding-top:10px}
+/* 모형 화면 맞춤 축소 + 크게 보기 */
+.mock-fit{position:relative;overflow:hidden}
+.mock-fit>.mock{transform-origin:0 0;position:absolute;left:0;top:0}
+figure.shot.zoomable{cursor:zoom-in}
+.zoom-hint{display:none}
+figure.shot.zoomable .zoom-hint{display:inline}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(10,15,30,.86);display:flex;flex-direction:column}
+.lightbox .lb-top{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-size:14px;gap:10px}
+.lightbox .lb-top button{font:inherit;font-weight:800;background:#fff;color:#33369a;border:none;border-radius:8px;padding:8px 16px;min-height:40px}
+.lightbox .lb-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px 20px}
+.lightbox .lb-body .mock,.lightbox .lb-body img{background:#fff;border-radius:10px;margin:0 auto}
+.lightbox .lb-body img{max-width:none;width:900px}
+.pc-note{display:none}
+@media(max-width:860px){
+  .hero-in,.g2,.g3,.g4,.howto-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-art{display:none}
+  .hero{padding:30px 16px 32px}
+  .cflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .del ul{grid-template-columns:minmax(0,1fr)}
+  .step-b{grid-template-columns:minmax(0,1fr)!important}
+  .step-b>div,.grid>*{min-width:0}
+  .nav .brand{display:none}
+  .nav-inner{padding:0 6px;flex-wrap:nowrap}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:12px 9px;font-size:13.5px}
+  .wrap{padding:22px 14px 48px}
+  .pn-wrap{padding:4px 14px 44px}
+  .step{border-radius:20px}
+  .step-h{padding:13px 14px 10px;gap:8px}.step-h h3{font-size:16px;flex-basis:100%;order:3}
+  .prog{margin:0 14px}
+  .step-b{padding:12px 12px 16px;gap:14px}
+  ol.do>li{font-size:14.5px;overflow-wrap:anywhere;padding-left:46px}
+  .ui,kbd,.kbd{white-space:normal}
+  table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13.5px}
+  .copy-btn,.file-btn{padding:9px 14px;font-size:12.5px;min-height:38px}
+  .code pre{font-size:12px;max-height:260px}
+  .flow .fs{min-width:calc(50% - 20px)}
+  .flow .ar{display:none}
+  .pc-note{display:block}
+  .pagenav{gap:10px}
+  .pnbtn{padding:12px 14px;border-radius:16px}
+  .pnbtn .pnt{font-size:13px}
+}
+@media print{
+  .nav,.tabs,.pagenav,.pn-wrap,.copy-btn,.file-btn,.tog{display:none!important}
+  .page{display:block!important}
+  .step,.pbox,.card,.del{break-inside:avoid;box-shadow:none}
+  .hero,.step-h .no,ol.do>li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .code pre{max-height:none;white-space:pre-wrap}
+  .quiz .ans{display:block}
+  .page+.page{break-before:page}
+}
+@media(prefers-reduced-motion:reduce){.tile,.orb{animation:none!important}.fl[data-go]:hover{transform:none}}
+.sidebar .mk::after{right:-3px;top:-8px}
+/* ── 범용 모형: 앱 창 / AI 대화 / 버튼 ── */
+.win-top{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #e0e0e0}
+.win-icon{width:18px;height:18px;border-radius:4px}
+.win-title{font-size:14px}
+.win-body{padding:10px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:12px;background:#faf9f7}
+.chat .msg{max-width:84%;padding:8px 12px;border-radius:12px;font-size:12.5px;white-space:pre-wrap;line-height:1.5}
+.chat .msg.user{align-self:flex-end;background:#e8eef8;color:#15181d}
+.chat .msg.ai{align-self:flex-start;background:#fff;border:1px solid #e4e7eb}
+.chat .inbox{display:flex;gap:6px;align-items:center;border:1px solid #d6d9de;border-radius:12px;padding:8px 10px;background:#fff;margin-top:4px;color:#5f6368}
+.chat .inbox .send{margin-left:auto;background:#c96442;color:#fff;border-radius:8px;padding:2px 10px}
+.mbtn{display:inline-block;padding:4px 12px;border-radius:6px;border:1px solid #c9d1dd;background:#fff;font-size:12px}
+.mbtn.p{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.minput{display:block;border:1px solid #c9d1dd;border-radius:6px;padding:5px 8px;color:#5f6368;margin:4px 0}
+
+/* ── 캔바 모형 (mocks_canva.py) ── */
+.cv-top{display:flex;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(90deg,#00c4cc,#5b3fe0 55%,#7d2ae8);color:#fff;font-size:12px;position:relative;z-index:4}
+.cv-top .m{padding:2px 6px;border-radius:4px;position:relative;white-space:nowrap}
+.cv-top .m.on{background:rgba(255,255,255,.25)}
+.cv-top .dd{color:#202124}
+.cv-top .ttl{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;opacity:.95}
+.cv-top .share{background:#fff;color:#4b2bb3;font-weight:700;border-radius:6px;padding:3px 10px;white-space:nowrap}
+.cv-body{display:flex;min-height:286px;position:relative;background:#ebecf0}
+.cv-rail{width:56px;flex-shrink:0;background:#fff;border-right:1px solid #e3e3e8;display:flex;flex-direction:column;gap:3px;padding:6px 0;align-items:center;font-size:9.5px;color:#4a4f5a}
+.cv-rail>span{display:flex;flex-direction:column;align-items:center;padding:3px 1px;border-radius:6px;width:50px;text-align:center;line-height:1.15}
+.cv-rail i{font-style:normal;font-size:13px}
+.cv-rail .on{background:#f0ebff;color:#5a32d6}
+.cv-rail .create{background:#7d2ae8;color:#fff;border-radius:10px;font-weight:700;padding:4px 1px;margin-bottom:4px}
+.cv-panel{width:150px;flex-shrink:0;border-right:1px solid #e3e3e8;padding:10px;background:#fff;font-size:11.5px}
+.cv-panel .ph{font-weight:700;margin-bottom:6px}
+.cv-panel .pbtn{display:block;border-radius:6px;padding:6px 8px;margin:5px 0;background:#f2f3f5}
+.cv-panel .pbtn.big{font-size:15px;font-weight:900}
+.cv-panel .pbtn.mid{font-size:13px;font-weight:700}
+.cv-panel .sw{display:inline-block;width:24px;height:24px;border-radius:6px;margin:3px;vertical-align:middle;border:1px solid #d5d7dd}
+.cv-panel .sw.add{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative}
+.cv-stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 10px;gap:6px;min-width:0}
+.cv-stage.row{flex-direction:row;justify-content:center;align-items:flex-start;gap:12px;padding-top:16px}
+.cv-tool{align-self:stretch;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:4px 8px;display:flex;gap:7px;align-items:center;font-size:11px;white-space:nowrap;flex-wrap:wrap}
+.cv-tool .f{border:1px solid #d5d7dd;border-radius:4px;padding:1px 6px}
+.cv-tool .swc{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;border:1px solid #c9ccd3}
+.cv-pbar{align-self:stretch;display:flex;justify-content:space-between;color:#5f6368;font-size:10.5px}
+.cv-add{align-self:stretch;text-align:center;background:#fff;border-radius:6px;padding:4px;font-size:11px;color:#3c4043}
+.cv-pg{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#5f6368}
+.cv-card{width:190px;height:190px;background:#0b1f4b;color:#fff;position:relative;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);font-family:'Noto Sans KR','Malgun Gothic',sans-serif;flex-shrink:0;text-align:left}
+.cv-card.sm{width:160px;height:160px;padding:12px}
+.cv-card.blank{background:#fff}
+.cv-card .org{font-size:8.5px;color:#e8cd8a;font-weight:700}
+.cv-card .tt{font-size:17px;font-weight:900;line-height:1.25;margin-top:30px}
+.cv-card.sm .tt{font-size:15px;margin-top:24px}
+.cv-card .dt{display:inline-block;margin-top:10px;background:#c9a24b;color:#0b1f4b;font-weight:800;font-size:9.5px;border-radius:999px;padding:2px 9px}
+.cv-card .lab{display:inline-block;font-size:10px;color:#e8cd8a;font-weight:800;margin-top:16px}
+.cv-card ul{list-style:none;margin-top:8px;font-size:10.5px;line-height:1.7}
+.cv-card.sm ul{font-size:9.5px}
+.cv-card ul li::before{content:"• ";color:#e8cd8a}
+.cv-card .ft{position:absolute;left:14px;right:14px;bottom:10px;font-size:7.5px;color:rgba(255,255,255,.8);border-top:1px solid rgba(255,255,255,.3);padding-top:5px}
+.cv-card .logo{position:absolute;right:12px;top:10px;width:24px;height:24px;border:1px dashed rgba(255,255,255,.6);border-radius:50%;font-size:6.5px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8)}
+.cv-card .sel{outline:1.5px solid #8b3dff;outline-offset:2px}
+.cv-card .lock::after{content:" 🔒";font-size:8px}
+.cv-pop{position:absolute;background:#fff;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:12px;z-index:5;font-size:11.5px;color:#202124}
+.cv-pop .ph{font-weight:700;font-size:13px;margin-bottom:8px}
+.cv-pop .it{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px}
+.cv-pop .it.on{background:#f0ebff}
+.cv-pop .row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.cv-pop .inp{border:1px solid #c9ccd3;border-radius:6px;padding:4px 8px;min-width:60px;display:inline-block}
+.cv-pop .pbtn{display:block;text-align:center;background:#7d2ae8;color:#fff;font-weight:700;border-radius:6px;padding:6px;margin-top:8px}
+.cv-pop .ic{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:56px;font-size:10px;text-align:center}
+.cv-pop .ic i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#f2f3f5;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cvh-main{flex:1;padding:16px;background:linear-gradient(135deg,#e6f8fa,#efe9ff);min-width:0}
+.cvh-main h4{text-align:center;font-size:17px;font-weight:800;margin:6px 0 10px}
+.cvh-search{background:#fff;border-radius:999px;padding:7px 14px;color:#6b7280;border:1px solid #d9d4f5;margin:0 20px}
+.cvh-chips{display:flex;gap:10px;justify-content:center;margin:14px 0;font-size:10.5px;color:#3c4043;flex-wrap:wrap}
+.cvh-chips span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cvh-chips i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.cvh-recent{font-weight:700;font-size:12px;margin-top:6px}
+.cvh-thumbs{display:flex;gap:10px;margin-top:6px;font-size:10px;color:#3c4043}
+.cvh-thumbs div{display:flex;flex-direction:column;gap:3px}
+.cvh-thumbs b{display:block;width:84px;height:84px;border-radius:6px;background:#0b1f4b}
+/* 코드 상자 줄바꿈(긴 안내문·프롬프트용) */
+.code.wraptext pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* 블록 요소용 빨간 번호 */
+div.mk{display:block}
+/* AI 대화: 새 채팅(빈 화면) */
+.chat .hello{text-align:center;color:#3c4043;font-size:15px;padding:26px 0 14px}
+.chat .hello b{display:block;font-size:20px;color:#15181d;margin-bottom:4px}
+
+/* 교안 전용 */
+
+.ra-top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#14161f;color:#fff}
+.ra-top .lg{font-weight:900;letter-spacing:-.3px}.ra-top .lg b{color:#7cf0c5}
+.ra-top .site{margin-left:auto;font-size:11.5px;background:#2a2e3d;padding:3px 9px;border-radius:12px}
+.ra{display:flex;min-height:250px}
+.ra-side{width:104px;flex:none;background:#f5f6fa;border-right:1px solid #e3e6ee;padding:8px 0}
+.ra-side div{padding:6px 12px;color:#444;font-size:12px}
+.ra-side div.on{background:#e7ecff;color:#3047d9;font-weight:700;border-left:3px solid #3047d9;padding-left:9px}
+.ra-main{flex:1;padding:10px 12px;min-width:0}
+.ra-crumb{font-size:11px;color:#8a90a0;margin-bottom:6px}
+.ra-tabs{display:flex;gap:4px;border-bottom:1px solid #e3e6ee;margin-bottom:8px}
+.ra-tabs span{padding:5px 9px;font-size:12px;color:#666}
+.ra-tabs span.on{color:#3047d9;font-weight:700;border-bottom:2px solid #3047d9}
+.ra-h{font-weight:800;font-size:13.5px;margin:4px 0 6px}
+.ra-card{border:1px solid #e3e6ee;border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fff}
+.ra-card .t{font-weight:700;font-size:12.5px;margin-bottom:5px}
+.ra-card .s{font-size:11px;color:#7a8090;margin-bottom:5px}
+.ra-key{font-family:Consolas,monospace;font-size:11.5px;background:#f3f4f8;border-radius:4px;padding:3px 7px;display:inline-block}
+.ra-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3px 0}
+.ra-btn{display:inline-block;padding:4px 11px;border-radius:6px;border:1px solid #c9cfdd;background:#fff;font-size:11.5px}
+.ra-btn.p{background:#3047d9;border-color:#3047d9;color:#fff;font-weight:700}
+.ra-btn.r{color:#d93025;border-color:#f0b4ae}
+.ra-opt{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0}
+.ra-opt i{width:13px;height:13px;border:1.5px solid #9aa0ae;border-radius:50%;display:inline-block;flex:none}
+.ra-opt.on i{border:4px solid #3047d9}
+.ra-chk{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;margin:3px 0}
+.ra-chk i{width:13px;height:13px;border:1.5px solid #9aa0ae;border-radius:3px;display:inline-block;flex:none;margin-top:1px;font-style:normal;font-size:10px;line-height:11px;text-align:center;color:#fff}
+.ra-chk.on i{background:#3047d9;border-color:#3047d9}
+.ra-chk.money{color:#b3261e}
+.ra-badge{font-size:10.5px;padding:1px 7px;border-radius:10px;background:#eef1ff;color:#3047d9}
+.ra-badge.g{background:#e6f6ee;color:#137333}.ra-badge.r{background:#fde8e6;color:#b3261e}
+.ra-in{display:inline-block;border:1px solid #c9cfdd;border-radius:6px;padding:3px 8px;font-size:11.5px;color:#444;min-width:170px}
+.term{background:#1e1f24;color:#d7dae0;font-family:Consolas,'Malgun Gothic',monospace;font-size:12px;padding:10px 12px;min-height:200px;line-height:1.7}
+.term .mk{display:inline-block;padding:0 16px 0 3px;margin:3px 0}
+.term .pr{color:#7cf0c5}.term .dim{color:#8b909c}.term .ok{color:#8ae68a}.term .warn{color:#f5c26b}.term .url{color:#7fb6ff;text-decoration:underline}
+.term-top{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#2b2d33;color:#c8ccd4;font-size:11.5px}
+.term-top i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.br-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#f1f3f4;border-bottom:1px solid #dadce0}
+.br-url{flex:1;background:#fff;border-radius:14px;padding:3px 12px;font-size:11.5px;color:#444}
+.consent{max-width:360px;margin:12px auto;border:1px solid #e3e6ee;border-radius:12px;padding:14px 16px;text-align:left}
+.consent h5{font-size:14px;margin:0 0 6px}
+.consent .app{font-size:11.5px;background:#f3f4f8;border-radius:6px;padding:4px 8px;margin:6px 0}
+.consent ul{margin:4px 0 8px 16px;padding:0;font-size:11.5px}
+.consent .btns{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner"><div class="brand"><div class="logo">RM</div><div><div class="bt">런모아 관리자 따라 하기</div><div class="bs">쑬딴스북카페 운영자 실습</div></div></div><div class="tabs"><button class="tab t-home" data-p="home"><span class=tnum>개요</span>과정 안내</button><button class="tab t-p" data-p="p1"><span class=tnum>1</span>개념 잡기</button><button class="tab t-g" data-p="p2"><span class=tnum>2</span>화면 찾기</button><button class="tab t-o" data-p="p3"><span class=tnum>3</span>운영 키</button><button class="tab t-o" data-p="p4"><span class=tnum>4</span>권한</button><button class="tab t-o" data-p="p5"><span class=tnum>5</span>AI 연결</button><button class="tab t-o" data-p="p6"><span class=tnum>6</span>AI에게 맡기기</button><button class="tab t-t" data-p="ap"><span class=tnum>부록</span>해결 노트</button></div></div></nav>
+<main class="page acc-home" id="home"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">✦ 쑬딴스북카페 운영자용 · 비개발자 실습 교안 · 약 2시간 30분</div><h1>런모아 관리자,<br><em>보고 따라 하기</em></h1><p>API 키 만들기부터 권한 켜기·끄기, Claude Code에 런모아를 연결해 AI에게 운영을 맡기는 법까지 화면 순서대로 따라 합니다.</p><div class="pills"><span>관리자 메뉴 찾기</span><span>운영 키 만들기</span><span>권한 켜고 끄기</span><span>AI(MCP) 연결</span><span>안전 수칙</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🔑</span>API 키</div><div class="tile b"><span class="ti">🛡️</span>권한</div><div class="tile c"><span class="ti">🤖</span>AI 연결</div><div class="tile d"><span class="ti">🧯</span>해제</div></div></div></div></div><div class="wrap"><div class="howto"><h3>📘 이 교안 사용법: 보고, 복사하고, 붙여넣기</h3><div class="howto-grid"><div class="howto-card"><div class="hc-ico">🧭</div><h4>① 탭 이동</h4><p>위쪽 탭이나 맨 아래 [다음 →] 버튼으로 넘깁니다. 동그란 단계 번호를 누르면 그 단계로 갑니다.</p></div><div class="howto-card"><div class="hc-ico">📋</div><h4>② 복사해서 붙여넣기</h4><p>검은 상자의 <b>복사</b>를 눌러 그대로 붙여넣습니다. <b>[ ]</b> 칸은 내 내용으로 바꿉니다.</p></div><div class="howto-card"><div class="hc-ico">🔴</div><h4>③ 화면의 분홍 번호</h4><p>단계 설명의 번호와 화면 속 분홍 번호가 같습니다. 번호 순서대로 누르면 됩니다.</p></div><div class="howto-card"><div class="hc-ico">🎤</div><h4>④ 강사 멘트</h4><p>왼쪽 색 막대 상자는 강사가 말로 설명하는 핵심입니다. 복습할 때 이 상자만 읽어도 됩니다.</p></div></div></div><div class="eyebrow">COURSE</div><h2 class="sec">오늘의 흐름<small>카드를 누르면 그 탭으로 갑니다</small></h2><div class="cflow"><div class="fl fl-1" data-go="p1"><div class="ico">🧭</div><div class="wnum">1 · 20분</div><div class="wt">개념 잡기</div><div class="ws">키 2가지와<br>AI 연결 이해</div></div><div class="fl fl-2" data-go="p2"><div class="ico">🗺️</div><div class="wnum">2 · 15분</div><div class="wt">화면 찾기</div><div class="ws">설정 › 고급 설정<br>› API 키</div></div><div class="fl fl-3" data-go="p3"><div class="ico">🔑</div><div class="wnum">3 · 25분 ★</div><div class="wt">운영 키 만들기</div><div class="ws">용도 고르기·복사<br>허용 도메인</div></div><div class="fl fl-4" data-go="p4"><div class="ico">🛡️</div><div class="wnum">4 · 20분 ★</div><div class="wt">권한 켜고 끄기</div><div class="ws">필요한 것만<br>돈 권한은 신중히</div></div><div class="fl fl-5" data-go="p5"><div class="ico">🤖</div><div class="wnum">5 · 30분 ★</div><div class="wt">AI 연결</div><div class="ws">Claude Code에<br>런모아 연결</div></div><div class="fl fl-1" data-go="p6"><div class="ico">🧑‍💼</div><div class="wnum">6 · 30분 ★</div><div class="wt">AI에게 맡기기</div><div class="ws">권한 고르기<br>요청·해제</div></div></div><h2 class="sec">오늘 할 수 있게 되는 것</h2><div class="grid g4"><div class="card"><div class="ic">🗺️</div><h3>메뉴 길 찾기</h3>API 키 화면이 어디 있고 각 칸이 무엇인지 압니다</div><div class="card"><div class="ic">🔑</div><h3>운영 키 발급</h3>용도에 맞는 키를 만들고 안전하게 보관합니다</div><div class="card"><div class="ic">🛡️</div><h3>권한 관리</h3>필요한 권한만 켜고, 다 쓰면 끄거나 삭제합니다</div><div class="card"><div class="ic">🤖</div><h3>AI 운영 비서</h3>Claude Code가 상품·공지·통계를 대신 처리하게 합니다</div></div><h2 class="sec">시간표<small>★ = 직접 해 보는 핵심 실습</small></h2><table class="t"><tr><th>탭</th><th>내용</th><th>시간</th></tr><tr><td>1 개념 잡기</td><td>연결 방법 3가지, 키 2가지, 손님 화면이 움직이는 순서</td><td>20분</td></tr><tr><td>2 화면 찾기</td><td>판매자 관리자 › 설정 › 고급 설정 › API 키</td><td>15분</td></tr><tr><td>3 운영 키 만들기 ★</td><td>용도(프리셋) 고르기 → 생성 → 복사·보관 → 허용 도메인</td><td>25분</td></tr><tr><td>4 권한 켜고 끄기 ★</td><td>추가 권한 체크, 돈이 움직이는 권한, 유출 시 삭제</td><td>20분</td></tr><tr><td>5 AI 연결 ★</td><td>Claude Code에 런모아 MCP 등록·로그인·확인</td><td>30분</td></tr><tr><td>6 AI에게 맡기기 ★</td><td>할 일별 권한 → 다시 로그인 → 요청 → 연결 해제</td><td>30분</td></tr><tr><td>부록</td><td>오류 해결, 되돌리기, 용어, 개인정보 체크</td><td>필요할 때</td></tr></table><div class="lec"><div class="lh">💡 오늘 꼭 기억할 한 문장</div><p><strong>"키는 열쇠, 권한은 열쇠로 열 수 있는 방입니다."</strong> 필요한 방만 열어 주고, 다 쓰면 거둬들이면 됩니다.</p></div><div class="box warn"><b>세 가지 약속</b> ① 서버용 비공개 키와 로그인 링크·코드는 <b>채팅·문의 글·카톡에 붙여넣지 않습니다.</b><br>② 카드 번호·정산 계좌는 <b>AI에게 입력하지 않습니다</b>(결제 동의는 사람이 직접).<br>③ 정산 신청·환불처럼 <b>돈이 움직이는 권한</b>은 꼭 필요할 때만 켭니다.</div><h2 class="sec">실습 파일<small>강의 중 복사해 쓰는 글과 명령입니다</small></h2><a class="dl g" href="practice/권한_고르기_체크리스트.txt" download>📄 권한 고르기 체크리스트</a><a class="dl g" href="practice/AI_요청틀_모음.txt" download>🤖 AI 요청틀 모음</a><a class="dl " href="code/01_런모아_MCP_등록.txt" download>⌨️ MCP 등록 명령</a><a class="dl " href="code/02_런모아_로그인.txt" download>⌨️ 로그인 명령</a><a class="dl " href="code/03_권한_바꿔_다시_연결.txt" download>⌨️ 권한 바꿔 다시 연결</a><div class="box info"><b>이 교안의 화면 그림</b> 그림은 런모아 공식 개발자 문서(api-docs.runmoa.ai)에 적힌 메뉴 이름을 바탕으로 그린 <b>모형</b>입니다. 실제 화면은 위치·모양이 조금 다를 수 있으니 메뉴 <b>이름</b>을 기준으로 찾으세요.</div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" disabled><span class="pnl">← 이전</span><span class="pnt">—</span></button><button class="pnbtn next" type="button" data-go="p1"><span class="pnl">다음 →</span><span class="pnt">1 · 개념 잡기</span></button></div></div></main><main class="page acc-p" id="p1"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">1 · 20분</div><h1>먼저 그림으로<br><em>개념 잡기</em></h1><p>코드를 몰라도 괜찮습니다. 열쇠 두 개와 AI 출입증 하나만 기억하면 됩니다.</p><div class="pills"><span>스토어프론트 키</span><span>서버용 비공개 키</span><span>MCP</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🪧</span>간판</div><div class="tile b"><span class="ti">🔐</span>금고</div><div class="tile c"><span class="ti">🪪</span>출입증</div><div class="tile d"><span class="ti">🛒</span>주문</div></div></div></div></div><div class="wrap"><div class="stepchips"><a href="#s1-1"><span class="sn">1-1</span>런모아와 연결하는 3가지 길</a><a href="#s1-2"><span class="sn">1-2</span>손님 화면은 이렇게 움직입니다</a><a href="#s1-3"><span class="sn">1-3</span>우리에게 맞는 길 고르기</a></div><section class="step" id="s1-1" data-title="런모아와 연결하는 3가지 길"><div class="step-h"><span class="no">1-1</span><h3>런모아와 연결하는 3가지 길</h3><span class="chip-t">⏱ 7분</span><span class="tc-cnt">1 / 3</span></div><div class="prog"><i style="width:33.3%"></i></div><div class="step-b one"><div><div class="goal">🎯 누가, 어디서, 무엇으로 런모아에 들어오는지 구분합니다.</div><ol class="do"><li><strong>아래 표를 읽고 비유를 기억하기</strong><span class="sub">간판 · 금고 열쇠 · AI 출입증</span></li><li><strong>우리 카페에 필요한 것 동그라미 치기</strong><span class="sub">대부분은 ‘간판’과 ‘AI 출입증’이면 충분합니다.</span></li></ol><table class="t"><tr><th></th><th>🪧 스토어프론트 키</th><th>🔐 서버용 비공개 키</th><th>🪪 MCP(AI 연결)</th></tr><tr><td>비유</td><td>가게 간판 — 누구나 봐도 됨</td><td>금고 열쇠 — 절대 보이면 안 됨</td><td>AI 직원 출입증 — 허락한 방만</td></tr><tr><td>생김새</td><td><code>moa_pub_…</code></td><td>긴 비밀 문자열</td><td>키 없음, 런모아 계정으로 로그인</td></tr><tr><td>쓰는 곳</td><td>홈페이지(브라우저)</td><td>판매자 서버·외부 서비스</td><td>Claude Code · Codex</td></tr><tr><td>할 수 있는 일</td><td>상품 보기, 로그인, 장바구니, 주문, 결제 시작</td><td>상품 등록·수정, 정산·환불(켠 경우)</td><td>사이트·페이지·상품·쿠폰·통계 운영</td></tr><tr><td>만드는 곳</td><td>관리자 API 키 화면</td><td>설정 › 고급 설정 › API 키</td><td>Claude Code에서 로그인</td></tr></table><div class=okline>세 가지를 ‘간판·금고 열쇠·출입증’으로 말할 수 있으면 성공입니다.</div></div></div></section><section class="step" id="s1-2" data-title="손님 화면은 이렇게 움직입니다"><div class="step-h"><span class="no">1-2</span><h3>손님 화면은 이렇게 움직입니다</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">2 / 3</span></div><div class="prog"><i style="width:66.7%"></i></div><div class="step-b one"><div><div class="goal">🎯 홈페이지에서 손님이 주문하기까지 런모아가 어떤 순서로 일하는지 압니다.</div><ol class="do"><li>아래 흐름을 왼쪽부터 따라 읽기</li><li><strong>결제 수단 확인</strong><span class="sub">현재 문서 기준으로 NicePay 카드결제만 지원합니다.</span></li></ol><div class="flow"><div class="fs"><b>① 둘러보기</b>사이트·상품·콘텐츠 목록</div><div class="ar">→</div><div class="fs"><b>② 로그인</b>런모아 로그인 화면으로 갔다 돌아옴</div><div class="ar">→</div><div class="fs"><b>③ 장바구니</b>로그인 전에도 담김</div><div class="ar">→</div><div class="fs"><b>④ 주문</b>주문서 생성</div><div class="ar">→</div><div class="fs"><b>⑤ 결제</b>NicePay 카드결제</div><div class="ar">→</div><div class="fs"><b>⑥ 마이페이지</b>주문·구매 콘텐츠·후기</div></div><div class="lec"><div class="lh">🎤 강사 멘트</div><p>홈페이지에 들어가는 건 <b>간판 키(moa_pub)</b>뿐입니다. 손님이 로그인하면 손님 전용 ‘이용권(토큰)’이 따로 생겨서 장바구니·주문·마이페이지가 열립니다. 상품을 새로 만들거나 고치는 일은 홈페이지에서 하지 않습니다.</p></div><div class=okline>‘장바구니는 로그인 전에도, 주문·마이페이지는 로그인 후에’를 설명할 수 있으면 성공입니다.</div></div></div></section><section class="step" id="s1-3" data-title="우리에게 맞는 길 고르기"><div class="step-h"><span class="no">1-3</span><h3>우리에게 맞는 길 고르기</h3><span class="chip-t">⏱ 7분</span><span class="tc-cnt">3 / 3</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 할 일에 따라 어떤 연결을 쓸지 스스로 고릅니다.</div><ol class="do"><li>아래 표에서 하고 싶은 일을 찾기</li><li>오른쪽 칸의 탭으로 이동해 실습하기</li></ol><table class="t"><tr><th>하고 싶은 일</th><th>쓰는 것</th><th>교안 탭</th></tr><tr><td>홈페이지에 상품·장바구니 보이게</td><td>🪧 스토어프론트 키</td><td>2탭(키 위치 확인)</td></tr><tr><td>외부 배송·주문 프로그램과 연동</td><td>🔐 서버용 운영 키 + 권한</td><td>3·4탭</td></tr><tr><td>AI에게 공지·상품·쿠폰·통계 맡기기</td><td>🪪 MCP(AI 연결)</td><td>5·6탭</td></tr></table><div class=okline>우리 카페가 오늘 실습할 길을 하나 이상 골랐으면 성공입니다.</div></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>서버용 비공개 키는 홈페이지(HTML) 안에 넣어도 된다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>금고 열쇠입니다. 브라우저·HTML·공개 저장소에 두면 안 됩니다.</div></details><details><summary><span class="q">Q2</span>AI(MCP) 연결에는 API 키를 입력하지 않고 런모아 계정으로 로그인한다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>Claude Code에서 런모아 로그인 링크를 열어 동의합니다.</div></details><details><summary><span class="q">Q3</span>손님은 로그인하지 않으면 장바구니에 담을 수 없다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>게스트 장바구니가 있어 로그인 전에도 담깁니다.</div></details></div><div class="del"><h4>1탭에서 가져가는 것</h4><ul><li>간판 키(moa_pub) = 공개 가능, 금고 열쇠(서버용 키) = 비밀</li><li>AI 연결은 키 대신 로그인 + 허락한 권한</li><li>손님 흐름: 둘러보기 → 로그인 → 장바구니 → 주문 → 결제 → 마이페이지</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="home"><span class="pnl">← 이전</span><span class="pnt">개요 · 과정 안내</span></button><button class="pnbtn next" type="button" data-go="p2"><span class="pnl">다음 →</span><span class="pnt">2 · API 키 화면 찾기</span></button></div></div></main><main class="page acc-g" id="p2"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">2 · 15분</div><h1>API 키 화면<br><em>찾아가기</em></h1><p>판매자 관리자에서 설정 › 고급 설정 › API 키까지 길을 익힙니다.</p><div class="pills"><span>판매자 관리자</span><span>설정</span><span>고급 설정</span><span>API 키</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🏠</span>관리자</div><div class="tile b"><span class="ti">⚙️</span>설정</div><div class="tile c"><span class="ti">🧰</span>고급</div><div class="tile d"><span class="ti">🔑</span>API 키</div></div></div></div></div><div class="wrap"><div class="stepchips"><a href="#s2-1"><span class="sn">2-1</span>판매자 관리자 열고 설정 누르기</a><a href="#s2-2"><span class="sn">2-2</span>고급 설정 › API 키로 이동</a><a href="#s2-3"><span class="sn">2-3</span>화면 세 구역 읽기</a></div><section class="step" id="s2-1" data-title="판매자 관리자 열고 설정 누르기"><div class="step-h"><span class="no">2-1</span><h3>판매자 관리자 열고 설정 누르기</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">1 / 3</span></div><div class="prog"><i style="width:33.3%"></i></div><div class="step-b"><div><div class="goal">🎯 API 키가 있는 ‘설정’ 메뉴로 들어갑니다.</div><ol class="do"><li><strong>런모아에 로그인한 뒤 판매자 관리자 열기</strong><span class="sub">사이트 관리자 권한이 있는 계정이어야 합니다.</span></li><li>왼쪽 메뉴 맨 아래 <span class='ui'>설정</span> 클릭</li></ol><div class=okline>화면 위쪽에 ‘기본 설정 · 결제 · 도메인 · 고급 설정’ 같은 작은 탭이 보이면 성공입니다.</div><div class=stuck>설정 메뉴가 보이지 않으면 사이트 ‘관리자’ 계정이 아닐 수 있습니다. 사이트 소유자에게 관리자 권한을 요청하세요.</div></div><div><figure class="shot" data-shot="m2-01" data-cap="판매자 관리자 › 설정"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="on">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class=""><span class="mk" data-n="2">설정</span></div></div><div class="ra-main"><div class="ra-crumb">홈</div><div class="ra-card"><div class="t">오늘의 요약</div><div class="ra-row"><span class="ra-badge">주문 3건</span><span class="ra-badge g">방문 128명</span></div></div><div class="ra-card"><div class="t">공지</div><div style="font-size:11.5px">12월 독서모임 신청 접수 중</div></div></div></div></div><figcaption><span>판매자 관리자 › 설정<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m2-01</span></figcaption></figure></div></div></section><section class="step" id="s2-2" data-title="고급 설정 › API 키로 이동"><div class="step-h"><span class="no">2-2</span><h3>고급 설정 › API 키로 이동</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">2 / 3</span></div><div class="prog"><i style="width:66.7%"></i></div><div class="step-b"><div><div class="goal">🎯 키를 만들고 관리하는 화면을 엽니다.</div><ol class="do"><li>위쪽 작은 탭에서 <span class='ui'>고급 설정</span> 클릭</li><li>아래로 내려 <span class='ui'>API 키</span> 항목 찾기</li></ol><div class=okline>‘새 운영 키의 용도’와 ‘서버용 비공개 API 키 목록’이 보이면 성공입니다.</div><div class=stuck>탭 이름이 조금 다르면 ‘고급’ 또는 ‘개발자’가 들어간 메뉴를 찾아보세요.</div></div><div><figure class="shot" data-shot="m2-02" data-cap="설정 › 고급 설정 › API 키"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on"><span class="mk" data-n="1">고급 설정</span></span></div><div class="mk" data-n="2"><div class="ra-h">API 키</div></div><div class="ra-card"><div class="t">브라우저용 스토어프론트 키 <span class='ra-badge g'>공개돼도 되는 키</span></div><div class="s">홈페이지(브라우저)에 넣는 키 · 조회·로그인·장바구니·주문용</div><div class="ra-row"><span class="ra-key">moa_pub_7f3k••••••••</span><span class="ra-btn ">복사</span></div></div><div class="ra-card"><div class="t">새 운영 키의 용도</div><div class="s">서버용 비공개 API 키를 새로 만듭니다</div><div class="ra-opt on"><i></i><span>기본 발급 <span class="ra-badge">추가 권한 없음</span></span></div><div class="ra-opt"><i></i><span>주문 조회</span></div><div class="ra-opt"><i></i><span>배송 연동</span></div><div class="ra-opt"><i></i><span>배송 및 구매확정</span></div><div class="ra-row" style="margin-top:6px"><span class="ra-btn p">운영 키 생성</span></div></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-key">••••••••••••3a9c</span><span class="ra-btn ">복사</span><span class="ra-btn r">삭제</span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="ra-in">sulttans-bookcafe.example.com</span><span class="ra-btn ">저장</span></div></div></div></div></div><figcaption><span>설정 › 고급 설정 › API 키<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m2-02</span></figcaption></figure></div></div></section><section class="step" id="s2-3" data-title="화면 세 구역 읽기"><div class="step-h"><span class="no">2-3</span><h3>화면 세 구역 읽기</h3><span class="chip-t">⏱ 7분</span><span class="tc-cnt">3 / 3</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 API 키 화면의 세 칸이 각각 무엇인지 압니다.</div><ol class="do"><li>① 브라우저용 스토어프론트 키 — 홈페이지에 넣는 공개 키</li><li>② 새 운영 키의 용도 — 서버용 키를 새로 만드는 곳</li><li>③ 서버용 비공개 API 키 목록 — 만든 키, 허용 도메인, 추가 권한, 삭제</li></ol><div class="box info"><b>브라우저용 키 위치</b> 문서에는 브라우저용 키(<code>moa_pub_…</code>)와 서버용 키를 구분하라고 되어 있습니다. 그림처럼 같은 API 키 화면에 함께 있는지는 실제 화면에서 확인하세요.</div><div class="tip tip-y">이 화면은 <b>사이트 관리자만</b> 바꿀 수 있고, 권한을 바꾸면 관리자 활동 기록에 남습니다.</div><div class=okline>세 구역 이름을 보고 각각 ‘간판·만들기·금고 목록’이라고 말할 수 있으면 성공입니다.</div></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>API 키는 ‘설정 › 고급 설정’ 안에 있다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>판매자 관리자 › 설정 › 고급 설정 › API 키입니다.</div></details><details><summary><span class="q">Q2</span>권한을 바꾸면 기록이 남지 않는다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>관리자 활동 기록에 남습니다.</div></details></div><div class="del"><h4>2탭에서 가져가는 것</h4><ul><li>길: 설정 › 고급 설정 › API 키</li><li>세 구역: 공개 키 / 새 운영 키 / 비공개 키 목록</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p1"><span class="pnl">← 이전</span><span class="pnt">1 · 개념 잡기</span></button><button class="pnbtn next" type="button" data-go="p3"><span class="pnl">다음 →</span><span class="pnt">3 · 운영 키 만들기</span></button></div></div></main><main class="page acc-o" id="p3"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">3 · 25분</div><h1>운영 키<br><em>만들고 보관하기</em></h1><p>용도를 고르고, 키를 만들고, 안전한 곳에 보관하고, 허용 도메인을 저장합니다.</p><div class="pills"><span>용도 프리셋</span><span>운영 키 생성</span><span>복사·보관</span><span>허용 도메인</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🎛️</span>용도</div><div class="tile b"><span class="ti">🔑</span>생성</div><div class="tile c"><span class="ti">🗄️</span>보관</div><div class="tile d"><span class="ti">🌐</span>도메인</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 관리자 설정과 AI 연결은 PC에서 하세요. 휴대폰에서는 복습용으로 보고, 그림은 탭하면 크게 볼 수 있습니다.</div><div class="stepchips"><a href="#s3-1"><span class="sn">3-1</span>용도(프리셋) 고르기</a><a href="#s3-2"><span class="sn">3-2</span>운영 키 생성하고 복사·보관</a><a href="#s3-3"><span class="sn">3-3</span>허용 도메인 저장</a><a href="#s3-4"><span class="sn">3-4</span>키가 새었을 때: 삭제 후 새로 만들기</a></div><section class="step" id="s3-1" data-title="용도(프리셋) 고르기"><div class="step-h"><span class="no">3-1</span><h3>용도(프리셋) 고르기</h3><span class="chip-t">⏱ 7분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b"><div><div class="goal">🎯 이 키로 할 일에 꼭 맞는 묶음을 고릅니다.</div><ol class="do"><li><strong>아래 표에서 할 일에 맞는 용도 찾기</strong><span class="sub">모르면 ‘기본 발급’이 가장 안전합니다.</span></li><li><span class='ui'>새 운영 키의 용도</span>에서 그 항목 선택</li></ol><table class="t"><tr><th>용도</th><th>새 키에 함께 켜지는 권한</th><th>이럴 때</th></tr><tr><td>기본 발급</td><td>추가 권한 없음</td><td>상품·콘텐츠 등록·수정 연동</td></tr><tr><td>주문 조회</td><td>주문·멤버십, 구매자 이름·이메일 조회</td><td>주문 현황을 외부 프로그램에서 볼 때</td></tr><tr><td>배송 연동</td><td>주문 조회 + 배송 시작·배송완료</td><td>택배·배송 프로그램 연동</td></tr><tr><td>배송 및 구매확정</td><td>배송 연동 + 구매확정</td><td>배송 끝나면 자동 구매확정까지</td></tr></table><div class="tip tip-p">프리셋은 <b>새로 만드는 키에만</b> 적용됩니다. 이미 있는 키와 테스트 키는 바뀌지 않습니다.</div><div class=okline>원하는 용도 앞 동그라미가 파랗게 채워지면 성공입니다.</div></div><div><figure class="shot" data-shot="m3-01" data-cap="새 운영 키의 용도 선택"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">새 운영 키의 용도</div><div class="s">서버용 비공개 API 키를 새로 만듭니다</div><div class="ra-opt"><i></i><span>기본 발급 <span class="ra-badge">추가 권한 없음</span></span></div><div class="mk" data-n="2"><div class="ra-opt on"><i></i><span>주문 조회</span></div></div><div class="ra-opt"><i></i><span>배송 연동</span></div><div class="ra-opt"><i></i><span>배송 및 구매확정</span></div><div class="ra-row" style="margin-top:6px"><span class="ra-btn p">운영 키 생성</span></div></div></div></div></div><figcaption><span>새 운영 키의 용도 선택<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-01</span></figcaption></figure></div></div></section><section class="step" id="s3-2" data-title="운영 키 생성하고 복사·보관"><div class="step-h"><span class="no">3-2</span><h3>운영 키 생성하고 복사·보관</h3><span class="chip-t">⏱ 8분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 키를 만들고, 받을 사람에게 안전하게 전달합니다.</div><ol class="do"><li><span class='ui'>운영 키 생성</span> 클릭</li><li>목록에 생긴 키 옆 <span class='ui'>복사</span> 클릭</li><li><strong>비밀번호 관리자 등 안전한 곳에 붙여넣어 보관</strong><span class="sub">카톡·이메일 본문·채팅·문의 글에 붙여넣지 않습니다.</span></li></ol><div class="box no"><b>이렇게 하면 안 돼요</b> 서버용 키를 홈페이지 HTML·자바스크립트에 넣기 / 깃허브 같은 공개 저장소에 올리기 / AI 채팅창에 붙여넣기</div><div class=okline>‘서버용 비공개 API 키 목록’에 새 키 한 줄이 생기면 성공입니다.</div><div class=stuck>버튼이 눌리지 않으면 용도를 먼저 골랐는지 확인하세요.</div></div><div><figure class="shot" data-shot="m3-02" data-cap="운영 키 생성"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">새 운영 키의 용도</div><div class="s">서버용 비공개 API 키를 새로 만듭니다</div><div class="ra-opt"><i></i><span>기본 발급 <span class="ra-badge">추가 권한 없음</span></span></div><div class="ra-opt on"><i></i><span>주문 조회</span></div><div class="ra-opt"><i></i><span>배송 연동</span></div><div class="ra-opt"><i></i><span>배송 및 구매확정</span></div><div class="ra-row" style="margin-top:6px"><span class="mk" data-n="1"><span class="ra-btn p">운영 키 생성</span></span></div></div></div></div></div><figcaption><span>운영 키 생성<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-02</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m3-03" data-cap="새로 생긴 키 복사"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-badge g">새로 만듦</span><span class="ra-key">••••••••••••3a9c</span><span class="mk" data-n="2"><span class="ra-btn ">복사</span></span><span class="ra-btn r">삭제</span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="ra-in">sulttans-bookcafe.example.com</span><span class="ra-btn ">저장</span></div></div></div></div></div><figcaption><span>새로 생긴 키 복사<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-03</span></figcaption></figure></div></div></section><section class="step" id="s3-3" data-title="허용 도메인 저장"><div class="step-h"><span class="no">3-3</span><h3>허용 도메인 저장</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b"><div><div class="goal">🎯 이 키를 쓸 우리 서비스 주소를 등록합니다(권한 저장 전에 필요).</div><ol class="do"><li>키 아래 <span class='ui'>허용 도메인</span> 칸에 우리 서비스 주소 입력</li><li><span class='ui'>저장</span> 클릭</li></ol><div class="tip tip-y">허용 도메인이 저장되지 않은 예전 키는 <b>허용 도메인을 먼저 저장해야</b> 추가 권한을 저장할 수 있습니다.</div><div class=okline>저장 후 다시 열어도 주소가 그대로 남아 있으면 성공입니다.</div><div class=stuck>주소는 개발자·연동 업체에게 받은 그대로 입력하세요(https:// 포함 여부도 확인).</div></div><div><figure class="shot" data-shot="m3-04" data-cap="허용 도메인 입력·저장"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-badge g">새로 만듦</span><span class="ra-key">••••••••••••3a9c</span><span class="ra-btn ">복사</span><span class="ra-btn r">삭제</span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="mk" data-n="1"><span class="ra-in">sulttans-bookcafe.example.com</span></span><span class="mk" data-n="2"><span class="ra-btn ">저장</span></span></div></div></div></div></div><figcaption><span>허용 도메인 입력·저장<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-04</span></figcaption></figure></div></div></section><section class="step" id="s3-4" data-title="키가 새었을 때: 삭제 후 새로 만들기"><div class="step-h"><span class="no">3-4</span><h3>키가 새었을 때: 삭제 후 새로 만들기</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 유출이 의심되면 바로 막습니다.</div><ol class="do"><li>새어 나간 키 옆 <span class='ui'>삭제</span> 클릭</li><li>확인 창에서 <span class='ui'>삭제</span> 클릭</li><li>3-1부터 다시 해서 새 키 만들기</li><li>새 키를 연동 업체에 다시 전달</li></ol><div class=okline>목록에서 예전 키가 사라지고, 새 키로 연동이 다시 되면 성공입니다.</div><div class=stuck>삭제하면 그 키를 쓰던 연동은 바로 멈춥니다. 연동 업체에 미리 알려 주세요.</div></div><div><figure class="shot" data-shot="m3-05" data-cap="키 삭제"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-key">••••••••••••3a9c</span><span class="ra-btn ">복사</span><span class="mk" data-n="1"><span class="ra-btn r">삭제</span></span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="ra-in">sulttans-bookcafe.example.com</span><span class="ra-btn ">저장</span></div></div></div></div></div><figcaption><span>키 삭제<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-05</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m3-06" data-cap="삭제 확인 창"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-key">••••••••••••3a9c</span><span class="ra-btn ">복사</span><span class="ra-btn r">삭제</span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="ra-in">sulttans-bookcafe.example.com</span><span class="ra-btn ">저장</span></div></div></div></div><div class="dlg-back"><div class="dlg"><h4>이 키를 삭제할까요?</h4><div>삭제하면 이 키를 쓰는 연동이 바로 멈춥니다.</div><div class="btns"><span class="gbtn">취소</span><span class="mk" data-n="2"><span class="gbtn p">삭제</span></span></div></div></div></div><figcaption><span>삭제 확인 창<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m3-06</span></figcaption></figure></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>모르면 ‘기본 발급’을 고르는 것이 가장 안전하다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>추가 권한이 없는 키입니다. 필요한 권한은 나중에 켤 수 있습니다.</div></details><details><summary><span class="q">Q2</span>키가 새었으면 비밀번호만 바꾸면 된다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>키를 삭제하고 새로 만들어야 합니다.</div></details></div><div class="del"><h4>3탭에서 가져가는 것</h4><ul><li>용도 고르기 → 운영 키 생성 → 복사·보관</li><li>허용 도메인 먼저 저장</li><li>새었으면 삭제 후 재발급</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p2"><span class="pnl">← 이전</span><span class="pnt">2 · API 키 화면 찾기</span></button><button class="pnbtn next" type="button" data-go="p4"><span class="pnl">다음 →</span><span class="pnt">4 · 권한 켜고 끄기</span></button></div></div></main><main class="page acc-o" id="p4"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">4 · 20분</div><h1>필요한 권한만<br><em>켜고 끄기</em></h1><p>키마다 추가 권한을 체크합니다. 돈이 움직이는 권한은 기본이 꺼짐입니다.</p><div class="pills"><span>추가 권한 (선택)</span><span>확인 창</span><span>💸 돈 권한</span><span>403 오류</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">☑️</span>체크</div><div class="tile b"><span class="ti">💸</span>돈 권한</div><div class="tile c"><span class="ti">🔒</span>서버만</div><div class="tile d"><span class="ti">🧾</span>기록</div></div></div></div></div><div class="wrap"><div class="stepchips"><a href="#s4-1"><span class="sn">4-1</span>권한 이름 쉬운 말로 읽기</a><a href="#s4-2"><span class="sn">4-2</span>주문 조회 권한 켜기(연습)</a><a href="#s4-3"><span class="sn">4-3</span>돈 권한은 시험 → 확인 → 실제 순서로</a><a href="#s4-4"><span class="sn">4-4</span>이런 메시지가 오면</a></div><section class="step" id="s4-1" data-title="권한 이름 쉬운 말로 읽기"><div class="step-h"><span class="no">4-1</span><h3>권한 이름 쉬운 말로 읽기</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 체크 상자 하나하나가 무엇을 열어 주는지 압니다.</div><ol class="do"><li>아래 표에서 각 권한이 하는 일 읽기</li><li>💸 표시 = 실제 돈이 움직이는 권한</li></ol><table class="t"><tr><th>관리자 화면 이름</th><th>쉬운 말</th><th>주의</th></tr><tr><td>주문·멤버십과 구매자 이름·이메일 조회</td><td>주문 목록·회원 명단 보기</td><td>고객정보가 외부로 전달됨</td></tr><tr><td>배송 수령인 이름·연락처·주소 조회</td><td>택배 받을 사람 정보 보기</td><td>개인정보 · 주문 조회도 필요</td></tr><tr><td>배송 시작 및 배송완료 처리</td><td>배송 상태 바꾸기</td><td></td></tr><tr><td>배송 상품 구매확정 (정산 지갑 적립)</td><td>구매확정 처리</td><td></td></tr><tr><td>주문 취소·반품·교환 승인/거절 및 환불 처리 💸</td><td>환불까지 처리</td><td>돈이 나감</td></tr><tr><td>배송 상품 구매확정 후 환불 💸</td><td>확정 뒤 환불</td><td>돈이 나감</td></tr><tr><td>정산 신청 💸</td><td>정산 신청하기</td><td>돈이 움직임</td></tr><tr><td>판매자 인증·서류 및 정산 계좌 등록</td><td>판매자 인증·계좌 등록</td><td>정산 신청과는 별개</td></tr></table><div class="tip tip-p">권한은 서로 따로입니다. ‘정산 신청’만 켠 키로는 환불을 못 하고, ‘환불’만 켠 키로는 정산 신청을 못 합니다.</div><div class=okline>💸 표시 권한 세 가지를 말할 수 있으면 성공입니다.</div></div></div></section><section class="step" id="s4-2" data-title="주문 조회 권한 켜기(연습)"><div class="step-h"><span class="no">4-2</span><h3>주문 조회 권한 켜기(연습)</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 가장 흔한 ‘주문 조회’ 권한을 켜 봅니다.</div><ol class="do"><li>키 아래 <span class='ui'>추가 권한 (선택)</span>에서 <span class='ui'>주문·멤버십과 구매자 이름·이메일 조회</span> 체크</li><li>확인 창 내용을 읽고 <span class='ui'>확인</span> 클릭</li></ol><div class=okline>체크 상자가 파랗게 채워진 채로 남아 있으면 성공입니다.</div><div class=stuck>저장이 안 되면 3-3 허용 도메인을 먼저 저장하세요.</div></div><div><figure class="shot" data-shot="m4-01" data-cap="추가 권한 체크"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-key">••••••••••••3a9c</span><span class="ra-btn ">복사</span><span class="ra-btn r">삭제</span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="ra-in">sulttans-bookcafe.example.com</span><span class="ra-btn ">저장</span></div><div style="border-top:1px dashed #e3e6ee;margin-top:6px;padding-top:5px"><div style="font-size:11.5px;font-weight:700">추가 권한 (선택)</div><div class="mk" data-n="1"><div class="ra-chk on"><i>✓</i><span>주문·멤버십과 구매자 이름·이메일 조회</span></div></div><div class="ra-chk"><i></i><span>배송 수령인 이름·연락처·주소 조회</span></div><div class="ra-chk"><i></i><span>배송 시작 및 배송완료 처리</span></div><div class="ra-chk"><i></i><span>배송 상품 구매확정 (정산 지갑 적립)</span></div><div class="ra-chk money"><i></i><span>주문 취소·반품·교환 승인/거절 및 환불 처리 💸</span></div><div class="ra-chk money"><i></i><span>배송 상품 구매확정 후 환불 💸</span></div><div class="ra-chk money"><i></i><span>정산 신청 💸</span></div><div class="ra-chk"><i></i><span>판매자 인증·서류 및 정산 계좌 등록</span></div></div></div></div></div></div><figcaption><span>추가 권한 체크<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-01</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m4-02" data-cap="권한 켜기 확인 창"><div class="mock"><div class="ra-top"><span class="lg">run<b>moa</b> 판매자 관리자</span><span class="site">🏠 쑬딴스북카페(실습)</span></div><div class="ra"><div class="ra-side"><div class="">홈</div><div class="">상품</div><div class="">콘텐츠</div><div class="">주문</div><div class="">회원</div><div class="">마케팅</div><div class="">통계</div><div class="">정산</div><div class="on">설정</div></div><div class="ra-main"><div class="ra-crumb">설정 › 고급 설정 › API 키</div><div class="ra-tabs"><span class="">기본 설정</span><span class="">결제</span><span class="">도메인</span><span class="on">고급 설정</span></div><div class="ra-card"><div class="t">서버용 비공개 API 키 목록 <span class='ra-badge r'>비밀</span></div><div class="ra-row"><b style="font-size:12px">운영 키 #1</b><span class="ra-key">••••••••••••3a9c</span><span class="ra-btn ">복사</span><span class="ra-btn r">삭제</span></div><div class="ra-row"><span style="font-size:11.5px">허용 도메인</span><span class="ra-in">sulttans-bookcafe.example.com</span><span class="ra-btn ">저장</span></div></div></div></div><div class="dlg-back"><div class="dlg"><h4>추가 권한을 켤까요?</h4><div>구매자 이름·이메일이 이 키를 받은 외부 서비스로 전달됩니다. 필요한 경우에만 켜세요.</div><div class="btns"><span class="gbtn">취소</span><span class="mk" data-n="2"><span class="gbtn p">확인</span></span></div></div></div></div><figcaption><span>권한 켜기 확인 창<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m4-02</span></figcaption></figure></div></div></section><section class="step" id="s4-3" data-title="돈 권한은 시험 → 확인 → 실제 순서로"><div class="step-h"><span class="no">4-3</span><h3>돈 권한은 시험 → 확인 → 실제 순서로</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 환불·정산 권한을 켜야 할 때 사고 없이 진행합니다.</div><ol class="do"><li><strong>정말 필요한지, 누가 쓰는지 먼저 적기</strong><span class="sub">실습 파일 ‘권한 고르기 체크리스트’ 사용</span></li><li><strong>필요한 키 하나에만 켜기</strong><span class="sub">기존 키·새 키 모두 기본값은 꺼짐입니다.</span></li><li><strong>작업이 끝나면 다시 끄기</strong><span class="sub">켜 둘 이유가 없으면 끕니다.</span></li></ol><div class="box no"><b>AI·외부 서비스에 맡길 때</b> 이 권한이 켜진 키나 연결은 별도 승인 화면 없이 실제 환불·정산이 실행될 수 있습니다.</div><div class="lec"><div class="lh">🎤 강사 멘트</div><p>권한이 꺼져 있어도 <b>정산 요약, 정산 신청 내역, 구매확정 대기, 취소·반품·교환 요청 목록은 볼 수 있습니다.</b> ‘보기’만 필요하면 돈 권한은 켜지 않아도 됩니다.</p></div><div class=okline>체크리스트에 ‘누가·왜·언제 끌지’를 적었으면 성공입니다.</div></div></div></section><section class="step" id="s4-4" data-title="이런 메시지가 오면"><div class="step-h"><span class="no">4-4</span><h3>이런 메시지가 오면</h3><span class="chip-t">⏱ 4분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 권한 관련 오류를 보고 원인을 압니다.</div><ol class="do"><li>연동 업체가 알려 준 오류 문구를 아래 표에서 찾기</li><li>해결 칸대로 조치하기</li></ol><table class="t"><tr><th>오류 문구</th><th>뜻</th><th>해결</th></tr><tr><td>403 API_KEY_PERMISSION_REQUIRED</td><td>그 키에 필요한 권한이 꺼져 있음</td><td>4-2처럼 해당 권한 켜기</td></tr><tr><td>403 SERVER_ONLY</td><td>서버 전용 기능을 브라우저(홈페이지)에서 부름</td><td>개발자에게 ‘서버에서 호출’하도록 요청</td></tr><tr><td>키 도메인 확인 오류(403)</td><td>허용 도메인이 아닌 곳에서 부름</td><td>3-3 허용 도메인 확인</td></tr></table><div class=okline>오류 문구만 보고 ‘권한 문제 / 위치 문제 / 도메인 문제’를 구분하면 성공입니다.</div></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>요청 글에 scope라고 적으면 권한이 생긴다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>권한은 관리자 화면에서 켜야만 생깁니다.</div></details><details><summary><span class="q">Q2</span>돈이 움직이는 권한은 기본값이 꺼짐이다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>기존 키와 새 키 모두 기본값은 꺼져 있습니다.</div></details></div><div class="del"><h4>4탭에서 가져가는 것</h4><ul><li>추가 권한은 키마다 따로, 필요한 것만</li><li>💸 환불·정산 권한은 쓰고 나면 끄기</li><li>403 API_KEY_PERMISSION_REQUIRED = 권한 꺼짐</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p3"><span class="pnl">← 이전</span><span class="pnt">3 · 운영 키 만들기</span></button><button class="pnbtn next" type="button" data-go="p5"><span class="pnl">다음 →</span><span class="pnt">5 · Claude Code 연결</span></button></div></div></main><main class="page acc-o" id="p5"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">5 · 30분</div><h1>Claude Code에<br><em>런모아 연결하기</em></h1><p>명령 두 줄을 붙여넣고, 런모아 로그인 링크를 직접 열어 동의하면 끝입니다.</p><div class="pills"><span>MCP</span><span>명령 복사</span><span>로그인 링크</span><span>동의</span><span>연결 확인</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">⌨️</span>등록</div><div class="tile b"><span class="ti">🔗</span>링크</div><div class="tile c"><span class="ti">✅</span>동의</div><div class="tile d"><span class="ti">💬</span>확인</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 관리자 설정과 AI 연결은 PC에서 하세요. 휴대폰에서는 복습용으로 보고, 그림은 탭하면 크게 볼 수 있습니다.</div><div class="stepchips"><a href="#s5-1"><span class="sn">5-1</span>터미널 열고 Claude Code 확인</a><a href="#s5-2"><span class="sn">5-2</span>런모아 MCP 등록 명령 붙여넣기</a><a href="#s5-3"><span class="sn">5-3</span>로그인 링크를 직접 열어 동의하기</a><a href="#s5-4"><span class="sn">5-4</span>연결 확인 질문하기</a></div><section class="step" id="s5-1" data-title="터미널 열고 Claude Code 확인"><div class="step-h"><span class="no">5-1</span><h3>터미널 열고 Claude Code 확인</h3><span class="chip-t">⏱ 5분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b"><div><div class="goal">🎯 명령을 붙여넣을 창을 열고 Claude Code가 설치됐는지 봅니다.</div><ol class="do"><li><strong>터미널 열기</strong><span class="sub">Windows: 시작 → ‘PowerShell’ 검색 / Mac: Spotlight → ‘터미널’</span></li><li>아래 명령을 복사해 붙여넣고 Enter</li><li>버전 숫자가 나오는지 보기</li></ol><div class="code"><div class="code-top"><span>Claude Code 확인 · 1줄</span><span><button class="copy-btn" data-copy="c-ver">📋 전체 복사</button></span></div><pre id="c-ver">claude --version
+</pre></div><div class=okline>‘2.x.x (Claude Code)’처럼 버전이 나오면 성공입니다.</div><div class=stuck>‘claude’를 찾을 수 없다고 나오면 Claude Code를 먼저 설치하세요(claude.com/claude-code 안내).</div></div><div><figure class="shot" data-shot="m5-01" data-cap="버전 확인"><div class="mock"><div class="term-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:6px">터미널 (Windows PowerShell · Mac 터미널)</span></div><div class="term"><span class="pr">PS C:\Users\cafe&gt;</span> <span class="mk" data-n="2">claude --version</span><br><span class="mk" data-n="3"><span class="ok">2.1.0 (Claude Code)</span></span></div></div><figcaption><span>버전 확인<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-01</span></figcaption></figure></div></div></section><section class="step" id="s5-2" data-title="런모아 MCP 등록 명령 붙여넣기"><div class="step-h"><span class="no">5-2</span><h3>런모아 MCP 등록 명령 붙여넣기</h3><span class="chip-t">⏱ 7분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 Claude Code에 ‘런모아’라는 연결을 추가합니다.</div><ol class="do"><li>아래 상자의 <span class='ui'>📋 전체 복사</span> 클릭</li><li>터미널에 붙여넣고 Enter</li><li>‘Added … runmoa’ 문구 확인</li></ol><div class="code wraptext"><div class="code-top"><span>런모아 MCP 등록 (공식 문서 명령) · 1줄</span><span><a class="file-btn" href="code/01_런모아_MCP_등록.txt" download>📥 내려받기</a> <button class="copy-btn" data-copy="c-add">📋 전체 복사</button></span></div><pre id="c-add">claude mcp add-json --scope user runmoa &#x27;{&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://api.runmoa.com/mcp&quot;,&quot;oauth&quot;:{&quot;clientId&quot;:&quot;runmoa-claude-code&quot;,&quot;callbackPort&quot;:18232,&quot;scopes&quot;:&quot;account:read sites:create&quot;}}&#x27;
+</pre></div><div class="box info"><b>Windows PowerShell에서 오류가 나면</b> 따옴표가 많은 명령이라 오래된 PowerShell(5.x)에서는 오류가 날 수 있습니다. 그럴 땐 <b>Claude Code 대화창</b>에 ‘아래 명령을 그대로 실행해줘’라고 쓰고 명령을 붙여넣으세요. 또는 Git Bash·PowerShell 7에서 실행하세요.</div><div class=okline>‘Added http MCP server runmoa to user config’ 문구가 나오면 성공입니다.</div><div class=stuck>‘already exists’가 나오면 이미 등록된 것입니다. 5-3으로 넘어가세요.</div></div><div><figure class="shot" data-shot="m5-02" data-cap="등록 명령 실행"><div class="mock"><div class="term-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:6px">터미널 (Windows PowerShell · Mac 터미널)</span></div><div class="term"><span class="pr">PS C:\Users\cafe&gt;</span> <span class="mk" data-n="2">claude mcp add-json --scope user runmoa '{…}'</span><br><span class="mk" data-n="3"><span class="ok">Added http MCP server runmoa to user config</span></span></div></div><figcaption><span>등록 명령 실행<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-02</span></figcaption></figure></div></div></section><section class="step" id="s5-3" data-title="로그인 링크를 직접 열어 동의하기"><div class="step-h"><span class="no">5-3</span><h3>로그인 링크를 직접 열어 동의하기</h3><span class="chip-t">⏱ 10분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b"><div><div class="goal">🎯 내 런모아 계정으로 AI 연결을 허락합니다.</div><ol class="do"><li>아래 로그인 명령 복사 → 터미널에 붙여넣고 Enter</li><li><strong>터미널에 나온 긴 링크를 복사해 크롬 주소창에 붙여넣기</strong><span class="sub">AI에게 브라우저 조작을 맡기지 말고 직접 엽니다.</span></li><li>런모아 계정으로 로그인</li><li><strong>요청 권한과 앱 이름(runmoa-claude-code)을 확인하고 동의</strong><span class="sub">다른 앱 이름이 보이면 멈추세요.</span></li><li><strong>터미널이 주소를 붙여넣으라고 하면, 이동된 주소창 주소 전체를 복사해 붙여넣기</strong><span class="sub">이 주소·코드는 누구에게도 보내지 않습니다.</span></li></ol><div class="code"><div class="code-top"><span>런모아 로그인 · 1줄</span><span><a class="file-btn" href="code/02_런모아_로그인.txt" download>📥 내려받기</a> <button class="copy-btn" data-copy="c-login">📋 전체 복사</button></span></div><pre id="c-login">claude mcp login runmoa --no-browser
+</pre></div><div class=okline>터미널에 인증 성공 문구가 나오고, 다음 단계 질문에 AI가 계정 정보를 답하면 성공입니다.</div><div class=stuck>리디렉션 URI 오류: 명령을 다시 복사(clientId·포트 18232가 정확해야 함). 429 오류: 화면에 나온 시간만큼 기다린 뒤 처음 링크를 다시 열고 로그인 버튼은 한 번만.</div></div><div><figure class="shot" data-shot="m5-03" data-cap="로그인 링크 출력"><div class="mock"><div class="term-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:6px">터미널 (Windows PowerShell · Mac 터미널)</span></div><div class="term"><span class="pr">PS C:\Users\cafe&gt;</span> <span class="mk" data-n="1">claude mcp login runmoa --no-browser</span><br><span class="dim">Open this URL in your browser:</span><br><span class="mk" data-n="2"><span class="url">https://api.runmoa.com/oauth/authorize?client_id=runmoa-claude-code&amp;…</span></span><br><span class="warn">Paste the redirect URL here:</span> <span class="mk" data-n="5">▌</span></div></div><figcaption><span>로그인 링크 출력<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-03</span></figcaption></figure><div style='height:10px'></div><figure class="shot" data-shot="m5-04" data-cap="런모아 로그인·동의 화면(예시)"><div class="mock"><div class="br-bar"><span>◀ ▶ ⟳</span><span class="br-url">🔒 api.runmoa.com/…</span></div><div style="padding:6px 10px"><div class="consent"><h5>Claude Code 연결을 허락할까요?</h5><div class="app">앱: <b>runmoa-claude-code</b></div><div class="mk" data-n="4"><div style="font-size:11.5px">요청 권한<ul><li>계정 정보 보기 (account:read)</li><li>새 사이트 만들기 (sites:create)</li></ul></div></div><div class="btns"><span class="ra-btn ">취소</span><span class="ra-btn p">동의</span></div></div></div></div><figcaption><span>런모아 로그인·동의 화면(예시)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-04</span></figcaption></figure></div></div></section><section class="step" id="s5-4" data-title="연결 확인 질문하기"><div class="step-h"><span class="no">5-4</span><h3>연결 확인 질문하기</h3><span class="chip-t">⏱ 8분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 AI가 런모아 계정을 실제로 볼 수 있는지 확인합니다.</div><ol class="do"><li><strong>터미널에서 claude 입력 후 Enter로 Claude Code 열기</strong><span class="sub">이미 열려 있다면 그 창에서 해도 됩니다.</span></li><li>아래 확인 질문 복사 → 붙여넣기 → 보내기</li><li>AI 답에 내 계정·사이트 이름이 나오는지 보기</li></ol><div class="try"><div class="tt">✍️ 바로 해 보기</div><div class="pbox prompt"><div class="pbox-top"><span class="lbl">확인 질문</span><span class="tag">Claude Code</span><button class="copy-btn" type="button" data-copy-text>📋 복사</button></div><pre id="pf-1">Runmoa MCP로 연결된 내 계정을 확인하고, 운영 중인 사이트 목록을 알려줘. 브라우저를 자동 조작하지 말고 로그인·승인 링크가 필요하면 링크만 알려줘.</pre></div></div><div class="lec"><div class="lh">🎤 강사 멘트</div><p>도구 목록은 Claude Code가 스스로 받아옵니다. 직접 입력할 것은 없습니다. 도구가 안 보이면 Claude Code를 껐다 켜 보세요.</p></div><div class=okline>AI가 계정 정보(runmoa_get_account)와 사이트 목록을 답하면 성공입니다.</div><div class=stuck>‘runmoa 도구가 없다’고 하면 Claude Code 안에서 /mcp 를 입력해 runmoa 상태를 보고, 인증이 필요하면 거기서 인증을 누르세요.</div></div><div><figure class="shot" data-shot="m5-05" data-cap="연결 확인"><div class="mock"><div class="win-top"><span class="win-icon" style="background:#c96442"></span><span class="win-title">Claude Code</span></div><div class="chat"><span class="mk" data-n="2"><div class="msg user">Runmoa MCP로 연결된 내 계정을 확인하고, 운영 중인 사이트 목록을 알려줘.</div></span><span class="mk" data-n="3"><div class="msg ai">연결된 계정: cafe-owner@… / 운영 중인 사이트: 쑬딴스북카페(실습) 1곳입니다. 기존 사이트를 편집하려면 사이트 운영 권한으로 다시 연결해야 해요.</div></span><div class="inbox"><span>메시지를 입력하세요</span><span class="send">↑</span></div></div></div><figcaption><span>연결 확인<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m5-05</span></figcaption></figure></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>로그인 링크는 AI에게 열어 달라고 맡긴다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>링크는 사람이 직접 엽니다. 주소·코드는 공유하지 않습니다.</div></details><details><summary><span class="q">Q2</span>처음 연결 권한(account:read sites:create)만으로는 기존 사이트를 고칠 수 없다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>기존 사이트 운영은 6탭처럼 권한을 바꿔 다시 로그인합니다.</div></details></div><div class="del"><h4>5탭에서 가져가는 것</h4><ul><li>명령 2줄: 등록(add-json) → 로그인(login)</li><li>링크는 직접 열고, 앱 이름 runmoa-claude-code 확인</li><li>확인 질문으로 연결 테스트</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p4"><span class="pnl">← 이전</span><span class="pnt">4 · 권한 켜고 끄기</span></button><button class="pnbtn next" type="button" data-go="p6"><span class="pnl">다음 →</span><span class="pnt">6 · AI에게 운영 맡기기</span></button></div></div></main><main class="page acc-o" id="p6"><div class="pg-body"><div class="hero"><div class="hero-in"><div class="hero-txt"><div class="eb">6 · 30분</div><h1>AI에게<br><em>카페 운영 맡기기</em></h1><p>할 일에 맞는 권한을 골라 다시 로그인하고, 요청하고, 다 쓰면 연결을 해제합니다.</p><div class="pills"><span>권한 고르기</span><span>다시 로그인</span><span>사이트 선택</span><span>요청틀</span><span>연결 해제</span></div></div><div class="hero-art"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="art"><div class="tile a"><span class="ti">🧩</span>권한</div><div class="tile b"><span class="ti">🔁</span>재로그인</div><div class="tile c"><span class="ti">📝</span>요청</div><div class="tile d"><span class="ti">🧯</span>해제</div></div></div></div></div><div class="wrap"><div class="box warn pc-note"><b>💻 실습은 PC에서</b> 관리자 설정과 AI 연결은 PC에서 하세요. 휴대폰에서는 복습용으로 보고, 그림은 탭하면 크게 볼 수 있습니다.</div><div class="stepchips"><a href="#s6-1"><span class="sn">6-1</span>할 일에 맞는 권한 고르기</a><a href="#s6-2"><span class="sn">6-2</span>권한을 바꿔 다시 연결하기</a><a href="#s6-3"><span class="sn">6-3</span>AI에게 운영 요청하기</a><a href="#s6-4"><span class="sn">6-4</span>다 쓰면 연결 해제</a></div><section class="step" id="s6-1" data-title="할 일에 맞는 권한 고르기"><div class="step-h"><span class="no">6-1</span><h3>할 일에 맞는 권한 고르기</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">1 / 4</span></div><div class="prog"><i style="width:25.0%"></i></div><div class="step-b one"><div><div class="goal">🎯 AI에게 맡길 일에 필요한 최소 권한만 고릅니다.</div><ol class="do"><li>아래 표에서 맡길 일 찾기</li><li>오른쪽 권한 글자를 체크리스트에 옮겨 적기</li></ol><table class="t"><tr><th>맡길 일</th><th>필요한 권한(scope)</th></tr><tr><td>새 사이트 만들기</td><td>account:read sites:create (처음 연결 기본값)</td></tr><tr><td>페이지 보기·고치기</td><td>platform:read pages:read pages:write</td></tr><tr><td>상품·VOD 보기·고치기</td><td>platform:read catalog:read catalog:edit</td></tr><tr><td>상품 새로 등록·이미지 올리기</td><td>platform:read catalog:read catalog:write media:write</td></tr><tr><td>공지·FAQ 게시판</td><td>platform:read boards:manage</td></tr><tr><td>쿠폰 관리</td><td>platform:read coupons:write</td></tr><tr><td>팝업 관리</td><td>platform:read popups:write</td></tr><tr><td>판매 분석 / 유입 통계</td><td>platform:read sales:read / platform:read analytics:read</td></tr><tr><td>주문 목록·상세</td><td>platform:read orders:read</td></tr><tr><td>정산 조회</td><td>platform:read settlement:read</td></tr></table><div class="tip tip-r">💸 <b>settlement:request · orders:adjust · orders:refund_confirmed</b>는 실제 정산·환불이 승인 화면 없이 실행될 수 있습니다. 꼭 필요한 사이트에만.</div><div class=okline>오늘 실습할 권한 묶음(예: 페이지·상품·공지)을 한 줄로 적었으면 성공입니다.</div></div></div></section><section class="step" id="s6-2" data-title="권한을 바꿔 다시 연결하기"><div class="step-h"><span class="no">6-2</span><h3>권한을 바꿔 다시 연결하기</h3><span class="chip-t">⏱ 8분</span><span class="tc-cnt">2 / 4</span></div><div class="prog"><i style="width:50.0%"></i></div><div class="step-b"><div><div class="goal">🎯 고른 권한으로 연결을 새로 만들고 다시 로그인합니다.</div><ol class="do"><li><strong>아래 명령 3줄을 복사</strong><span class="sub">예시는 ‘페이지·상품 수정·공지 게시판’ 권한입니다.</span></li><li><strong>둘째 줄의 scopes 글자를 6-1에서 고른 권한으로 바꾸기</strong><span class="sub">권한 사이는 띄어쓰기 한 칸</span></li><li><strong>터미널에 한 줄씩 붙여넣고 Enter</strong><span class="sub">셋째 줄을 넣으면 로그인 링크가 나옵니다. 링크는 직접 크롬에서 엽니다.</span></li><li><strong>런모아에서 운영할 사이트를 직접 선택</strong><span class="sub">새로 만든 사이트도 따로 동의가 필요합니다.</span></li><li><span class='ui'>동의</span> 클릭</li></ol><div class="code wraptext"><div class="code-top"><span>권한 바꿔 다시 연결 · 3줄</span><span><a class="file-btn" href="code/03_권한_바꿔_다시_연결.txt" download>📥 내려받기</a> <button class="copy-btn" data-copy="c-rescope">📋 전체 복사</button></span></div><pre id="c-rescope">claude mcp remove runmoa --scope user
+claude mcp add-json --scope user runmoa &#x27;{&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://api.runmoa.com/mcp&quot;,&quot;oauth&quot;:{&quot;clientId&quot;:&quot;runmoa-claude-code&quot;,&quot;callbackPort&quot;:18232,&quot;scopes&quot;:&quot;platform:read pages:read pages:write catalog:read catalog:edit boards:manage&quot;}}&#x27;
+claude mcp login runmoa --no-browser
+</pre></div><div class="box warn"><b>설정만 바꾸면 안 돼요</b> 권한을 추가하려면 <b>반드시 다시 로그인해서 동의</b>해야 합니다. 토큰이 저절로 갱신되는 것만으로는 권한이 늘지 않습니다.</div><div class=okline>다시 확인 질문(5-4)을 했을 때 AI가 사이트 연결(connection)을 찾으면 성공입니다.</div><div class=stuck>도구가 일부만 보이면 동의한 권한을 확인하세요. ‘계정 연결’과 ‘사이트 연결’은 다릅니다.</div></div><div><figure class="shot" data-shot="m6-01" data-cap="사이트 선택·권한 동의(예시)"><div class="mock"><div class="br-bar"><span>◀ ▶ ⟳</span><span class="br-url">🔒 api.runmoa.com/…</span></div><div style="padding:6px 10px"><div class="consent"><h5>사이트 운영 권한 동의</h5><div class="app">앱: <b>runmoa-claude-code</b></div><div class="mk" data-n="4"><div class="ra-opt on"><i></i><span>쑬딴스북카페(실습)</span></div></div><div style="font-size:11.5px">요청 권한<ul><li>페이지 보기·편집</li><li>상품 보기·수정</li><li>공지·FAQ 게시판 관리</li></ul></div><div class="btns"><span class="ra-btn ">취소</span><span class="mk" data-n="5"><span class="ra-btn p">동의</span></span></div></div></div></div><figcaption><span>사이트 선택·권한 동의(예시)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m6-01</span></figcaption></figure></div></div></section><section class="step" id="s6-3" data-title="AI에게 운영 요청하기"><div class="step-h"><span class="no">6-3</span><h3>AI에게 운영 요청하기</h3><span class="chip-t">⏱ 10분</span><span class="tc-cnt">3 / 4</span></div><div class="prog"><i style="width:75.0%"></i></div><div class="step-b"><div><div class="goal">🎯 요청틀의 [ ]만 바꿔 실제 일을 맡깁니다.</div><ol class="do"><li><strong>먼저 ‘조회만’ 요청으로 시험하기</strong><span class="sub">아무것도 바꾸지 말라고 덧붙입니다.</span></li><li><strong>바꾸는 일은 ‘초안 먼저 보여줘’ 요청하기</strong><span class="sub">내가 ‘좋아’라고 할 때만 실행</span></li><li>결과를 관리자 화면에서 직접 확인</li></ol><div class="pbox prompt"><div class="pbox-top"><span class="lbl">요청틀 1 · 조회만</span><span class="tag">Claude Code</span><button class="copy-btn" type="button" data-copy-text>📋 복사</button></div><pre id="pf-2">Runmoa MCP로 <span class="hi">[쑬딴스북카페]</span> 사이트의 상품 목록을 보여줘. 이름, 가격, 판매 상태만 표로 정리하고 아무것도 수정하지 마.</pre></div><div class="try"><div class="tt">✍️ 바로 해 보기</div><div class="pbox prompt"><div class="pbox-top"><span class="lbl">요청틀 2 · 공지 올리기</span><span class="tag">Claude Code</span><button class="file-btn" type="button" data-file="pf-3" data-name="요청틀_공지.txt">📥 파일로 받기</button><button class="copy-btn" type="button" data-copy-text>📋 복사</button></div><pre id="pf-3">Runmoa MCP로 <span class="hi">[쑬딴스북카페]</span> 사이트 공지 게시판에 아래 공지를 올리려고 해. 먼저 올릴 내용을 보여주고, 내가 &quot;좋아&quot;라고 하면 그때 올려줘.
+- 제목: <span class="hi">[12월 독서모임 안내]</span>
+- 내용: <span class="hi">[12. 19.(토) 오후 3시, 카페 2층에서 진행합니다.]</span></pre></div></div><div class="pbox prompt"><div class="pbox-top"><span class="lbl">요청틀 3 · 통계 요약</span><span class="tag">Claude Code</span><button class="copy-btn" type="button" data-copy-text>📋 복사</button></div><pre id="pf-4">Runmoa MCP로 <span class="hi">[쑬딴스북카페]</span> 사이트의 <span class="hi">[이번 달]</span> 판매 분석과 유입 통계를 요약해줘. 숫자는 표로, 눈에 띄는 점은 3줄로.</pre></div><div class="grid g3"><div class="card"><div class="ic">✅</div><h3>AI에게 줘도 되는 것</h3>사이트 이름, 공지 문구, 상품 이름·가격, 원하는 결과 모양</div><div class="card"><div class="ic">⛔</div><h3>주면 안 되는 것</h3>카드 번호, 정산·환불 계좌, 서버용 비공개 키, 로그인 링크·코드</div><div class="card"><div class="ic">💡</div><h3>요령</h3>조회 → 초안 → 확인 → 실행 순서. 삭제는 소유자가 review_url에서 따로 승인</div></div><div class=okline>AI가 표나 초안을 보여 주고, 관리자 화면에서 같은 내용이 확인되면 성공입니다.</div><div class=stuck>‘권한이 없다’고 하면 요청틀 모음 5번(권한이 모자랄 때)을 보내 필요한 권한을 물어보고 6-2를 다시 하세요.</div></div><div><figure class="shot" data-shot="m6-02" data-cap="공지 초안 확인 후 실행"><div class="mock"><div class="win-top"><span class="win-icon" style="background:#c96442"></span><span class="win-title">Claude Code</span></div><div class="chat"><span class="mk" data-n="1"><div class="msg user">…공지를 올리려고 해. 먼저 올릴 내용을 보여주고, 내가 &quot;좋아&quot;라고 하면 그때 올려줘.</div></span><div class="msg ai">초안입니다. 제목: 12월 독서모임 안내 / 내용: 12. 19.(토) 오후 3시, 카페 2층… 이대로 올릴까요?</div><span class="mk" data-n="2"><div class="msg user">좋아</div></span><div class="inbox"><span>메시지를 입력하세요</span><span class="send">↑</span></div></div></div><figcaption><span>공지 초안 확인 후 실행<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m6-02</span></figcaption></figure></div></div></section><section class="step" id="s6-4" data-title="다 쓰면 연결 해제"><div class="step-h"><span class="no">6-4</span><h3>다 쓰면 연결 해제</h3><span class="chip-t">⏱ 6분</span><span class="tc-cnt">4 / 4</span></div><div class="prog"><i style="width:100.0%"></i></div><div class="step-b"><div><div class="goal">🎯 AI가 더 이상 사이트에 접근하지 못하게 거둬들입니다.</div><ol class="do"><li><strong>크롬에서 연결 관리 페이지 열기</strong><span class="sub">https://api.runmoa.com/mcp/connections</span></li><li>해제할 연결 옆 <span class='ui'>연결 해제</span> 클릭</li><li><strong>내 컴퓨터 로그인 정보도 지우기</strong><span class="sub">터미널: claude mcp logout runmoa</span></li></ol><div class="code"><div class="code-top"><span>내 컴퓨터 로그인 정보 지우기 · 1줄</span><span><button class="copy-btn" data-copy="c-logout">📋 전체 복사</button></span></div><pre id="c-logout">claude mcp logout runmoa
+</pre></div><div class="tip tip-y">컴퓨터에서 로그아웃만 해서는 동의가 철회되지 않습니다. <b>연결 관리 페이지에서 해제</b>까지 해야 합니다.</div><div class=okline>연결 관리 페이지 목록에서 해당 연결이 사라지면 성공입니다.</div></div><div><figure class="shot" data-shot="m6-03" data-cap="연결 관리 페이지(예시)"><div class="mock"><div class="br-bar"><span>◀ ▶ ⟳</span><span class="br-url"><span class="mk" data-n="1">🔒 api.runmoa.com/mcp/connections</span></span></div><div style="padding:6px 10px"><div class="ra-h">연결된 AI 앱</div><div class="ra-card"><div class="t">runmoa-claude-code · 쑬딴스북카페(실습)</div><div class="s">동의한 날: 12. 15.</div><div class="ra-row"><span class="ra-badge">페이지</span><span class="ra-badge">상품</span><span class="ra-badge">게시판</span><span class="mk" data-n="2"><span class="ra-btn r">연결 해제</span></span></div></div></div></div><figcaption><span>연결 관리 페이지(예시)<span class="zoom-hint"> · 탭하면 크게 보기 🔍</span></span><span class="sid">m6-03</span></figcaption></figure></div></div></section><div class="quiz"><details><summary><span class="q">Q1</span>권한을 추가하려면 다시 로그인해서 동의해야 한다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">O</span>설정만 바꾸거나 토큰 갱신만으로는 권한이 늘지 않습니다.</div></details><details><summary><span class="q">Q2</span>터미널에서 로그아웃하면 런모아 쪽 동의도 자동으로 사라진다.<span class="ox">O / X ▾</span></summary><div class="ans"><span class="x">X</span>연결 관리 페이지에서 해제해야 합니다.</div></details></div><div class="del"><h4>6탭에서 가져가는 것</h4><ul><li>맡길 일 → 최소 권한 → 다시 로그인·사이트 동의</li><li>조회 → 초안 → 확인 → 실행</li><li>다 쓰면 연결 관리 페이지에서 해제</li></ul></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p5"><span class="pnl">← 이전</span><span class="pnt">5 · Claude Code 연결</span></button><button class="pnbtn next" type="button" data-go="ap"><span class="pnl">다음 →</span><span class="pnt">부록 · 해결 노트</span></button></div></div></main><main class="page acc-t" id="ap"><div class="pg-body"><div class="hero"><div class="hero-in one"><div class="hero-txt"><div class="eb">부록</div><h1>막혔을 때<br><em>해결 노트</em></h1><p>자주 보는 오류, 되돌리기, 용어, 개인정보 체크, 실제 캡처 교체 방법입니다.</p><div class="pills"><span>오류표</span><span>되돌리기</span><span>용어</span><span>개인정보</span></div></div></div></div><div class="wrap"><h2 class="sec">자주 보는 오류<small>문구를 찾아 해결 칸대로 하세요</small></h2><table class="t"><tr><th>문구·증상</th><th>원인</th><th>해결</th></tr><tr><td>403 API_KEY_PERMISSION_REQUIRED</td><td>키에 필요한 추가 권한이 꺼짐</td><td>4-2처럼 권한 켜기</td></tr><tr><td>403 SERVER_ONLY</td><td>서버 전용 기능을 홈페이지에서 호출</td><td>개발자에게 서버에서 호출하도록 요청</td></tr><tr><td>권한 저장이 안 됨</td><td>예전 키에 허용 도메인이 없음</td><td>3-3 허용 도메인 먼저 저장</td></tr><tr><td>리디렉션 URI 오류</td><td>clientId·콜백 주소·포트 불일치</td><td>등록 명령을 다시 복사(runmoa-claude-code, 18232)</td></tr><tr><td>429 로그인 요청 과다</td><td>로그인을 여러 번 누름</td><td>표시된 시간만큼 기다린 뒤 처음 링크 다시 열기, 버튼은 한 번만</td></tr><tr><td>로그인 화면에 다른 앱 이름</td><td>다른 앱의 로그인 링크를 씀</td><td>Claude Code는 runmoa-claude-code여야 함</td></tr><tr><td>도구가 일부만 보임</td><td>동의한 권한 부족, 계정·사이트 연결 혼동</td><td>6-1 권한 확인 후 6-2 다시 연결</td></tr><tr><td>권한 추가했는데 안 됨</td><td>다시 로그인·동의를 안 함</td><td>6-2 다시 로그인하고 사이트 동의</td></tr><tr><td>주소를 브라우저로 열면 405</td><td>정상(MCP는 웹페이지가 아님)</td><td>Claude Code에서 연결 확인</td></tr><tr><td>로컬 콜백 접속 실패</td><td>18232 포트를 다른 프로그램이 사용 / 로그인 명령이 종료됨</td><td>다른 프로그램 종료 후 로그인 명령 다시 실행</td></tr><tr><td>홈페이지 403 USER_SITE_MISMATCH</td><td>다른 사이트의 손님 로그인 정보</td><td>손님에게 로그아웃 후 다시 로그인 안내</td></tr></table><h2 class="sec">되돌리기</h2><table class="t"><tr><th>한 일</th><th>되돌리는 법</th></tr><tr><td>운영 키 만들기</td><td>목록에서 삭제</td></tr><tr><td>추가 권한 켜기</td><td>체크 해제</td></tr><tr><td>AI 연결(MCP 등록)</td><td>연결 관리 페이지에서 해제 + claude mcp logout runmoa + claude mcp remove runmoa --scope user</td></tr><tr><td>AI가 올린 공지·상품 수정</td><td>관리자 화면에서 직접 수정·숨김(삭제는 소유자 승인)</td></tr></table><h2 class="sec">용어 풀이</h2><table class="t"><tr><th>용어</th><th>쉬운 말</th></tr><tr><td>API</td><td>프로그램끼리 주고받는 창구</td></tr><tr><td>API 키</td><td>창구를 쓰는 열쇠</td></tr><tr><td>스토어프론트</td><td>손님이 보는 홈페이지(가게 앞)</td></tr><tr><td>MCP</td><td>AI가 런모아 기능을 쓰게 해 주는 연결 규칙</td></tr><tr><td>scope(스코프)</td><td>AI에게 허락한 일의 범위</td></tr><tr><td>토큰</td><td>로그인하면 생기는 임시 이용권</td></tr><tr><td>허용 도메인</td><td>이 키를 써도 되는 인터넷 주소</td></tr><tr><td>터미널</td><td>글자로 명령을 넣는 검은 창</td></tr></table><h2 class="sec">개인정보·보안 체크리스트</h2><table class="t"><tr><th>확인</th><th>내용</th></tr><tr><td>☐</td><td>서버용 키를 HTML·카톡·채팅·문의 글·공개 저장소에 두지 않았다</td></tr><tr><td>☐</td><td>구매자 정보 권한(주문 조회·수령인)은 필요한 키·연결에만 켰다</td></tr><tr><td>☐</td><td>💸 정산·환불 권한은 쓰고 나서 껐다</td></tr><tr><td>☐</td><td>카드 번호·정산 계좌를 AI에게 입력하지 않았다</td></tr><tr><td>☐</td><td>로그인 링크·코드·이동된 주소를 남에게 보내지 않았다</td></tr><tr><td>☐</td><td>다 쓴 AI 연결은 연결 관리 페이지에서 해제했다</td></tr><tr><td>☐</td><td>캡처할 때 실제 고객 정보·계정 메일이 보이지 않게 가렸다</td></tr></table><h2 class="sec">참고 문서<small>런모아 공식 개발자 문서</small></h2><table class="t"><tr><th>문서</th><th>주소</th></tr><tr><td>문서 홈</td><td>https://api-docs.runmoa.ai/</td></tr><tr><td>API 키 종류</td><td>https://api-docs.runmoa.ai/start/api-keys/</td></tr><tr><td>빠른 시작</td><td>https://api-docs.runmoa.ai/start/quickstart/</td></tr><tr><td>AI 스토어프론트 빌드</td><td>https://api-docs.runmoa.ai/reference/ai-storefront-build/</td></tr><tr><td>Claude Code·Codex 연결</td><td>https://api-docs.runmoa.ai/mcp/connect/</td></tr></table><h3>화면 캡처 목록(실제 화면 교체용)</h3><p>아래 화면 ID 이름으로 실제 캡처를 <code>shots/</code> 폴더에 PNG로 저장하면, 교안을 열 때 모형 화면 대신 실제 캡처가 자동으로 보입니다. 실제 개인정보가 보이는 화면은 찍지 마세요.</p><div id="shotlist"></div></div></div><div class="pn-wrap"><div class="pagenav"><button class="pnbtn prev" type="button" data-go="p6"><span class="pnl">← 이전</span><span class="pnt">6 · AI에게 운영 맡기기</span></button><button class="pnbtn next" type="button" disabled><span class="pnl">다음 →</span><span class="pnt">—</span></button></div></div></main>
+<footer>런모아 관리자 따라 하기 교안 · 2026. 12. 기준<span class="src">출처: 런모아 개발자 문서(api-docs.runmoa.ai) · 화면 그림은 문서의 메뉴 이름을 바탕으로 만든 모형이며, 쑬딴스북카페(실습)·키 값은 모두 가상입니다.</span></footer>
+<script>// lessonkit 런타임: 탭 전환 · 하단 이전/다음 · 단계 바로가기 · 복사·파일 받기 버튼 · 실제 캡처 자동 교체 · 촬영 목록 · 휴대폰 맞춤 축소/탭 확대
+const tabs = document.querySelectorAll('.tab');
+var go = function (id, push){
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('show', p.id === id));
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.p === id));
+  if (push !== false) history.replaceState(null, '', '#' + id);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+};
+tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.p)));
+const _go = go;
+go = function (id, push) { _go(id, push); const t = document.querySelector('.tab.on'); if (t) t.scrollIntoView({ inline: 'center', block: 'nearest' }); requestAnimationFrame(fitMocks); };
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.go); }));
+const PAGE_IDS = ["home","p1","p2","p3","p4","p5","p6","ap"];
+// 단계 바로가기 칩 등 같은 교안 안의 #단계 링크: 그 단계가 있는 탭을 열고 그 자리로 이동
+function jump(id) {
+  const el = document.getElementById(id); if (!el) return false;
+  const pg = el.closest('.page'); if (pg && !pg.classList.contains('show')) go(pg.id);
+  setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  return true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1);
+  if (PAGE_IDS.includes(id)) { e.preventDefault(); go(id); }
+  else if (document.getElementById(id)) { e.preventDefault(); jump(id); }
+}));
+{ const h = decodeURIComponent((location.hash || '').slice(1));
+  if (PAGE_IDS.includes(h)) go(h, false);
+  else { go(PAGE_IDS[0], false); if (h) jump(h); } }
+
+async function copyText(text, btn){
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  flash(btn, '✅ 복사됨');
+}
+function flash(btn, label) {
+  if (btn.dataset.busy) return; btn.dataset.busy = '1';
+  const old = btn.textContent; btn.textContent = label; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); delete btn.dataset.busy; }, 1600);
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(document.getElementById(b.dataset.copy).textContent, b)));
+document.querySelectorAll('[data-copy-text]').forEach(b => b.addEventListener('click', () => {
+  const pre = b.closest('.pbox') && b.closest('.pbox').querySelector('pre');
+  if (pre) return copyText(pre.innerText.trim(), b);
+  const box = b.parentElement.cloneNode(true); box.querySelector('button').remove(); copyText(box.textContent.trim(), b);
+}));
+// 프롬프트를 .txt 파일로 받기
+document.querySelectorAll('.file-btn[data-file]').forEach(b => b.addEventListener('click', () => {
+  const pre = document.getElementById(b.dataset.file); if (!pre) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([pre.innerText + '\n'], { type: 'text/plain;charset=utf-8' }));
+  a.download = b.dataset.name || 'prompt.txt'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); flash(b, '✅ 저장됨');
+}));
+
+// 실제 캡처(shots/<ID>.png)가 있으면 모형 대신 표시
+const list = document.getElementById('shotlist');
+const rows = [];
+document.querySelectorAll('figure.shot').forEach(f => {
+  const id = f.dataset.shot; rows.push([id, f.dataset.cap]);
+  const img = new Image();
+  img.onload = () => {
+    const box = () => { const m = f.querySelector('.mock'); return m.parentElement.classList.contains('mock-fit') ? m.parentElement : m; };
+    img.alt = f.dataset.cap; f.insertBefore(img, box()); box().style.display = 'none';
+    const t = document.createElement('button'); t.className = 'tog'; t.textContent = '모형 보기';
+    t.onclick = (e) => { e.stopPropagation(); const b = box(); const showMock = b.style.display === 'none'; b.style.display = showMock ? '' : 'none'; img.style.display = showMock ? 'none' : ''; t.textContent = showMock ? '실제 화면 보기' : '모형 보기'; fitMocks(); };
+    f.querySelector('figcaption').appendChild(t);
+  };
+  img.src = 'shots/' + id + '.png';
+});
+
+// ── 휴대폰: 모형 화면을 화면 폭에 맞게 축소, 탭하면 원래 크기로 크게 보기 ──
+const DESIGN_W = 560;
+function fitMocks() {
+  document.querySelectorAll('.page.show figure.shot').forEach(f => {
+    const mock = f.querySelector('.mock');
+    if (!mock) return;
+    let wrap = mock.parentElement.classList.contains('mock-fit') ? mock.parentElement : null;
+    if ((wrap || mock).style.display === 'none') return;
+    const avail = f.clientWidth;
+    // 항상 DESIGN_W 폭으로 그리고 칸에 맞게 확대(최대 1.3배)·축소 → PC와 휴대폰에서 팝업·번호 위치가 같다
+    if (!wrap) { wrap = document.createElement('div'); wrap.className = 'mock-fit'; mock.replaceWith(wrap); wrap.appendChild(mock); }
+    mock.style.width = DESIGN_W + 'px';
+    const scale = Math.min(avail / DESIGN_W, 1.3);
+    mock.style.transform = 'scale(' + scale + ')';
+    wrap.style.height = Math.ceil(mock.offsetHeight * scale) + 'px';
+    f.classList.toggle('zoomable', scale < 0.98);
+  });
+}
+function openLightbox(f) {
+  const lb = document.createElement('div'); lb.className = 'lightbox';
+  const top = document.createElement('div'); top.className = 'lb-top';
+  const cap = document.createElement('span'); cap.textContent = f.dataset.cap + ' (좌우로 밀어 보기)';
+  const close = document.createElement('button'); close.textContent = '닫기 ✕';
+  top.append(cap, close);
+  const body = document.createElement('div'); body.className = 'lb-body';
+  const img = f.querySelector(':scope > img');
+  if (img && img.style.display !== 'none') { const c = img.cloneNode(); c.style.display = ''; body.appendChild(c); }
+  else { const m = f.querySelector('.mock').cloneNode(true); m.style.transform = ''; m.style.position = 'relative'; m.style.width = DESIGN_W + 'px'; body.appendChild(m); }
+  lb.append(top, body); document.body.appendChild(lb); document.body.style.overflow = 'hidden';
+  const shut = () => { lb.remove(); document.body.style.overflow = ''; };
+  close.onclick = shut; lb.addEventListener('click', e => { if (e.target === lb) shut(); });
+}
+document.querySelectorAll('figure.shot').forEach(f => f.addEventListener('click', e => {
+  if (e.target.closest('.tog')) return;
+  if (f.classList.contains('zoomable') || window.innerWidth <= 860) openLightbox(f);
+}));
+window.addEventListener('resize', fitMocks);
+window.addEventListener('load', fitMocks);
+fitMocks();
+
+if (list) {
+  const t = document.createElement('table'); t.className = 't';
+  t.innerHTML = '<tr><th>화면 ID(파일 이름)</th><th>찍을 화면</th></tr>';
+  rows.forEach(([id, cap]) => { const tr = t.insertRow(); tr.insertCell().textContent = id + '.png'; tr.insertCell().textContent = cap; });
+  list.appendChild(t);
+}
+</script>
+</body>
+</html>

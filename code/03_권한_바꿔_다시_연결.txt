@@ -1,0 +1,3 @@
+claude mcp remove runmoa --scope user
+claude mcp add-json --scope user runmoa '{"type":"http","url":"https://api.runmoa.com/mcp","oauth":{"clientId":"runmoa-claude-code","callbackPort":18232,"scopes":"platform:read pages:read pages:write catalog:read catalog:edit boards:manage"}}'
+claude mcp login runmoa --no-browser

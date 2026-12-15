@@ -1,0 +1,1 @@
+claude mcp add-json --scope user runmoa '{"type":"http","url":"https://api.runmoa.com/mcp","oauth":{"clientId":"runmoa-claude-code","callbackPort":18232,"scopes":"account:read sites:create"}}'
